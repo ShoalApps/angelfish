@@ -1,0 +1,292 @@
+11-29 19:26:20.673 D/ShortcutService(  558): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=io.github.shoalapps.swordfish
+11-29 19:26:20.673 D/ShortcutService(  558): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=io.github.shoalapps.swordfish
+11-29 19:26:25.823 W/gle.android.gms( 1528): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk' with 1 weak references
+11-29 19:27:58.206 E/GnssPsdsDownloader(  558): No Long-Term PSDS servers were specified in the GnssConfiguration
+11-29 19:28:18.813 E/A       ( 1485): onError
+11-29 19:28:18.813 E/A       ( 1485): com.google.android.apps.gsa.shared.speech.b.l: errorCode: 65561, engine: 2
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.staticplugins.bp.a.f.a(PG:23)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.s3.o.hi(PG:13)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.ci.g.a.f.e(PG:9)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:162)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.speech.k.a.g.iO(PG:26)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.s3.p.c(PG:102)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.s3.q.run(PG:1)
+11-29 19:28:18.813 E/A       ( 1485): 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+11-29 19:28:18.813 E/A       ( 1485): 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:12)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.shared.util.c.a.bg.run(PG:3)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.shared.util.c.a.bg.run(PG:3)
+11-29 19:28:18.813 E/A       ( 1485): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-29 19:28:18.813 E/A       ( 1485): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-29 19:28:18.813 E/A       ( 1485): 	at java.lang.Thread.run(Thread.java:1012)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:42)
+11-29 19:28:18.813 E/A       ( 1485): Caused by: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65586, engine: 2
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.s3.o.hi(PG:6)
+11-29 19:28:18.813 E/A       ( 1485): 	... 14 more
+11-29 19:28:18.813 E/A       ( 1485): Caused by: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 401, engine: 2
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.assistant.shared.n.i.b(PG:30)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.s3.producers.j.hs(PG:11)
+11-29 19:28:18.813 E/A       ( 1485): 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:135)
+11-29 19:28:18.813 E/A       ( 1485): 	... 12 more
+11-29 19:28:18.864 E/SettingsToPropertiesMapper(  558): key=persist.device_config.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+11-29 19:28:18.864 E/SettingsToPropertiesMapper(  558): key=persist.device_config.aconfig_flags.storage_native_boot.transcode_compat_manifest value=com.yelp.android,0,com.yy.biu,0,com.groupme.android,0,air.tv.douyu.android,0,com.baidu.mbaby,0,com.vlocker.locker,0,com.znxh.hyhuo,0,com.yixia.xiaokaxiu,0 exceeds system property max length.
+11-29 19:28:19.139 W/.gms.persistent( 1236): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk' with 1 weak references
+11-29 19:28:19.659 I/ActivityTaskManager(  558): START u0 {flg=0x10000000 cmp=io.github.shoalapps.swordfish/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+11-29 19:28:19.686 V/WindowManagerShell(  914): Transition requested (#92): android.os.BinderProxy@654adf9 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=52 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shoalapps.swordfish/.MainActivity } baseActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} topActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} numActivities=1 lastActiveTime=370327 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6a6213e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{6d13b9f io.github.shoalapps.swordfish.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 92 }
+11-29 19:28:19.687 I/TopTaskTracker( 1164): onTaskMovedToFront: (moved taskInfo to front) taskId=52, baseIntent=Intent { flg=0x10000000 cmp=io.github.shoalapps.swordfish/.MainActivity }
+11-29 19:28:19.693 I/AppsFilter(  558): interaction: PackageSetting{3d03524 com.android.microdroid.empty_payload/10203} -> PackageSetting{f1a6026 io.github.shoalapps.swordfish/10211} BLOCKED
+11-29 19:28:19.755 I/ActivityManager(  558): Start proc 5439:io.github.shoalapps.swordfish/u0a211 for next-top-activity {io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}
+11-29 19:28:19.757 I/AppWidgetServiceImpl(  558): Updating package stopped masked state for uid 10211 package io.github.shoalapps.swordfish isStopped false
+11-29 19:28:19.864 E/lapps.swordfish( 5439): Not starting debugger since process cannot load the jdwp agent.
+11-29 19:28:19.907 W/.apps.wellbeing( 1360): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk' with 1 weak references
+11-29 19:28:19.992 D/nativeloader( 5439): Configuring clns-7 for other apk /data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/lib/x86_64:/data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.shoalapps.swordfish
+11-29 19:28:20.112 V/WindowManager(  558): Sent Transition (#92) createdAt=11-29 19:28:19.636 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=52 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shoalapps.swordfish/.MainActivity } baseActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} topActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} numActivities=1 lastActiveTime=370327 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fe1812 Task{1c7ee50 #52 type=standard A=10211:io.github.shoalapps.swordfish}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{771ebe3 io.github.shoalapps.swordfish.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 92 }
+11-29 19:28:20.112 V/WindowManager(  558):         {WCT{RemoteToken{fe1812 Task{1c7ee50 #52 type=standard A=10211:io.github.shoalapps.swordfish}}} m=OPEN f=NONE leash=Surface(name=Task=52)/@0x72e7a74 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+11-29 19:28:20.185 D/ConnectivityService(  558): requestNetwork for uid/pid:10211/5439 activeRequest: null callbackRequest: 155 [NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+11-29 19:28:20.187 D/OemPaidWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]
+11-29 19:28:20.187 D/MultiInternetWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]
+11-29 19:28:20.187 D/WifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]
+11-29 19:28:20.187 D/UntrustedWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=156, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]
+11-29 19:28:20.282 D/WM-SystemJobScheduler( 5439): Scheduling work ID 7ab88188-0c26-4751-833d-78cff87e655a (io.github.shoalapps.swordfish.data.SubscriptionWorker), Job ID 0
+11-29 19:28:20.290 D/ConnectivityService(  558): requestNetwork for uid/pid:10211/5439 activeRequest: null callbackRequest: 159 [NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647 isUidTracked: false
+11-29 19:28:20.291 D/OemPaidWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]
+11-29 19:28:20.291 D/MultiInternetWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]
+11-29 19:28:20.292 D/WifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]
+11-29 19:28:20.292 D/UntrustedWifiNetworkFactory(  558): got request NetworkRequest [ REQUEST id=160, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10211 RequestorUid: 10211 RequestorPkg: io.github.shoalapps.swordfish UnderlyingNetworks: Null] ]
+11-29 19:28:20.387 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:28:20.390 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:28:20.395 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:28:20.395 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:28:20.395 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:28:20.470 E/DeviceConfig(  558): Parsing int failed for location_mode
+11-29 19:28:20.602 E/ActivityThread( 5439): Failed to find provider info for io.github.shoalapps.shoal.accounts
+11-29 19:28:20.613 D/WM-WorkerWrapper( 5439): Starting work for io.github.shoalapps.swordfish.data.SubscriptionWorker
+11-29 19:28:20.624 D/CoreBackPreview(  558): Window{497c8b1 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@89dbb34, mPriority=-1, mIsAnimationCallback=false}
+11-29 19:28:21.125 D/CoreBackPreview(  558): Window{1ca8c46 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e1e8def, mPriority=-1, mIsAnimationCallback=false}
+11-29 19:28:21.156 I/ActivityTaskManager(  558): Displayed io.github.shoalapps.swordfish/.MainActivity for user 0: +1s492ms
+11-29 19:28:21.255 W/InputManager-JNI(  558): Input channel object '5d40abd Splash Screen io.github.shoalapps.swordfish (client)' was disposed without first being removed with the input manager!
+11-29 19:28:21.297 I/AppsFilter(  558): interaction: PackageSetting{3d03524 com.android.microdroid.empty_payload/10203} -> PackageSetting{89c7139 io.github.shoalapps.swordfish/10211} BLOCKED
+11-29 19:28:21.310 D/CarrierSvcBindHelper( 1094): onPackageModified: io.github.shoalapps.swordfish
+11-29 19:28:21.318 W/JobServiceContext(  558): Sending onNetworkChanged for a job that isn't started. JobStatus{8ab9a2f androidx.work.systemjobscheduler:u0a211/0 @androidx.work.systemjobscheduler@io.github.shoalapps.swordfish/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10211 NET READY}
+11-29 19:28:21.365 D/ShortcutService(  558): changing package: io.github.shoalapps.swordfish userId0
+11-29 19:28:21.365 D/ShortcutService(  558): handlePackageChanged: io.github.shoalapps.swordfish user=0
+11-29 19:28:21.381 E/SmsApplication( 1094): com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+11-29 19:28:21.389 D/ShortcutService(  558): rescanPackageIfNeeded 0@io.github.shoalapps.swordfish, forceRescan=true , isNewApp=false
+11-29 19:28:21.390 E/system_server(  558): No package ID 7f found for resource ID 0x7f07007e.
+11-29 19:28:21.391 E/system_server(  558): No package ID 7f found for resource ID 0x7f0e00a0.
+11-29 19:28:21.391 E/system_server(  558): No package ID 7f found for resource ID 0x7f070080.
+11-29 19:28:21.391 E/system_server(  558): No package ID 7f found for resource ID 0x7f0e00a2.
+11-29 19:28:21.391 E/system_server(  558): No package ID 7f found for resource ID 0x7f07007f.
+11-29 19:28:21.408 E/system_server(  558): No package ID 7f found for resource ID 0x7f0e00a1.
+11-29 19:28:21.443 E/CellBroadcastUtils( 1094): getDefaultCellBroadcastReceiverPackageName: no package found
+11-29 19:28:21.468 D/ShortcutService(  558): Package io.github.shoalapps.swordfish has 3 manifest shortcut(s), and 0 share target(s)
+11-29 19:28:21.475 D/ShortcutService(  558): Package io.github.shoalapps.swordfish updated, version 96 -> 96
+11-29 19:28:21.476 D/ShortcutService(  558): Package io.github.shoalapps.swordfish: publishing manifest shortcuts
+11-29 19:28:21.499 E/RoleControllerServiceImpl(  558): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+11-29 19:28:21.509 D/ImsResolver( 1094): maybeAddedImsService, packageName: io.github.shoalapps.swordfish
+11-29 19:28:21.534 I/AiAiEcho( 1440): AppFetcherImpl onPackageChanged io.github.shoalapps.swordfish.
+11-29 19:28:21.540 I/AiAiEcho( 1440): AppIndexer Package:[io.github.shoalapps.swordfish] UserProfile:[0] Enabled:[true].
+11-29 19:28:21.540 I/AiAiEcho( 1440): AppFetcherImplV2 updateApps package:[io.github.shoalapps.swordfish], userId:[0], reason:[package is updated.].
+11-29 19:28:21.576 E/RoleControllerServiceImpl(  558): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+11-29 19:28:21.585 E/RoleControllerServiceImpl(  558): Default/fallback role holder package doesn't qualify for the role, package: com.google.android.devicelockcontroller, role: android.app.role.SYSTEM_FINANCED_DEVICE_CONTROLLER
+11-29 19:28:21.629 D/ShortcutService(  558): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=io.github.shoalapps.swordfish
+11-29 19:28:21.639 D/ShortcutService(  558): Saving package item io.github.shoalapps.swordfish to /data/system_ce/0/shortcut_service/packages/io.github.shoalapps.swordfish.xml
+11-29 19:28:21.662 D/ShortcutService(  558): Getting shortcuts for launcher= com.android.systemuiuser=0 pkg=io.github.shoalapps.swordfish
+11-29 19:28:21.662 D/ShortcutService(  558): Getting shortcuts for launcher= com.google.android.apps.nexuslauncheruser=0 pkg=io.github.shoalapps.swordfish
+11-29 19:28:21.670 W/s.nexuslauncher( 1164): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk' with 2 weak references
+11-29 19:28:22.156 D/PackageUpdatedTask( 1164): Package updated: mOp=UPDATE packages=[io.github.shoalapps.swordfish]
+11-29 19:28:22.450 I/MediaSessionStack(  558): addSession to bottom of stack | record: io.github.shoalapps.swordfish/androidx.media3.session.id./10 (userId=0)
+11-29 19:28:22.474 E/ActivityThread( 5439): Failed to find provider info for androidx.car.app.connection
+11-29 19:28:22.483 D/MediaSessionService(  558): onSessionPlaybackStateChanged: record=io.github.shoalapps.swordfish/androidx.media3.session.id./10 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=373151, actions=7339685, custom actions=[], active item id=0, error=null}
+11-29 19:28:22.485 D/MediaSessionService(  558): onSessionActiveStateChanged: record=io.github.shoalapps.swordfish/androidx.media3.session.id./10 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=373151, actions=7339685, custom actions=[], active item id=0, error=null}
+11-29 19:28:22.487 D/MediaSessionService(  558): onSessionPlaybackStateChanged: record=io.github.shoalapps.swordfish/androidx.media3.session.id./10 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=373154, actions=7339685, custom actions=[], active item id=0, error=null}
+11-29 19:28:22.488 I/MediaPlayerList( 1074): Adding wrapped media player: io.github.shoalapps.swordfish at key: 2
+11-29 19:28:22.491 I/MediaPlayerList( 1074): Adding wrapped media player: io.github.shoalapps.swordfish at key: 2
+11-29 19:28:22.604 D/CoreBackPreview(  558): Window{3eab348 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8be24c2, mPriority=-1, mIsAnimationCallback=false}
+11-29 19:28:22.604 D/CoreBackPreview(  558): Window{3eab348 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@834f2d3, mPriority=0, mIsAnimationCallback=true}
+11-29 19:28:22.667 E/TaskPersister(  558): File error accessing recents directory (directory doesn't exist?).
+11-29 19:28:22.788 I/WM-WorkerWrapper( 5439): Worker result SUCCESS for Work [ id=7ab88188-0c26-4751-833d-78cff87e655a, class=io.github.shoalapps.swordfish.data.SubscriptionWorker, tags={ io.github.shoalapps.swordfish.data.SubscriptionWorker } ]
+11-29 19:28:23.922 D/MediaSessionService(  558): onSessionPlaybackStateChanged: record=io.github.shoalapps.swordfish/androidx.media3.session.id./10 (userId=0) playbackState=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=374590, actions=7339685, custom actions=[], active item id=0, error=null}
+11-29 19:28:23.970 D/WM-SystemJobScheduler( 5439): Scheduling work ID 7ab88188-0c26-4751-833d-78cff87e655a (io.github.shoalapps.swordfish.data.SubscriptionWorker), Job ID 1
+11-29 19:28:24.245 W/JobScheduler(  558): Job didn't exist in JobStore: 8ab9a2f {androidx.work.systemjobscheduler} #u0a211/0 @androidx.work.systemjobscheduler@io.github.shoalapps.swordfish/androidx.work.impl.background.systemjob.SystemJobService
+11-29 19:28:24.720 D/ShortcutService(  558): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=io.github.shoalapps.swordfish
+11-29 19:28:24.722 D/ShortcutService(  558): Getting shortcuts for launcher= com.google.android.asuser=0 pkg=io.github.shoalapps.swordfish
+11-29 19:28:25.856 D/ProfileInstaller( 5439): Installing profile for io.github.shoalapps.swordfish
+11-29 19:29:43.092 E/IPCThreadState(  558): Binder transaction failure. id: 447108, BR_*: 29189, error: -22 (Invalid argument)
+11-29 19:29:43.093 E/IPCThreadState(  914): Binder transaction failure. id: 447083, BR_*: 29189, error: -3 (No such process)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): Failed remote call
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): android.os.DeadObjectException
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at android.os.BinderProxy.transactNative(Native Method)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at com.android.wm.shell.recents.IRecentTasksListener$Stub$Proxy.onRecentTasksChanged(go/retraceme 2affaa3798c2c8bbee3b481cb73ba41bdb6ef6846da601c9baa6a3ad5af735e3:16)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at com.android.wm.shell.recents.RecentTasksController$IRecentTasksImpl$1$$ExternalSyntheticLambda2.accept(go/retraceme 2affaa3798c2c8bbee3b481cb73ba41bdb6ef6846da601c9baa6a3ad5af735e3:3)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at com.android.wm.shell.common.SingleInstanceRemoteListener.call(go/retraceme 2affaa3798c2c8bbee3b481cb73ba41bdb6ef6846da601c9baa6a3ad5af735e3:13)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at com.android.wm.shell.recents.RecentTasksController$IRecentTasksImpl$1.onRecentTasksChanged(go/retraceme 2affaa3798c2c8bbee3b481cb73ba41bdb6ef6846da601c9baa6a3ad5af735e3:10)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at com.android.wm.shell.recents.RecentTasksController.notifyRecentTasksChanged(go/retraceme 2affaa3798c2c8bbee3b481cb73ba41bdb6ef6846da601c9baa6a3ad5af735e3:26)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at com.android.wm.shell.recents.RecentTasksController.onTaskStackChanged(go/retraceme 2affaa3798c2c8bbee3b481cb73ba41bdb6ef6846da601c9baa6a3ad5af735e3:1)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at com.android.wm.shell.common.TaskStackListenerImpl.handleMessage(go/retraceme 2affaa3798c2c8bbee3b481cb73ba41bdb6ef6846da601c9baa6a3ad5af735e3:635)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at android.os.Looper.loop(Looper.java:317)
+11-29 19:29:43.096 E/SingleInstanceRemoteListener(  914): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+11-29 19:29:43.273 E/BpTransactionCompletedListener(  430): Failed to transact (-32)
+11-29 19:29:43.327 E/s.nexuslauncher( 5808): Not starting debugger since process cannot load the jdwp agent.
+11-29 19:29:46.178 E/SurfaceSyncGroup( 5808): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[NexusLauncherActivity]#4) as ready
+11-29 19:29:46.179 E/SurfaceSyncGroup( 5808): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[NexusLauncherActivity]#5) as ready
+11-29 19:29:46.284 V/WindowManager(  558):         {WCT{RemoteToken{fe1812 Task{1c7ee50 #52 type=standard A=10211:io.github.shoalapps.swordfish}}} m=TO_BACK f=NONE leash=Surface(name=Task=52)/@0x72e7a74 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+11-29 19:29:47.036 I/ActivityTaskManager(  558): START u0 {flg=0x10000000 cmp=io.github.shoalapps.swordfish/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=2
+11-29 19:29:47.037 V/WindowManagerShell(  914): Transition requested (#99): android.os.BinderProxy@2e409d3 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=52 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shoalapps.swordfish/.MainActivity } baseActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} topActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} numActivities=1 lastActiveTime=453620 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@248a910} topActivityType=1 pictureInPictureParams=PictureInPictureParams( aspectRatio=16/9 expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=true title=null subtitle=null isLaunchIntoPip=false) shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{ed30c09 io.github.shoalapps.swordfish.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 99 }
+11-29 19:29:47.043 D/WindowManagerShell(  914): onActivityRestartAttempt: ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}
+11-29 19:29:47.337 V/WindowManager(  558): Sent Transition (#99) createdAt=11-29 19:29:47.016 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=52 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.shoalapps.swordfish/.MainActivity } baseActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} topActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} numActivities=1 lastActiveTime=453620 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{fe1812 Task{1c7ee50 #52 type=standard A=10211:io.github.shoalapps.swordfish}}} topActivityType=1 pictureInPictureParams=PictureInPictureParams( aspectRatio=16/9 expandedAspectRatio=null sourceRectHint=null hasSetActions=false hasSetCloseAction=false isAutoPipEnabled=false isSeamlessResizeEnabled=true title=null subtitle=null isLaunchIntoPip=false) shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=ActivityInfo{771ebe3 io.github.shoalapps.swordfish.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=1080 topActivityLetterboxHeight=2400 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 99 }
+11-29 19:29:47.337 V/WindowManager(  558):         {WCT{RemoteToken{fe1812 Task{1c7ee50 #52 type=standard A=10211:io.github.shoalapps.swordfish}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=52)/@0x72e7a74 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0 taskParent=-1},
+11-29 19:29:47.648 E/ActivityThread( 5439): Failed to find provider info for io.github.shoalapps.shoal.accounts
+11-29 19:29:48.379 I/ImeTracker(  558): io.github.shoalapps.swordfish:e276db09: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+11-29 19:29:48.533 I/ImeTracker( 5808): io.github.shoalapps.swordfish:e276db09: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+11-29 19:29:48.613 I/GoogleInputMethodService( 1330): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.shoalapps.swordfish, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+11-29 19:29:48.614 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:29:50.019 E/TaskPersister(  558): File error accessing recents directory (directory doesn't exist?).
+11-29 19:29:54.222 E/native  ( 1528): E0000 00:00:1795980594.221420    3051 document-store.cc:1359] Failed to update per-doc-data with usage report
+11-29 19:29:54.961 D/CoreBackPreview(  558): Window{3eab348 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback null
+11-29 19:29:54.964 W/InputManager-JNI(  558): Input channel object '3eab348 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity (client)' was disposed without first being removed with the input manager!
+11-29 19:30:11.887 W/s.nexuslauncher( 5808): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk' with 1 weak references
+11-29 19:30:43.981 D/CoreBackPreview(  558): Window{1ca8c46 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback null
+11-29 19:30:43.987 W/InputManager-JNI(  558): Input channel object '1ca8c46 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity (client)' was disposed without first being removed with the input manager!
+11-29 19:30:43.992 E/WindowManager( 5439): android.view.WindowLeaked: Activity io.github.shoalapps.swordfish.MainActivity has leaked window com.android.internal.policy.DecorView{1d8b135 V.E...... R....... 0,0-1024,794}[MainActivity] that was originally added here
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:1246)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:1232)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:428)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:158)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.Dialog.show(Dialog.java:352)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.AlertDialog$Builder.show(AlertDialog.java:1131)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at io.github.shoalapps.common.reports.ErrorReports.askOnce(ErrorReports.kt:97)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at io.github.shoalapps.swordfish.Telemetry.askOnce(Telemetry.kt:32)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at io.github.shoalapps.swordfish.MainActivity.onCreate(MainActivity.kt:41)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.Activity.performCreate(Activity.java:9002)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.Activity.performCreate(Activity.java:8980)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.os.Looper.loop(Looper.java:317)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at java.lang.reflect.Method.invoke(Native Method)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-29 19:30:43.992 E/WindowManager( 5439): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+11-29 19:30:43.994 I/GoogleInputMethodService( 1330): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.shoalapps.swordfish, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+11-29 19:30:43.999 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:44.013 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:44.015 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:44.015 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:44.016 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): No service published for: ethernet
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:203)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.app.SystemServiceRegistry$145.createService(SystemServiceRegistry.java:2120)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:2231)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1812)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2241)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:936)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1579)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2562)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2536)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:549)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1186)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1814)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$mcNAAl1SQ4MyJPyDg8TJ2x2h0Rk(Unknown Source:0)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.os.Handler.handleCallback(Handler.java:959)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.os.Looper.loop(Looper.java:317)
+11-29 19:30:44.018 E/SystemServiceRegistry( 1031): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+11-29 19:30:44.018 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:44.103 E/ActivityThread( 5439): Failed to find provider info for io.github.shoalapps.shoal.accounts
+11-29 19:30:44.136 D/CoreBackPreview(  558): Window{6c59601 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fec28c4, mPriority=-1, mIsAnimationCallback=false}
+11-29 19:30:44.215 D/CoreBackPreview(  558): Window{6bc96fb u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8862606, mPriority=-1, mIsAnimationCallback=false}
+11-29 19:30:44.350 W/InputManager-JNI(  558): Input channel object '497c8b1 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity (client)' was disposed without first being removed with the input manager!
+11-29 19:30:44.352 I/WindowManager(  558): finishDrawing of relaunch: Window{6bc96fb u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} 465ms
+11-29 19:30:44.352 I/WindowManager(  558): setOnBackInvokedCallback(): No window state for package:io.github.shoalapps.swordfish
+11-29 19:30:44.641 W/.apps.wellbeing( 1360): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk' with 1 weak references
+11-29 19:30:54.573 W/ogle.android.as( 1440): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~f2_KxNZGGn3ueXYe7y-gAQ==/io.github.shoalapps.swordfish-H3rHAf432Klxg61Le5eaLg==/base.apk' with 1 weak references
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): No service published for: ethernet
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:203)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.app.SystemServiceRegistry$145.createService(SystemServiceRegistry.java:2120)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:2231)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1812)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.app.ContextImpl.getSystemService(ContextImpl.java:2241)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:936)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.isEthernetSupported(Tethering.java:1579)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.makeSupportedDownstreams(Tethering.java:2562)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.updateSupportedDownstreams(Tethering.java:2536)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.updateConfiguration(Tethering.java:549)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering.-$$Nest$mupdateConfiguration(Tethering.java:0)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at com.android.networkstack.tethering.Tethering$StateReceiver.onReceive(Tethering.java:1186)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1814)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$mcNAAl1SQ4MyJPyDg8TJ2x2h0Rk(Unknown Source:0)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.os.Handler.handleCallback(Handler.java:959)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.os.Handler.dispatchMessage(Handler.java:100)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.os.Looper.loop(Looper.java:317)
+11-29 19:30:55.370 E/SystemServiceRegistry( 1031): 	at android.os.HandlerThread.run(HandlerThread.java:85)
+11-29 19:30:55.460 I/GoogleInputMethodService( 1330): GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=io.github.shoalapps.swordfish, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, true)
+11-29 19:30:55.474 W/InputManager-JNI(  558): Input channel object '6bc96fb io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity (client)' was disposed without first being removed with the input manager!
+11-29 19:30:55.477 E/WindowManager( 5439): android.view.WindowLeaked: Activity io.github.shoalapps.swordfish.MainActivity has leaked window com.android.internal.policy.DecorView{d47a269 V.E...... R....... 0,0-1024,794}[MainActivity] that was originally added here
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:1246)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.view.ViewRootImpl.<init>(ViewRootImpl.java:1232)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:428)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:158)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.Dialog.show(Dialog.java:352)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.AlertDialog$Builder.show(AlertDialog.java:1131)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at io.github.shoalapps.common.reports.ErrorReports.askOnce(ErrorReports.kt:97)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at io.github.shoalapps.swordfish.Telemetry.askOnce(Telemetry.kt:32)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at io.github.shoalapps.swordfish.MainActivity.onCreate(MainActivity.kt:41)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.Activity.performCreate(Activity.java:9002)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.Activity.performCreate(Activity.java:8980)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6304)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6195)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:79)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.os.Handler.dispatchMessage(Handler.java:107)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.os.Looper.loopOnce(Looper.java:232)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.os.Looper.loop(Looper.java:317)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at java.lang.reflect.Method.invoke(Native Method)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+11-29 19:30:55.477 E/WindowManager( 5439): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+11-29 19:30:55.477 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:55.477 I/WindowManager(  558): setOnBackInvokedCallback(): No window state for package:io.github.shoalapps.swordfish
+11-29 19:30:55.490 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:55.491 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:55.491 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:55.491 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:55.491 W/PackageConfigPersister(  558): App-specific configuration not found for packageName: io.github.shoalapps.swordfish and userId: 0
+11-29 19:30:55.523 E/ActivityThread( 5439): Failed to find provider info for io.github.shoalapps.shoal.accounts
+11-29 19:30:55.542 D/CoreBackPreview(  558): Window{5fbee0a u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@11f2929, mPriority=-1, mIsAnimationCallback=false}
+11-29 19:30:55.588 D/CoreBackPreview(  558): Window{bdc59f3 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@71e7bc8, mPriority=-1, mIsAnimationCallback=false}
+11-29 19:30:55.835 W/InputManager-JNI(  558): Input channel object '6c59601 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity (client)' was disposed without first being removed with the input manager!
+11-29 19:30:55.836 I/WindowManager(  558): finishDrawing of relaunch: Window{bdc59f3 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity} 448ms
+11-29 19:30:55.836 I/WindowManager(  558): setOnBackInvokedCallback(): No window state for package:io.github.shoalapps.swordfish
+11-29 19:30:55.846 I/InputDispatcher(  558): Touched window was removed: 6c59601 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity in display %0
+11-29 19:30:59.672 I/ActivityTaskManager(  558): START u0 {act=android.intent.action.VIEW dat=materialtube://search/... flg=0x10000000 cmp=io.github.shoalapps.swordfish/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=3
+11-29 19:30:59.677 D/WindowManagerShell(  914): onActivityRestartAttempt: ComponentInfo{io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}
+11-29 19:30:59.856 E/ActivityThread( 5439): Failed to find provider info for io.github.shoalapps.shoal.accounts
+11-29 19:30:59.891 D/CoreBackPreview(  558): Window{bdc59f3 u0 io.github.shoalapps.swordfish/io.github.shoalapps.swordfish.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@420b60f, mPriority=0, mIsAnimationCallback=true}
+11-29 19:31:00.154 I/ImeTracker( 5439): io.github.shoalapps.swordfish:2b27e4a5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+11-29 19:31:00.155 I/ImeTracker( 5439): io.github.shoalapps.swordfish:2b27e4a5: onFailed at PHASE_CLIENT_REQUEST_IME_SHOW
+11-29 19:31:00.203 D/ContentCapturePerUserService(  558): Notified activity assist data for activity: Token{e9d0849 ActivityRecord{fec1c13 u0 io.github.shoalapps.swordfish/.MainActivity t52}} without a session Id
