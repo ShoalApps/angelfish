@@ -226,6 +226,7 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
         if (vm.sheetVisible) vm.collapse()
         nav.navigate("channel/${Uri.encode(url)}")
     }
+    val onHiddenChannels: () -> Unit = { nav.navigate("hidden-channels") }
     val openShort: (VideoItem) -> Unit = { short ->
         io.github.shoalapps.swordfish.ui.screens.ShortsLaunch.start = short
         vm.collapse()
@@ -351,6 +352,9 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                     }
                     composable("developer") { DeveloperSettingsScreen(onBack = { nav.popBackStack() }) }
                     composable("about") { AboutScreen(onBack = { nav.popBackStack() }) }
+                    composable("hidden-channels") {
+                        io.github.shoalapps.swordfish.ui.screens.HiddenChannelsScreen(onBack = { nav.popBackStack() })
+                    }
                     composable("login") {
                         LoginScreen(
                             onDone = { nav.navigate("channels") { popUpTo("login") { inclusive = true } } },

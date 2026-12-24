@@ -20,6 +20,7 @@ import io.github.shoalapps.swordfish.data.Comment
 import io.github.shoalapps.swordfish.data.RydVotes
 import io.github.shoalapps.swordfish.data.SbSegment
 import io.github.shoalapps.swordfish.data.WatchPositions
+import io.github.shoalapps.swordfish.data.hides
 import io.github.shoalapps.swordfish.data.VideoItem
 import io.github.shoalapps.swordfish.data.toVideo
 import io.github.shoalapps.swordfish.data.videoIdOf
@@ -272,6 +273,10 @@ class PlayerViewModel : ViewModel() {
 
     init {
         player.addListener(listener)
+        // Also keeps autoplay away from a channel hidden after the suggestions loaded.
+        viewModelScope.launch {
+            store.hiddenChannels.collect { hidden -> related = related.filterNot { hidden.hides(it) } }
+        }
         viewModelScope.launch {
             io.github.shoalapps.swordfish.data.NetworkPolicy.changes.collect {
                 val i = info

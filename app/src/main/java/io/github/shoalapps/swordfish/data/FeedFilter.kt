@@ -2,23 +2,27 @@ package io.github.shoalapps.swordfish.data
 
 import io.github.shoalapps.swordfish.AppGraph
 
-/** Applies the user's feed filters (Shorts off, live, watched, keywords) to any list of videos. */
+/** Applies the user's feed filters (Shorts off, live, watched, keywords, hidden channels) to any list of videos. */
 object FeedFilter {
-    fun apply(list: List<VideoItem>): List<VideoItem> {
+    /** [hideChannels] is off for things the user opened on purpose: a channel page or a playlist. */
+    fun apply(list: List<VideoItem>, hideChannels: Boolean = true): List<VideoItem> {
         val s = AppGraph.store.settings.value
         val keywords = s.keywordFilter.split(",").map { it.trim().lowercase() }.filter { it.isNotEmpty() }
         val watched = if (s.hideWatched) AppGraph.store.history.value.map { it.id }.toSet() else emptySet()
+        val hidden = if (hideChannels) AppGraph.store.hiddenChannels.value else emptyList()
         return list.distinctBy { it.id }.filter { v ->
             !(s.shortsDisabled && (v.isShort || v.url.contains("/shorts/"))) &&
                 !(s.hideLive && v.isLive) &&
                 v.id !in watched &&
+                !hidden.hides(v) &&
                 keywords.none { k -> v.title.lowercase().contains(k) || v.channelName.lowercase().contains(k) }
         }
     }
 
     fun entries(list: List<Entry>): List<Entry> {
         val allowed = apply(list.filterIsInstance<Entry.Video>().map { it.item }).map { it.id }.toSet()
-        return list.filter { it !is Entry.Video || it.item.id in allowed }.distinctBy { it.key() }
+        val hidden = AppGraph.store.hiddenChannels.value
+        return list.filter { if (it is Entry.Video) it.item.id in allowed else !hidden.hides(it) }.distinctBy { it.key() }
     }
 
     /** Unique key for lists; duplicates would crash a LazyColumn. */

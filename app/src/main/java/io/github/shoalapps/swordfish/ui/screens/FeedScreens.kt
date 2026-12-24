@@ -114,6 +114,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import io.github.shoalapps.swordfish.data.FeedFilter
 import io.github.shoalapps.swordfish.data.LearningTopics
+import io.github.shoalapps.swordfish.data.hides
 import io.github.shoalapps.common.expressive.PolygonShape
 import io.github.shoalapps.swordfish.ui.components.VideoRow
 import io.github.shoalapps.swordfish.ui.components.rememberCachedListState
@@ -163,6 +164,16 @@ class HomeViewModel : ViewModel() {
     }
 
     val learning get() = AppGraph.store.settings.value.feedMode == "learning"
+
+    init {
+        // Hiding a channel drops its videos from the loaded feed straight away.
+        viewModelScope.launch {
+            AppGraph.store.hiddenChannels.collect { hidden ->
+                items = items.filterNot { hidden.hides(it) }
+                shorts = shorts.filterNot { hidden.hides(it) }
+            }
+        }
+    }
 
     fun chips(): List<String> =
         if (learning) listOf("All") + AppGraph.store.settings.value.learningTopics.mapNotNull { LearningTopics.of(it)?.label }
@@ -489,6 +500,12 @@ class SubsViewModel : ViewModel() {
         private set
     private var loadedFor: Int = -1
     private var job: Job? = null
+
+    init {
+        viewModelScope.launch {
+            AppGraph.store.hiddenChannels.collect { hidden -> items = items.filterNot { hidden.hides(it) } }
+        }
+    }
 
     fun loadIfNeeded() {
         val key = AppGraph.store.subs.value.hashCode() * 31 + AppGraph.store.signedIn.hashCode()

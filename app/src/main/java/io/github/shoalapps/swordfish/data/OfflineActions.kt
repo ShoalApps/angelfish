@@ -59,7 +59,7 @@ class OfflineActions(context: Context) {
             if (key == "VLLL" && it.kind == "rating") { if (it.value == "like") ids.add(it.target) else ids.remove(it.target) }
             if (key == "VLWL" && it.kind == "watchLater") ids.add(it.target)
         }
-        return FeedFilter.apply(saved.filter { it.id in ids })
+        return FeedFilter.apply(saved.filter { it.id in ids }, hideChannels = false)
     }
     fun rememberPlaylist(key: String, list: List<VideoItem>) {
         val owner = identity() ?: return
