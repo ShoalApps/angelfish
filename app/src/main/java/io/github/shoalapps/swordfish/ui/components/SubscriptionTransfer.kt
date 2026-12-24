@@ -93,7 +93,7 @@ fun rememberSubscriptionTransfer(): SubscriptionTransferActions {
         )
     }
     return SubscriptionTransferActions(busy, export = {
-        try { exportPicker.launch("angelfish-subscriptions.json") }
+        try { exportPicker.launch("cuttletube-subscriptions.json") }
         catch (_: Exception) { message = "Could not open the file picker. Please try again." }
     }, import = {
         // Providers label CSV files in all sorts of ways; the codec checks the content.

@@ -7,6 +7,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+// Set by GitHub Actions, so builds follow the organisation and repository if either is renamed.
+val repository = System.getenv("GITHUB_REPOSITORY")?.takeIf { it.count { c -> c == '/' } == 1 } ?: "ShoalApps/angelfish"
+val owner = repository.substringBefore('/')
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
 
 android {
@@ -14,15 +17,19 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        // Shoal\'s Sentry address, given to release builds by CI; blank means reports are off.
+        // Cuttle Apps' Sentry address, given to release builds by CI; blank means reports are off.
         buildConfigField("String", "SENTRY_DSN", "\"${System.getenv("SENTRY_DSN") ?: ""}\"")
         buildConfigField("String", "RELEASE_DATE", "\"${LocalDate.now(ZoneOffset.UTC)}\"")
+        buildConfigField("String", "REPOSITORY", "\"$repository\"")
+        buildConfigField("String", "OWNER", "\"$owner\"")
+        buildConfigField("String", "SITE", "\"${owner.lowercase()}.github.io\"")
+        // Never changes, whatever the app is called: Android and updates know the app by it.
         applicationId = "io.github.shoalapps.swordfish"
         minSdk = 26
         targetSdk = 36
         versionCode = buildNumber
         versionName = "0.1.$buildNumber"
-        resValue("string", "app_name", "Angelfish")
+        resValue("string", "app_name", "CuttleTube")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -54,7 +61,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-dev"
-            resValue("string", "app_name", "Angelfish Dev")
+            resValue("string", "app_name", "CuttleTube Dev")
         }
     }
 

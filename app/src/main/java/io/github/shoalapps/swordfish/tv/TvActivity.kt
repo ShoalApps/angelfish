@@ -126,8 +126,8 @@ class TvActivity : ComponentActivity() {
                     web.loadUrl("about:blank")
                     android.app.AlertDialog.Builder(this@TvActivity)
                         .setTitle(io.github.shoalapps.swordfish.AppLanguage.translate("Data Saver is on"))
-                        .setMessage(io.github.shoalapps.swordfish.AppLanguage.translate("Connect to unmetered Wi-Fi for TV mode, or use Angelfish's video player to keep watching with data limits."))
-                        .setPositiveButton(io.github.shoalapps.swordfish.AppLanguage.translate("Back to Angelfish")) { _, _ -> finish() }
+                        .setMessage(io.github.shoalapps.swordfish.AppLanguage.translate("Connect to unmetered Wi-Fi for TV mode, or use CuttleTube's video player to keep watching with data limits."))
+                        .setPositiveButton(io.github.shoalapps.swordfish.AppLanguage.translate("Back to CuttleTube")) { _, _ -> finish() }
                         .setOnCancelListener { finish() }
                         .show()
                 }
@@ -248,14 +248,14 @@ class TvActivity : ComponentActivity() {
 
 /**
  * The identity shown to YouTube. Its TV app only opens for TV/console browsers, so like VacuumTube
- * this is a Cobalt (YouTube's TV browser) user agent in Cobalt's exact format, naming Shoal as
+ * this is a Cobalt (YouTube's TV browser) user agent in Cobalt's exact format, naming CuttleTube as
  * the device.
  */
 object TvIdentity {
     private const val COBALT = "27.lts.3.1040976-gold"
     private const val V8 = "13.8.258.54"
     private const val STARBOARD = 18
-    private const val BRAND = "Angelfish"
+    private const val BRAND = "CuttleTube"
 
     private fun chipset(): String = when (Build.SUPPORTED_ABIS.firstOrNull()) {
         "arm64-v8a" -> "arm64"

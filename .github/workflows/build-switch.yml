@@ -32,12 +32,12 @@ jobs:
           cd "$RUNNER_TEMP/angelfish-switch"
           PORTLIBS_DIR="$GITHUB_WORKSPACE/.cache/portlibs-switch" ./build.sh
           mkdir -p "$GITHUB_WORKSPACE/dist"
-          cp cmake-build-switch/angelfish_switch.nro "$GITHUB_WORKSPACE/dist/Angelfish.nro"
+          cp cmake-build-switch/angelfish_switch.nro "$GITHUB_WORKSPACE/dist/CuttleTube.nro"
           cd "$GITHUB_WORKSPACE/dist"
-          sha256sum Angelfish.nro > SHA256SUMS.txt
+          sha256sum CuttleTube.nro > SHA256SUMS.txt
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Angelfish-Switch
+          name: CuttleTube-Switch
           path: dist/
           if-no-files-found: error

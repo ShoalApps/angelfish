@@ -484,7 +484,7 @@ fun HomeScreen(
     if (showFeedSheet) FeedSheet { showFeedSheet = false }
 }
 
-/** Small expressive logo: the shoal on the app's scalloped shape, and its name. */
+/** Small expressive logo: the cuttlefish on the app's scalloped shape, and its name. */
 @Composable
 fun AppLogo() {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -493,11 +493,11 @@ fun AppLogo() {
             Modifier.size(30.dp).clip(shape).background(MaterialTheme.colorScheme.primary),
             contentAlignment = Alignment.Center,
         ) {
-            // The launcher icon's fish, in one colour.
+            // The launcher icon's cuttlefish, in one colour.
             Icon(androidx.compose.ui.res.painterResource(io.github.shoalapps.swordfish.R.drawable.ic_launcher_mono), null, Modifier.requiredSize(50.dp), tint = MaterialTheme.colorScheme.onPrimary)
         }
         Text(
-            "Angelfish",
+            "CuttleTube",
             fontWeight = FontWeight.Black,
             letterSpacing = (-0.5).sp,
             modifier = Modifier.padding(start = 6.dp),
@@ -952,7 +952,7 @@ fun YouScreen(
                         modifier = Modifier.clickable { io.github.shoalapps.swordfish.tv.TvActivity.open(context) },
                     )
                     ListItem(
-                        headlineContent = { Text("About Angelfish") },
+                        headlineContent = { Text("About CuttleTube") },
                         leadingContent = { Icon(Icons.Outlined.Info, null) },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                         modifier = Modifier.clickable(onClick = onAbout),

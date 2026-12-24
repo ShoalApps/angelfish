@@ -16,7 +16,7 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.hardware.gamepad" android:required="false" />
 
-    <!-- Shoal takes over updates when it is installed. -->
+    <!-- The Cuttle Apps installer (once Shoal) takes over updates when it is installed. -->
     <queries>
         <package android:name="io.github.shoalapps.shoal" />
     </queries>
@@ -32,7 +32,7 @@
         <package android:name="com.aaronateataco.materialtube" />
     </queries>
 
-    <!-- Accounts from Shoal (signature-protected). -->
+    <!-- Accounts from the Cuttle Apps installer (signature-protected). -->
     <uses-permission android:name="io.github.shoalapps.permission.ACCOUNTS" />
     <queries>
         <provider android:authorities="io.github.shoalapps.shoal.accounts" />
@@ -121,7 +121,7 @@
             </intent-filter>
         </service>
         <!-- Home-screen widget. -->
-        <receiver android:name=".widget.SwordfishWidgetReceiver" android:exported="false" android:label="Angelfish">
+        <receiver android:name=".widget.SwordfishWidgetReceiver" android:exported="false" android:label="CuttleTube">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

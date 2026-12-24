@@ -6,7 +6,7 @@ import android.webkit.CookieManager
 import org.json.JSONObject
 
 /**
- * Accounts you signed into in Shoal. The Manager shares them through a provider only
+ * Accounts you signed into in the Cuttle Apps installer. The Manager shares them through a provider only
  * apps signed with the same key can read; this app picks them up on launch and on return.
  */
 object ManagerAccounts {

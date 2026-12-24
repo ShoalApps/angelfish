@@ -128,7 +128,7 @@ fun SettingsScreen(
         item(key = "support") {
             val ctx = androidx.compose.ui.platform.LocalContext.current
             SupportCard(
-                title = AppLanguage.text("Support Shoal"),
+                title = AppLanguage.text("Support Cuttle Apps"),
                 description = AppLanguage.text("Free, open source and ad-free. Donations on Liberapay keep it going."),
                 donateLabel = AppLanguage.text("Donate"),
                 onDonateLabel = "Donate on Liberapay",
@@ -298,14 +298,14 @@ fun SettingsScreen(
             row { sh ->
                 val context = androidx.compose.ui.platform.LocalContext.current
                 if (io.github.shoalapps.swordfish.ShoalManager.installed(context)) {
-                    Link("Managed by Shoal", "Updates are checked and installed by Shoal", sh) { io.github.shoalapps.swordfish.ShoalManager.checkForUpdates(context) }
+                    Link("Managed by Cuttle Apps", "Updates are checked and installed by Cuttle Apps", sh) { io.github.shoalapps.swordfish.ShoalManager.checkForUpdates(context) }
                 } else {
                     Toggle("Check for updates", "Look for a new version on GitHub once a day", s.autoUpdate, sh) { v -> update { it.copy(autoUpdate = v) } }
                 }
             }
             row { sh ->
                 val context = androidx.compose.ui.platform.LocalContext.current
-                Link("Check for updates now", "Opens Shoal", sh) { io.github.shoalapps.swordfish.ShoalManager.checkForUpdates(context) }
+                Link("Check for updates now", "Opens Cuttle Apps", sh) { io.github.shoalapps.swordfish.ShoalManager.checkForUpdates(context) }
             }
         }
 
@@ -322,7 +322,7 @@ fun SettingsScreen(
                 }
             }
             if (s.developerMode) row { sh -> Link("Developer settings", "Advanced tweaks, filters and debugging", sh, onClick = onDeveloper) }
-            row { sh -> Link("About Angelfish", "Version, credits and licence", sh, onClick = onAbout) }
+            row { sh -> Link("About CuttleTube", "Version, credits and licence", sh, onClick = onAbout) }
         }
     }
 
@@ -506,7 +506,7 @@ fun AboutScreen(onBack: () -> Unit) {
         item {
             Column(Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 MorphingAvatar("https://github.com/$GITHUB_USER.png?size=460", 200.dp)
-                Text("Angelfish", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black, modifier = Modifier.padding(top = 20.dp))
+                Text("CuttleTube", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black, modifier = Modifier.padding(top = 20.dp))
                 Text(
                     "Made by @$GITHUB_USER",
                     style = MaterialTheme.typography.titleMedium,
@@ -535,12 +535,12 @@ fun AboutScreen(onBack: () -> Unit) {
                     }
                 }
             }
-            row { sh -> Link("Check for updates", "Opens Shoal", sh) { io.github.shoalapps.swordfish.ShoalManager.checkForUpdates(context) } }
+            row { sh -> Link("Check for updates", "Opens Cuttle Apps", sh) { io.github.shoalapps.swordfish.ShoalManager.checkForUpdates(context) } }
             if (io.github.shoalapps.swordfish.Telemetry.available) row { sh -> Toggle("Send error reports", "Anonymous crash and error reports help fix bugs. Never your accounts or history.", io.github.shoalapps.swordfish.Telemetry.enabled, sh) { v -> io.github.shoalapps.swordfish.Telemetry.setEnabled(context, v) } }
-            row { sh -> Link("Privacy policy", "What Angelfish sends, and to whom", sh) { openExternal(context, "https://shoalapps.github.io/privacy.html") } }
-            row { sh -> Link("Legal", "Licences, trademarks and notices", sh) { openExternal(context, "https://shoalapps.github.io/legal.html") } }
-            row { sh -> Link("Source code", "github.com/ShoalApps/angelfish", sh) { openExternal(context, "https://github.com/ShoalApps/angelfish") } }
-            row { sh -> Link("Website", "shoalapps.github.io", sh) { openExternal(context, "https://shoalapps.github.io") } }
+            row { sh -> Link("Privacy policy", "What CuttleTube sends, and to whom", sh) { openExternal(context, io.github.shoalapps.swordfish.Addresses.PRIVACY) } }
+            row { sh -> Link("Legal", "Licences, trademarks and notices", sh) { openExternal(context, io.github.shoalapps.swordfish.Addresses.LEGAL) } }
+            row { sh -> Link("Source code", io.github.shoalapps.swordfish.Addresses.SOURCE, sh) { openExternal(context, io.github.shoalapps.swordfish.Addresses.REPOSITORY) } }
+            row { sh -> Link("Website", io.github.shoalapps.swordfish.Addresses.SITE, sh) { openExternal(context, io.github.shoalapps.swordfish.Addresses.WEBSITE) } }
         }
         group("Licence") {
             row { sh ->
@@ -655,7 +655,7 @@ private fun SettingsScaffold(title: String, onBack: () -> Unit, content: android
     }
 }
 
-// The settings tiles come from the shared Shoal library (shoal-expressive), so every app looks the same.
+// The settings tiles come from the shared Cuttle Apps library (shoal-expressive), so every app looks the same.
 private typealias GroupBuilder = io.github.shoalapps.common.expressive.SettingsGroupBuilder
 
 private fun androidx.compose.foundation.lazy.LazyListScope.group(title: String, showTitle: Boolean = true, build: GroupBuilder.() -> Unit) =

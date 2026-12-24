@@ -1,4 +1,4 @@
-/* Angelfish TV mode. Includes VacuumTube 2.1.1 (https://github.com/shy1132/VacuumTube), MIT License, Copyright (c) 2025-2026 shy. */
+/* CuttleTube TV mode. Includes VacuumTube 2.1.1 (https://github.com/shy1132/VacuumTube), MIT License, Copyright (c) 2025-2026 shy. */
 (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __commonJS = (cb, mod) => function __require() {
@@ -22,7 +22,7 @@
   var require_gamepad = __commonJS({
     "tv/gamepad.js"() {
       var pad = {
-        id: "Shoal controller (STANDARD GAMEPAD)",
+        id: "CuttleTube controller (STANDARD GAMEPAD)",
         index: 0,
         connected: false,
         mapping: "standard",
@@ -770,7 +770,7 @@
   // tv/shims/os.js
   var require_os = __commonJS({
     "tv/shims/os.js"(exports, module) {
-      module.exports = { hostname: () => "Shoal", platform: () => "android", release: () => "", arch: () => "arm64", networkInterfaces: () => ({}), type: () => "Linux" };
+      module.exports = { hostname: () => "CuttleTube", platform: () => "android", release: () => "", arch: () => "arm64", networkInterfaces: () => ({}), type: () => "Linux" };
     }
   });
 

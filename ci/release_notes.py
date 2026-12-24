@@ -40,7 +40,7 @@ def main():
 
     markdown = "## What's new\n\n" + "\n".join(bullets)
     markdown += (
-        "\n\nInstall `Angelfish.apk` below. Angelfish is free software under the GPL-3.0 "
+        "\n\nInstall `CuttleTube.apk` below. CuttleTube, formerly Angelfish, is free software under the GPL-3.0 "
         "and is not affiliated with Google or YouTube.\n"
     )
     Path(body_path).write_text(markdown, encoding="utf-8")

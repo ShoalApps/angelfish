@@ -123,7 +123,7 @@ object AppGraph {
     }
 
     /** After signing in: load the profile and pull in YouTube subscriptions. */
-    /** Takes up accounts signed into in Shoal, when they've changed. */
+    /** Takes up accounts signed into in the Cuttle Apps installer, when they've changed. */
     fun pullManagerAccounts() {
         val s = ManagerAccounts.read(app) ?: return
         if (!ManagerAccounts.changed(app, s)) return
@@ -167,7 +167,7 @@ object AppGraph {
 
     /** Looks for a newer release: at most once a day automatically, or right away when asked. */
     fun checkForUpdate(force: Boolean = false) {
-        // Shoal handles updates when it is installed.
+        // The Cuttle Apps installer handles updates when it is installed.
         if (!force && io.github.shoalapps.swordfish.ShoalManager.installed(app)) return
         val U = io.github.shoalapps.swordfish.data.Updater
         if (!U.canUpdate(app)) {
