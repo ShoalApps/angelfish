@@ -90,6 +90,13 @@ class PlayerViewModel : ViewModel() {
     var sleepMinutes by mutableIntStateOf(0)
         private set
     private var sleepAtMs = 0L
+    /** Seconds until the sleep timer pauses, while it's counting down. */
+    var sleepSecondsLeft by mutableLongStateOf(0L)
+        private set
+
+    /** The section being repeated in this video, if any. */
+    var repeat by mutableStateOf(SectionRepeat())
+        private set
 
     // Comments
     var comments by mutableStateOf<List<Comment>>(emptyList())
@@ -118,6 +125,8 @@ class PlayerViewModel : ViewModel() {
     var skipped by mutableStateOf<SbSegment?>(null)
         private set
     private val skippedIds = mutableSetOf<String>()
+    /** Those skipped for you, rather than gone back into: a repeated section skips them again. */
+    private val autoSkippedIds = mutableSetOf<String>()
 
     // Sheet: 0 = mini player, 1 = full screen watch page
     val expand = Animatable(0f)
@@ -144,14 +153,20 @@ class PlayerViewModel : ViewModel() {
     private var lastWatchSaveMs = 0L
     private var completedVideo = false
 
+    val isLive: Boolean
+        get() = current?.isLive == true || player.isCurrentMediaItemLive ||
+            info?.streamType == org.schabi.newpipe.extractor.stream.StreamType.LIVE_STREAM ||
+            info?.streamType == org.schabi.newpipe.extractor.stream.StreamType.AUDIO_LIVE_STREAM
+
+    /** A section needs a loaded video with a fixed length, so not a live stream. */
+    val canRepeat: Boolean
+        get() = !loading && durationMs > 0 && player.duration > 0 && !isLive
+
     /** Snapshot Media3 on its application thread; Store writes the immutable copy on IO. */
     fun saveWatchPosition() {
         val video = current ?: return
         if (loading || completedVideo || player.currentMediaItem?.mediaId != video.id || player.duration <= 0) return
-        val live = video.isLive || player.isCurrentMediaItemLive ||
-            info?.streamType == org.schabi.newpipe.extractor.stream.StreamType.LIVE_STREAM ||
-            info?.streamType == org.schabi.newpipe.extractor.stream.StreamType.AUDIO_LIVE_STREAM
-        store.recordWatchPosition(video.copy(isLive = live), player.currentPosition.coerceAtLeast(0), player.duration)
+        store.recordWatchPosition(video.copy(isLive = isLive), player.currentPosition.coerceAtLeast(0), player.duration)
         lastWatchSaveMs = android.os.SystemClock.elapsedRealtime()
     }
 
@@ -265,7 +280,7 @@ class PlayerViewModel : ViewModel() {
             completedVideo = false
             // Going back into a segment means you want to watch it: don't skip it, and load it.
             val pos = new.positionMs / 1000.0
-            segments.firstOrNull { pos >= it.startSec && pos < it.endSec - 0.4 }?.let { skippedIds += it.uuid }
+            segments.firstOrNull { pos >= it.startSec && pos < it.endSec - 0.4 }?.let { skippedIds += it.uuid; autoSkippedIds -= it.uuid }
             planSkips()
         }
         override fun onPlayerError(e: PlaybackException) = onPlaybackFailed(e)
@@ -327,18 +342,27 @@ class PlayerViewModel : ViewModel() {
             val idx = chapters.indexOfLast { it.startMs <= positionMs }
             if (idx != chapterIndex) chapterIndex = idx
         }
-        if (sleepMinutes > 0 && System.currentTimeMillis() >= sleepAtMs) {
-            player.pause()
-            sleepMinutes = 0
+        if (sleepMinutes > 0) {
+            val now = System.currentTimeMillis()
+            sleepSecondsLeft = secondsLeft(sleepAtMs, now)
+            if (now >= sleepAtMs) {
+                player.pause()
+                sleepMinutes = 0
+            }
         }
         // While wanting to play, not just playing: loading stops at a segment, so the player may be
         // waiting there for the skip.
         if (!player.playWhenReady) return
+        repeat = repeat.at(positionMs)
+        repeat.loopFrom(positionMs)?.let { restartSection(it); return }
         val pos = positionMs / 1000.0
         val seg = segments.firstOrNull {
             it.uuid !in skippedIds && pos >= it.startSec && pos < it.endSec - 0.4
         } ?: return
         skippedIds += seg.uuid
+        autoSkippedIds += seg.uuid
+        // A skip that would leave the repeated section goes back to its start instead.
+        repeat.loopFrom((seg.endSec * 1000).toLong())?.let { restartSection(it); return }
         val dur = player.duration
         if (dur > 0 && seg.endSec * 1000 >= dur - 1500) {
             // It runs to the end (an outro): that's the end of the video, so finish as if it ended,
@@ -357,8 +381,25 @@ class PlayerViewModel : ViewModel() {
         }
     }
 
+    private fun restartSection(startMs: Long) {
+        // Segments skipped on the last time round are skipped again.
+        skippedIds.removeAll(autoSkippedIds)
+        autoSkippedIds.clear()
+        endHandled = false
+        completedVideo = false
+        player.seekTo(startMs)
+        planSkips()
+    }
+
     private fun onEnded() {
         if (endHandled || loading || current == null) return
+        // A section that runs to the end repeats, unless you asked to sleep at the end of the video.
+        val again = repeat.loopAtVideoEnd()
+        if (again != null && sleepMinutes != -1) {
+            restartSection(again)
+            player.play()
+            return
+        }
         endHandled = true
         completedVideo = true
         current?.let { store.removeWatchPosition(it.id) }
@@ -535,7 +576,9 @@ class PlayerViewModel : ViewModel() {
         endHandled = false
         if (!keepRecovered) recovered = false
         info = null; error = null; onlyYouTubeCanPlay = false; segments = emptyList(); votes = null; rating = Rating.NONE
-        related = emptyList(); skipped = null; skippedIds.clear(); firstFrame = false
+        related = emptyList(); skipped = null; skippedIds.clear(); autoSkippedIds.clear(); firstFrame = false
+        // A silent reload of the same video keeps the section.
+        if (!keepRecovered) repeat = SectionRepeat()
         comments = emptyList(); commentsNext = null; commentsError = null; replies.clear()
         captionTracks = emptyList(); captionTrack = null; cues = emptyList(); captionText = null
         chapters = emptyList(); chapterIndex = -1
@@ -798,8 +841,32 @@ class PlayerViewModel : ViewModel() {
 
     fun setSleepTimer(minutes: Int) {
         sleepMinutes = minutes
-        if (minutes > 0) sleepAtMs = System.currentTimeMillis() + minutes * 60_000L
+        if (minutes > 0) {
+            sleepAtMs = System.currentTimeMillis() + minutes * 60_000L
+            sleepSecondsLeft = minutes * 60L
+        }
     }
+
+    /** Ten more minutes on a running timer. */
+    fun extendSleepTimer() {
+        if (sleepMinutes <= 0) return
+        val now = System.currentTimeMillis()
+        sleepAtMs = extendSleep(sleepAtMs, now)
+        sleepSecondsLeft = secondsLeft(sleepAtMs, now)
+    }
+
+    fun setRepeatStart() {
+        if (canRepeat) repeat = repeat.withStart(player.currentPosition)
+    }
+
+    /** Returns false if here is before the start, or too close to it. */
+    fun setRepeatEnd(): Boolean {
+        if (!canRepeat) return false
+        repeat = repeat.withEnd(player.currentPosition) ?: return false
+        return true
+    }
+
+    fun clearRepeat() { repeat = SectionRepeat() }
 
     fun toggleLoop() = store.updateSettings { it.copy(loopVideo = !it.loopVideo) }
     fun toggleAutoplay() = store.updateSettings { it.copy(autoplayNext = !it.autoplayNext) }
@@ -835,7 +902,7 @@ class PlayerViewModel : ViewModel() {
     }
 
     fun seekBy(ms: Long) = seekTo((player.currentPosition + ms).coerceAtLeast(0))
-    fun seekTo(ms: Long) { endHandled = false; completedVideo = false; player.seekTo(ms) }
+    fun seekTo(ms: Long) { endHandled = false; completedVideo = false; repeat = repeat.seekedTo(ms); player.seekTo(ms) }
 
     fun showSheet(target: Float) {
         sheetVisible = true
@@ -855,6 +922,7 @@ class PlayerViewModel : ViewModel() {
         sheetVisible = false
         fullscreen = false
         current = null
+        repeat = SectionRepeat()
         store.queueCurrent(null)
         AppGraph.offline.watching(null)
         info = null

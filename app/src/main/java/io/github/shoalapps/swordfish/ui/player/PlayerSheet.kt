@@ -22,6 +22,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -53,7 +55,10 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Flag
+import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.foundation.layout.imePadding
@@ -87,6 +92,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import io.github.shoalapps.common.ui.LocalisedText as Text
 import androidx.compose.runtime.Composable
@@ -94,6 +100,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -141,6 +148,11 @@ import io.github.shoalapps.swordfish.data.VideoItem
 import io.github.shoalapps.swordfish.data.formatCount
 import io.github.shoalapps.swordfish.data.formatDuration
 import io.github.shoalapps.swordfish.player.CommentRatings
+import io.github.shoalapps.swordfish.player.MAX_SPEED
+import io.github.shoalapps.swordfish.player.MIN_SPEED
+import io.github.shoalapps.swordfish.player.formatSpeed
+import io.github.shoalapps.swordfish.player.snapSpeed
+import io.github.shoalapps.swordfish.player.withTimestamp
 import io.github.shoalapps.swordfish.player.PlayerViewModel
 import io.github.shoalapps.swordfish.ui.components.Avatar
 import io.github.shoalapps.swordfish.ui.components.ErrorState
@@ -1057,6 +1069,7 @@ private fun SeekBar(
 @Composable
 private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
     val settings by AppGraph.store.settings.collectAsState()
+    val context = LocalContext.current
     var page by remember { mutableStateOf("main") }
     ModalBottomSheet(onDismissRequest = onDismiss) {
         AnimatedContent(
@@ -1068,11 +1081,12 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
             },
             label = "options",
         ) { current ->
-            Column(Modifier.padding(bottom = 24.dp)) {
+            // Scrolls, for the longer pages on a short (landscape) screen.
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
                 when (current) {
                     "main" -> {
                         OptionRow(Icons.Rounded.Tune, "Quality", "${vm.quality}p") { page = "quality" }
-                        OptionRow(Icons.Rounded.Speed, "Playback speed", if (vm.speed == 1f) "Normal" else "${vm.speed}x") { page = "speed" }
+                        OptionRow(Icons.Rounded.Speed, "Playback speed", if (vm.speed == 1f) "Normal" else formatSpeed(vm.speed)) { page = "speed" }
                         OptionRow(Icons.Rounded.Tune, "Audio track",
                             vm.audioTracks.firstOrNull { it.id == vm.audioTrackId }?.label ?: "Unavailable") {
                             if (vm.audioTracks.isNotEmpty()) page = "audio"
@@ -1085,10 +1099,25 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
                         OptionRow(
                             Icons.Rounded.Bedtime,
                             "Sleep timer",
-                            when (vm.sleepMinutes) { 0 -> "Off"; -1 -> "End of video"; else -> "${vm.sleepMinutes} minutes" },
+                            when (vm.sleepMinutes) { 0 -> "Off"; -1 -> "End of video"; else -> "${formatDuration(vm.sleepSecondsLeft)} left" },
                         ) { page = "sleep" }
+                        val canRepeat = vm.canRepeat
+                        OptionRow(
+                            Icons.Rounded.RepeatOne,
+                            "Repeat a section",
+                            if (!canRepeat) "Unavailable" else sectionText(vm.repeat.startMs, vm.repeat.endMs),
+                        ) { if (canRepeat) page = "repeat" }
                         SwitchRow(Icons.Rounded.Repeat, "Loop video", settings.loopVideo) { vm.toggleLoop() }
                         SwitchRow(Icons.Rounded.SlowMotionVideo, "Autoplay", settings.autoplayNext) { vm.toggleAutoplay() }
+                        val item = vm.current
+                        if (item != null && !vm.loading && !vm.isLive) {
+                            val seconds = vm.positionMs / 1000
+                            OptionRow(Icons.Rounded.Share, "Share at current time", formatDuration(seconds)) {
+                                val link = io.github.shoalapps.swordfish.data.FeedFilter.shareUrl(item.id, item.url, seconds)
+                                shareVideo(context, withTimestamp(link, seconds))
+                                onDismiss()
+                            }
+                        }
                     }
                     "quality" -> {
                         SheetTitle("Quality for current video") { page = "main" }
@@ -1106,8 +1135,22 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
                     }
                     "speed" -> {
                         SheetTitle("Playback speed") { page = "main" }
+                        // Applied when you let go, so dragging doesn't save every step.
+                        var slid by remember(vm.speed) { mutableFloatStateOf(vm.speed) }
+                        Text(
+                            formatSpeed(slid),
+                            style = MaterialTheme.typography.titleLarge,
+                            modifier = Modifier.align(Alignment.CenterHorizontally),
+                        )
+                        Slider(
+                            value = slid,
+                            onValueChange = { slid = snapSpeed(it) },
+                            onValueChangeFinished = { vm.changeSpeed(slid) },
+                            valueRange = MIN_SPEED..MAX_SPEED,
+                            modifier = Modifier.padding(horizontal = 24.dp),
+                        )
                         listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 3f).forEach { sp ->
-                            PickRow(if (sp == 1f) "Normal" else "${sp}x", abs(sp - vm.speed) < 0.01f) { vm.changeSpeed(sp); onDismiss() }
+                            PickRow(if (sp == 1f) "Normal" else formatSpeed(sp), abs(sp - vm.speed) < 0.01f) { vm.changeSpeed(sp); onDismiss() }
                         }
                     }
                     "captions" -> {
@@ -1119,9 +1162,41 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
                     }
                     "sleep" -> {
                         SheetTitle("Sleep timer") { page = "main" }
+                        if (vm.sleepMinutes > 0) {
+                            OptionRow(Icons.Rounded.Add, "Add 10 minutes", "${formatDuration(vm.sleepSecondsLeft)} left") { vm.extendSleepTimer() }
+                        }
                         io.github.shoalapps.swordfish.player.sleepChoices.forEach { m ->
                             val label = when (m) { 0 -> "Off"; -1 -> "End of video"; else -> "$m minutes" }
                             PickRow(label, vm.sleepMinutes == m) { vm.setSleepTimer(m); onDismiss() }
+                        }
+                    }
+                    "repeat" -> {
+                        SheetTitle("Repeat a section") { page = "main" }
+                        var rejected by remember { mutableStateOf(false) }
+                        val section = vm.repeat
+                        Text(
+                            "Current time: ${formatDuration(vm.positionMs / 1000)}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                        OptionRow(Icons.Rounded.Flag, "Set start here", section.startMs?.let { formatDuration(it / 1000) } ?: "Not set") {
+                            vm.setRepeatStart()
+                            rejected = false
+                        }
+                        OptionRow(Icons.Rounded.Flag, "Set end here", section.endMs?.let { formatDuration(it / 1000) } ?: "Not set") {
+                            rejected = !vm.setRepeatEnd()
+                        }
+                        if (rejected) {
+                            Text(
+                                if (section.startMs == null) "Set the start first" else "The end must be at least a second after the start",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.padding(horizontal = 16.dp),
+                            )
+                        }
+                        if (section.startMs != null) {
+                            OptionRow(Icons.Rounded.Close, "Clear", "") { vm.clearRepeat(); rejected = false }
                         }
                     }
                 }
@@ -1129,6 +1204,10 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
         }
     }
 }
+
+/** "1:02 – 2:10", or "Off" until there's a start. */
+private fun sectionText(startMs: Long?, endMs: Long?): String =
+    if (startMs == null) "Off" else "${formatDuration(startMs / 1000)} – ${endMs?.let { formatDuration(it / 1000) } ?: "…"}"
 
 @Composable
 private fun OptionRow(icon: ImageVector, title: String, value: String, onClick: () -> Unit) {
