@@ -560,6 +560,8 @@ fun SubscriptionsScreen(
     val columns = feedColumns()
     val online by AppGraph.online.collectAsState()
     LaunchedEffect(online) { vm.load(false) }
+    // Outside the list, so the result dialog survives the empty state going away.
+    val transfer = io.github.shoalapps.swordfish.ui.components.rememberSubscriptionTransfer()
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
@@ -587,7 +589,9 @@ fun SubscriptionsScreen(
                             Icons.Rounded.Subscriptions,
                             "No subscriptions yet",
                             "Sign in from the You tab, or search for creators and tap Subscribe.",
-                        )
+                        ) {
+                            OutlinedButton(onClick = { transfer.import() }, enabled = !transfer.busy) { Text("Import subscriptions") }
+                        }
                     }
                     return@LazyColumn
                 }
