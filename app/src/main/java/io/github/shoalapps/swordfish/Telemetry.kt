@@ -21,6 +21,7 @@ object Telemetry {
         sendLabel = "Send reports",
         declineLabel = "No thanks",
         privacyLabel = "Privacy policy",
+        privacyUrl = Addresses.PRIVACY,
     ))
 
     /** Whether reports are on (for the Settings switch). */
