@@ -569,5 +569,7 @@
   "{0} videos": "{0} Videos",
   "{0} views": "{0} Ansichten",
   "{0} {1}{2} ago": "{0} {1}{2} Vorher",
-  "{0}p (default)": "{0}p (Standard)"
+  "{0}p (default)": "{0}p (Standard)",
+  "Pitch black": "Tiefschwarz",
+  "Pure black backgrounds in the dark theme": "Rein schwarze Hintergründe im dunklen Design"
 }

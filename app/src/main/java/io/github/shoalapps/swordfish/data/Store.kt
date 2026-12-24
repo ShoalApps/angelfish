@@ -16,6 +16,8 @@ data class Settings(
     /** 0 = follow system, 1 = light, 2 = dark */
     val theme: Int = 0,
     val dynamicColor: Boolean = true,
+    /** Pure black backgrounds whenever the dark theme shows */
+    val pitchBlack: Boolean = false,
 
     // Feed
     /** "recommended" or "learning" */

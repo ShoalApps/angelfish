@@ -569,5 +569,7 @@
   "{0} videos": "{0} video's",
   "{0} views": "{0} weergaven",
   "{0} {1}{2} ago": "{0} {1}{2} geleden",
-  "{0}p (default)": "{0}p (standaard)"
+  "{0}p (default)": "{0}p (standaard)",
+  "Pitch black": "Pikzwart",
+  "Pure black backgrounds in the dark theme": "Volledig zwarte achtergronden in het donkere thema"
 }

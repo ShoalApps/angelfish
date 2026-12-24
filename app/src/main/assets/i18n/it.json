@@ -562,5 +562,7 @@
   "{0} subscribers": "{0} abbonati",
   "{0} videos": "{0} video",
   "{0} views": "{0} viste",
-  "{0}p (default)": "{0}p (default)"
+  "{0}p (default)": "{0}p (default)",
+  "Pitch black": "Nero assoluto",
+  "Pure black backgrounds in the dark theme": "Sfondi completamente neri nel tema scuro"
 }

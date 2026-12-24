@@ -27,6 +27,7 @@ class ServicesTest {
     @Test fun oldSettingsStillLoadAfterNewFieldsAreAdded() {
         val s = json.decodeFromString<Settings>("""{"theme":2,"someRemovedSetting":true}""")
         assertEquals(2, s.theme)
+        assertEquals(false, s.pitchBlack)
         assertEquals(Settings().qualityWifi, s.qualityWifi)
     }
 

@@ -563,5 +563,7 @@
   "{0} videos": "{0} vídeos",
   "{0} views": "{0} visões",
   "{0} {1}{2} ago": "{0} {1} {2} há",
-  "{0}p (default)": "{0}p (por omissão)"
+  "{0}p (default)": "{0}p (por omissão)",
+  "Pitch black": "Preto absoluto",
+  "Pure black backgrounds in the dark theme": "Fundos totalmente pretos no tema escuro"
 }
