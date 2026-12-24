@@ -19,7 +19,7 @@ import org.schabi.newpipe.extractor.search.SearchInfo
 import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 
-data class Paged<T>(val items: List<T>, val next: Page?)
+data class Paged<T>(val items: List<T>, val next: Page?, val total: Int? = null)
 
 /** The extractor cannot distinguish disabled comments from Restricted Mode. */
 class CommentsUnavailableException : Exception("Comments may be turned off or hidden by Restricted Mode.")
@@ -166,7 +166,7 @@ class YouTubeRepo {
         if (page == null) {
             val info = CommentsInfo.getInfo(yt, url)
             if (info.isCommentsDisabled) throw CommentsUnavailableException()
-            Paged(info.relatedItems.filterIsInstance<CommentsInfoItem>().map { it.toComment() }, info.nextPage.orNull())
+            Paged(info.relatedItems.filterIsInstance<CommentsInfoItem>().map { it.toComment() }, info.nextPage.orNull(), info.commentsCount.takeIf { it >= 0 })
         } else {
             val more = CommentsInfo.getMoreItems(yt, url, page)
             Paged(more.items.filterIsInstance<CommentsInfoItem>().map { it.toComment() }, more.nextPage.orNull())
@@ -196,6 +196,27 @@ class YouTubeRepo {
         val extractor = yt.kioskList.getExtractorById(id, null)
         extractor.fetchPage()
         extractor.initialPage.items.filterIsInstance<StreamInfoItem>().map { it.toVideo() }
+    }
+
+    /**
+     * What YouTube suggests alongside each of these videos: the nearest thing to its Home page
+     * without an account. One list per video; ones that fail are left out.
+     */
+    suspend fun suggestedFrom(videos: List<VideoItem>): List<List<VideoItem>> = coroutineScope {
+        val gate = Semaphore(3)
+        videos.map { v ->
+            async {
+                gate.withPermit {
+                    try {
+                        stream(v.url).relatedItems.filterIsInstance<StreamInfoItem>().map { it.toVideo() }
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        emptyList()
+                    }
+                }
+            }
+        }.awaitAll().filter { it.isNotEmpty() }
     }
 
     /**

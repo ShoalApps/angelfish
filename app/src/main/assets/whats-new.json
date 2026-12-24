@@ -1,22 +1,18 @@
 [
   {
-    "title": "Your full history",
-    "body": "Open You → History → See all to search everything you've watched on this phone, remove single videos, or pause history."
+    "title": "Comments that are easier to read",
+    "body": "Replies open straight down instead of sweeping in from the side. Text is larger, names stand out, long comments fold behind Read more, and you can see how many there are."
   },
   {
-    "title": "Hide a channel",
-    "body": "Choose Hide this channel from a video's menu to keep it out of your feeds, search and suggestions. Change your mind in Settings → Hidden channels."
+    "title": "A Home that knows you",
+    "body": "Signed in, Home follows YouTube's own order. Signed out, it now builds suggestions from what you've watched on this phone, mixed with your subscriptions."
   },
   {
-    "title": "Bring your subscriptions",
-    "body": "Import them from NewPipe or Google Takeout, or export your own, without signing in. It's in Settings → Subscriptions."
+    "title": "Refreshing, the way you expect",
+    "body": "Home keeps loading as you scroll and stays where you left it. Pull down for new videos, or tap Home to go to the top and tap again to refresh."
   },
   {
-    "title": "More in the player",
-    "body": "Repeat a section, fine-tune the speed in small steps, share a video at the current time, and add ten minutes to the sleep timer."
-  },
-  {
-    "title": "Fixes",
-    "body": "Signing in no longer removes channels you followed on this phone, and bells stay as you set them. Try again carries on from where a video stopped, the quality you pick stays picked, comments no longer appear under the wrong video, and saved downloads that start in the background finish."
+    "title": "Small comforts while watching",
+    "body": "Hold a finger on the video to play at double speed, and see how far you got along the bottom of each thumbnail."
   }
 ]

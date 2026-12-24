@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -263,6 +264,7 @@ fun Thumbnail(
             modifier = Modifier.fillMaxSize(),
             onError = { if (url != item.thumbnail) dearrowFailed = true },
         )
+        WatchedBar(item, Modifier.align(Alignment.BottomStart))
         if (showBadge) {
             val label = if (item.isLive) "LIVE" else formatDuration(item.durationSec)
             if (label.isNotEmpty()) {
@@ -280,6 +282,19 @@ fun Thumbnail(
                 )
             }
         }
+    }
+}
+
+/** How far you got, along the bottom of the picture, like YouTube. */
+@Composable
+private fun WatchedBar(item: VideoItem, modifier: Modifier) {
+    val settings by AppGraph.store.settings.collectAsState()
+    val positions by AppGraph.store.watchPositions.collectAsState()
+    if (!settings.rememberWatchPositions) return
+    val watched = remember(positions, item.id) { positions.firstOrNull { it.video.id == item.id } } ?: return
+    val fraction = (watched.positionMs.toFloat() / watched.durationMs.coerceAtLeast(1)).coerceIn(0f, 1f)
+    Box(modifier.fillMaxWidth().height(4.dp).background(Color.White.copy(alpha = 0.4f))) {
+        Box(Modifier.fillMaxHeight().fillMaxWidth(fraction).background(MaterialTheme.colorScheme.primary))
     }
 }
 

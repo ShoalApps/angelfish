@@ -24,7 +24,7 @@ import java.security.MessageDigest
 import java.util.Locale
 
 /** A page of signed-in results: regular videos and Shorts. */
-data class AccountFeed(val videos: List<VideoItem>, val shorts: List<VideoItem>)
+data class AccountFeed(val videos: List<VideoItem>, val shorts: List<VideoItem>, val next: String? = null)
 
 /**
  * Talks to YouTube's own internal API ("InnerTube") as the signed-in user,
@@ -200,11 +200,18 @@ class YouTubeAccount(private val http: OkHttpClient, private val store: Store) {
     // -------- Feeds --------
 
     suspend fun home(): AccountFeed {
-        val pages = browse("FEwhat_to_watch", pages = 2)
+        val first = post("browse") { put("browseId", "FEwhat_to_watch") }
         return AccountFeed(
-            videos = pages.flatMap { Yti.videos(it) }.distinctBy { it.id },
-            shorts = pages.flatMap { Yti.shorts(it) }.distinctBy { it.id },
+            videos = Yti.videos(first).distinctBy { it.id },
+            shorts = Yti.shorts(first).distinctBy { it.id },
+            next = Yti.nextPage(first),
         )
+    }
+
+    /** The next page of Home, as you scroll. */
+    suspend fun homeMore(token: String): AccountFeed {
+        val page = post("browse") { put("continuation", token) }
+        return AccountFeed(Yti.videos(page).distinctBy { it.id }, emptyList(), Yti.nextPage(page))
     }
 
     suspend fun subscriptionFeed(): List<VideoItem> =
@@ -430,6 +437,19 @@ object Yti {
     fun thumb(el: JsonElement?): String? =
         (el.obj?.get("thumbnails").arr ?: el.obj?.get("sources").arr)
             ?.lastOrNull()?.obj?.get("url")?.str?.let(::fixUrl)
+
+    /**
+     * The token for more of a feed. It's in the last "loading" row: Home's topic chips carry tokens
+     * of their own, and following one of those would switch the feed to that topic.
+     */
+    fun nextPage(root: JsonElement): String? {
+        var token: String? = null
+        walk(root) { k, v ->
+            if (k == "continuationItemRenderer") continuation(v)?.let { token = it }
+            k == "continuationItemRenderer"
+        }
+        return token
+    }
 
     fun continuation(root: JsonElement): String? =
         findFirst(root, "continuationCommand")?.get("token").str

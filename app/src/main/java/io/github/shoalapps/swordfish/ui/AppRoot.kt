@@ -242,7 +242,7 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                     val selected = route == tab.route
                     WideNavigationRailItem(
                         selected = selected,
-                        onClick = { goTab(tab.route) },
+                        onClick = { if (selected) TabReselect.taps.tryEmit(tab.route) else goTab(tab.route) },
                         icon = { TabIcon(tab, selected, account?.avatar) },
                         label = { Text(tab.label) },
                         railExpanded = false,
@@ -268,7 +268,7 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                             val selected = route == tab.route
                             ShortNavigationBarItem(
                                 selected = selected,
-                                onClick = { goTab(tab.route) },
+                                onClick = { if (selected) TabReselect.taps.tryEmit(tab.route) else goTab(tab.route) },
                                 icon = { TabIcon(tab, selected, account?.avatar) },
                                 label = { if (settings.navLabels) Text(tab.label) },
                             )

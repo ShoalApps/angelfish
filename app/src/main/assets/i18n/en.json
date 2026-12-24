@@ -618,5 +618,7 @@
   "Current time: {0}": "Current time: {0}",
   "Set the start first": "Set the start first",
   "The end must be at least a second after the start": "The end must be at least a second after the start",
-  "{0} left": "{0} left"
+  "{0} left": "{0} left",
+  "Read more": "Read more",
+  "Show less": "Show less"
 }
