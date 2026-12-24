@@ -348,6 +348,7 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                             onSwitchChannel = { nav.navigate("channels") },
                             onDeveloper = { nav.navigate("developer") },
                             onAbout = { nav.navigate("about") },
+                            onHiddenChannels = onHiddenChannels,
                         )
                     }
                     composable("developer") { DeveloperSettingsScreen(onBack = { nav.popBackStack() }) }

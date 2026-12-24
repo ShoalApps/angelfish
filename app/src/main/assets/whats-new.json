@@ -1,6 +1,22 @@
 [
   {
-    "title": "Pitch black",
-    "body": "A new switch in Settings → Appearance makes the dark theme's backgrounds pure black, which suits OLED screens. Buttons, toggles and highlights keep your Material You colours."
+    "title": "Your full history",
+    "body": "Open You → History → See all to search everything you've watched on this phone, remove single videos, or pause history."
+  },
+  {
+    "title": "Hide a channel",
+    "body": "Choose Hide this channel from a video's menu to keep it out of your feeds, search and suggestions. Change your mind in Settings → Hidden channels."
+  },
+  {
+    "title": "Bring your subscriptions",
+    "body": "Import them from NewPipe or Google Takeout, or export your own, without signing in. It's in Settings → Subscriptions."
+  },
+  {
+    "title": "More in the player",
+    "body": "Repeat a section, fine-tune the speed in small steps, share a video at the current time, and add ten minutes to the sleep timer."
+  },
+  {
+    "title": "Fixes",
+    "body": "Signing in no longer removes channels you followed on this phone, and bells stay as you set them. Try again carries on from where a video stopped, the quality you pick stays picked, comments no longer appear under the wrong video, and saved downloads that start in the background finish."
   }
 ]

@@ -43,7 +43,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         crashReport.value = CrashReporter.take(this)
         AppGraph.checkForUpdate()
-        handleIntent(intent)
+        // Only a fresh launch: being recreated (a theme or font size change) or reopened from Recents
+        // hands over the same link again, which would replace what's playing now.
+        if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) handleIntent(intent)
 
         // Binds the background service so playback survives leaving the app.
         controller = MediaController.Builder(

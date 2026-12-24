@@ -324,8 +324,12 @@ class Store(context: Context) {
     }
 
     fun replaceSubs(list: List<Sub>) {
-        _subs.value = list
-        save("subs", list)
+        // YouTube's list doesn't carry bells, so keep the ones set on this phone.
+        _subs.update { old ->
+            val bells = old.associate { it.url to it.notifications }
+            list.map { it.copy(notifications = bells[it.url] ?: it.notifications) }
+        }
+        save("subs", _subs.value)
     }
 
     /** Newest first; hiding a channel again just moves it to the top. */

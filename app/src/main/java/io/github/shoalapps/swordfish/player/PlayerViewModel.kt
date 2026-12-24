@@ -27,6 +27,7 @@ import io.github.shoalapps.swordfish.data.videoIdOf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.schabi.newpipe.extractor.Page
 import org.schabi.newpipe.extractor.stream.StreamInfo
@@ -139,6 +140,9 @@ class PlayerViewModel : ViewModel() {
     var fullscreen by mutableStateOf(false)
 
     private var loadJob: Job? = null
+    private var commentsJob: Job? = null
+    /** The quality the network policy last asked for, so a quality you pick yourself is left alone. */
+    private var policyQuality = 0
     private var usingLocal = false
     private var nextJob: Job? = null
     private var queuedPlayback = false
@@ -296,19 +300,24 @@ class PlayerViewModel : ViewModel() {
             io.github.shoalapps.swordfish.data.NetworkPolicy.changes.collect {
                 val i = info
                 val q = preferredQuality()
-                if (!usingLocal && !loading && i != null && quality != q) {
-                    val resume = player.currentPosition
-                    val wantedPlay = player.playWhenReady
-                    quality = q
-                    play(i, resume)
-                    player.playWhenReady = wantedPlay
+                if (!usingLocal && !loading && i != null && policyQuality != q) {
+                    policyQuality = q
+                    if (quality != q) {
+                        val resume = player.currentPosition
+                        val wantedPlay = player.playWhenReady
+                        quality = q
+                        play(i, resume)
+                        player.playWhenReady = wantedPlay
+                    }
                 }
             }
         }
         viewModelScope.launch {
             AppGraph.offline.videos.collect {
                 val video = current ?: return@collect
-                if (!usingLocal && !loading && AppGraph.offline.local(video.id) != null) {
+                // An audio-only copy would take the picture away from a video that's playing.
+                if (!usingLocal && !loading && AppGraph.offline.local(video.id) != null &&
+                    AppGraph.offline.videos.value.none { it.video.id == video.id && it.audioOnly }) {
                     val resume = player.currentPosition.coerceAtLeast(0)
                     val playingNow = player.playWhenReady
                     playLocal(video.id, resume, playingNow)
@@ -545,6 +554,8 @@ class PlayerViewModel : ViewModel() {
             return
         }
         io.github.shoalapps.swordfish.Telemetry.report(e)
+        // Try again carries on from here.
+        pendingStartMs = player.currentPosition.coerceAtLeast(0)
         error = when (e.errorCode) {
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
@@ -579,10 +590,11 @@ class PlayerViewModel : ViewModel() {
         related = emptyList(); skipped = null; skippedIds.clear(); autoSkippedIds.clear(); firstFrame = false
         // A silent reload of the same video keeps the section.
         if (!keepRecovered) repeat = SectionRepeat()
+        commentsJob?.cancel(); commentsLoading = false
         comments = emptyList(); commentsNext = null; commentsError = null; replies.clear()
         captionTracks = emptyList(); captionTrack = null; cues = emptyList(); captionText = null
         chapters = emptyList(); chapterIndex = -1
-        quality = preferredQuality()
+        quality = preferredQuality().also { policyQuality = it }
         audioTracks = emptyList()
         audioTrackId = null
         speed = store.settings.value.defaultSpeed
@@ -608,7 +620,6 @@ class PlayerViewModel : ViewModel() {
             return
         }
         if (NetworkInfo.offline()) {
-            pendingStartMs = 0
             loading = false
             error = "This video isn't saved for offline playback."
             if (queuedPlayback) {
@@ -653,14 +664,14 @@ class PlayerViewModel : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                pendingStartMs = 0
                 // A video that YouTube explicitly marks unavailable is a playback outcome.
                 if (!NetworkInfo.isUnavailableVideo(e)) io.github.shoalapps.swordfish.Telemetry.report(e)
                 error = NetworkInfo.friendlyError(e)
                 onlyYouTubeCanPlay = io.github.shoalapps.swordfish.data.KidsClient.shouldTry(e)
                 skipFailed = queuedPlayback
             } finally {
-                loading = false
+                // Cancelled means another video is loading by now.
+                if (isActive) loading = false
             }
             if (skipFailed) {
                 queueNotice("Skipped ${current?.title.orEmpty().ifBlank { "video" }}: couldn't play this video.")
@@ -753,8 +764,10 @@ class PlayerViewModel : ViewModel() {
         if (comments.isNotEmpty() && commentsNext == null) return
         commentsLoading = true
         commentsError = null
-        viewModelScope.launch {
-            runCatching { AppGraph.repo.comments(url, commentsNext) }
+        commentsJob = viewModelScope.launch {
+            val result = runCatching { AppGraph.repo.comments(url, commentsNext) }
+            if (!isActive) return@launch
+            result
                 .onSuccess {
                     comments = (comments + it.items).distinctBy { c -> c.id.ifEmpty { c.author + c.html } }
                     commentsNext = it.next
@@ -917,6 +930,7 @@ class PlayerViewModel : ViewModel() {
         resumeNotice = null
         nextJob?.cancel()
         loadJob?.cancel()
+        loading = false
         player.stop()
         player.clearMediaItems()
         sheetVisible = false

@@ -185,8 +185,9 @@ fun ChannelPickerScreen(onDone: () -> Unit, onBack: () -> Unit, vm: ChannelPicke
                         "YouTube didn't return a channel list. You can carry on with your main channel, or try again.",
                     ) {
                         Button(onClick = {
+                            val changed = AppGraph.store.pageId.value != null
                             AppGraph.store.setPageId(null)
-                            AppGraph.syncAccount(replaceSubs = true)
+                            AppGraph.syncAccount(replaceSubs = changed)
                             onDone()
                         }) { Text("Use main channel") }
                     }

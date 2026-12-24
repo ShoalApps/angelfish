@@ -24,7 +24,7 @@ fun DownloadButton(video: VideoItem) {
     val downloads by AppGraph.offline.videos.collectAsState()
     val progress by AppGraph.offline.progress.collectAsState()
     val entry = downloads.firstOrNull { it.video.id == video.id }
-    if (!video.isLive) FilledTonalButton(onClick = { AppGraph.offline.keep(video) }) {
+    if (!video.isLive) FilledTonalButton(onClick = { AppGraph.offline.keep(video, audioOnly = entry?.error != null && entry.audioOnly) }) {
         Text(when {
             entry?.audioOnly == true && entry.complete -> "Download video"
             entry?.kept == true && entry.complete -> "Downloaded"
@@ -72,7 +72,7 @@ fun Downloads(onVideo: (VideoItem) -> Unit) {
                 progress[entry.video.id]?.let { percent -> androidx.compose.material3.LinearWavyProgressIndicator(progress = { percent / 100f }, modifier = Modifier.fillMaxWidth()) }
                 Row {
                     if (entry.complete) TextButton(onClick = { onVideo(entry.video) }) { Text("Play") }
-                    if (!entry.kept || entry.error != null) TextButton(onClick = { AppGraph.offline.keep(entry.video) }) { Text(if (entry.error != null) "Retry" else "Keep") }
+                    if (!entry.kept || entry.error != null) TextButton(onClick = { AppGraph.offline.keep(entry.video, entry.audioOnly) }) { Text(if (entry.error != null) "Retry" else "Keep") }
                     TextButton(onClick = { AppGraph.offline.remove(entry.video.id) }) { Text(if (entry.complete) "Remove" else "Cancel") }
                 }
             }

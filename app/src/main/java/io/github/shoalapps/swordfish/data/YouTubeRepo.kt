@@ -105,7 +105,7 @@ class YouTubeRepo {
             avatarCache[channelUrl]?.let { return@withPermit it.ifEmpty { null } }
             val url = runCatching {
                 withContext(Dispatchers.IO) { ChannelInfo.getInfo(yt, channelUrl).avatars.smallUrl() }
-            }.getOrNull()
+            }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull()
             avatarCache[channelUrl] = url.orEmpty()
             url
         }
