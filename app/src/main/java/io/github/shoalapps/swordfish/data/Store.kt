@@ -145,6 +145,9 @@ class Store(context: Context) {
     private val _subs = MutableStateFlow(load<List<Sub>>("subs") ?: emptyList())
     val subs: StateFlow<List<Sub>> = _subs
 
+    private val _hiddenChannels = MutableStateFlow(load<List<HiddenChannel>>("hiddenChannels") ?: emptyList())
+    val hiddenChannels: StateFlow<List<HiddenChannel>> = _hiddenChannels
+
     private val _history = MutableStateFlow(load<List<VideoItem>>("history") ?: emptyList())
     val history: StateFlow<List<VideoItem>> = _history
 
@@ -321,6 +324,19 @@ class Store(context: Context) {
     fun replaceSubs(list: List<Sub>) {
         _subs.value = list
         save("subs", list)
+    }
+
+    /** Newest first; hiding a channel again just moves it to the top. */
+    fun hideChannel(url: String, name: String) {
+        val key = channelKey(url) ?: return
+        _hiddenChannels.update { list -> listOf(HiddenChannel(url, name)) + list.filterNot { channelKey(it.url) == key } }
+        save("hiddenChannels", _hiddenChannels.value)
+    }
+
+    fun unhideChannel(url: String) {
+        val key = channelKey(url)
+        _hiddenChannels.update { list -> list.filterNot { channelKey(it.url) == key } }
+        save("hiddenChannels", _hiddenChannels.value)
     }
 
     fun setPageId(id: String?) {

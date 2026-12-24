@@ -49,6 +49,7 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -351,6 +352,17 @@ fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?) {
                     text = { Text("Go to channel") },
                     leadingIcon = { Icon(Icons.Rounded.AccountCircle, null) },
                     onClick = { open = false; onChannel(item.channelUrl) },
+                )
+            }
+            if (item.channelUrl != null) {
+                DropdownMenuItem(
+                    text = { Text("Hide this channel") },
+                    leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) },
+                    onClick = {
+                        open = false
+                        AppGraph.store.hideChannel(item.channelUrl, item.channelName)
+                        toast(context, "Channel hidden. Unhide it in Settings > Hidden channels.")
+                    },
                 )
             }
         }

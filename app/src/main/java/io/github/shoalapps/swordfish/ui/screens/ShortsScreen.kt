@@ -123,6 +123,8 @@ import coil3.request.ImageRequest
 import io.github.shoalapps.swordfish.AppGraph
 import io.github.shoalapps.swordfish.data.Comment
 import io.github.shoalapps.swordfish.data.FeedFilter
+import io.github.shoalapps.swordfish.data.HiddenChannel
+import io.github.shoalapps.swordfish.data.hides
 import io.github.shoalapps.swordfish.data.RydVotes
 import io.github.shoalapps.swordfish.data.Sub
 import io.github.shoalapps.swordfish.data.VideoItem
@@ -242,7 +244,28 @@ class ShortsViewModel : ViewModel() {
                 }
             }
         }
+        viewModelScope.launch {
+            AppGraph.store.hiddenChannels.collect { dropHidden(it) }
+        }
         load()
+    }
+
+    /** Takes a newly hidden channel's Shorts out of the feed; the next one left moves into place. */
+    private fun dropHidden(hidden: List<HiddenChannel>) {
+        val kept = items.filterNot { hidden.hides(it) }
+        if (kept.size == items.size) return
+        val cur = items.indexOfFirst { it.id == currentId }.coerceAtLeast(0)
+        val target = items.take(cur).count { !hidden.hides(it) }.coerceAtMost((kept.size - 1).coerceAtLeast(0))
+        items = kept
+        if (kept.isEmpty()) {
+            for (slot in 0 until 3) { slotJobs[slot]?.cancel(); pool[slot].stop(); slotId[slot] = null }
+            currentId = null
+            error = "Couldn't find any Shorts right now"
+            return
+        }
+        currentId = kept[target].id
+        jumpTo = target
+        applyPlayState()
     }
 
     fun retryNetwork() {

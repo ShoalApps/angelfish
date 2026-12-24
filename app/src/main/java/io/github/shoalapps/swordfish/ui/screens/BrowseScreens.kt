@@ -79,6 +79,7 @@ import io.github.shoalapps.swordfish.data.Entry
 import io.github.shoalapps.swordfish.data.Sub
 import io.github.shoalapps.swordfish.data.VideoItem
 import io.github.shoalapps.swordfish.data.formatCount
+import io.github.shoalapps.swordfish.data.hides
 import io.github.shoalapps.swordfish.ui.components.Avatar
 import io.github.shoalapps.swordfish.ui.components.CenterLoading
 import io.github.shoalapps.swordfish.ui.components.ChannelRow
@@ -125,6 +126,13 @@ class SearchViewModel : ViewModel() {
     private var searchJob: Job? = null
     private var moreJob: Job? = null
     private var generation = 0
+
+    init {
+        // Hiding a channel drops it from loaded results straight away.
+        viewModelScope.launch {
+            AppGraph.store.hiddenChannels.collect { hidden -> results = results.filterNot { hidden.hides(it) } }
+        }
+    }
 
     fun chooseFilter(f: String) {
         if (f == filter) return
@@ -380,7 +388,7 @@ class ChannelViewModel(private val url: String) : ViewModel() {
                 if (io.github.shoalapps.swordfish.player.NetworkInfo.offline()) {
                     videos = io.github.shoalapps.swordfish.data.FeedFilter.apply(AppGraph.offline.videos.value.filter {
                         it.complete && it.video.channelUrl == url
-                    }.map { it.video })
+                    }.map { it.video }, hideChannels = false)
                     val first = videos.firstOrNull()
                     details = io.github.shoalapps.swordfish.data.ChannelDetails(url, first?.channelName ?: "Downloaded channel",
                         first?.channelAvatar, null, -1, "Downloaded videos available offline", null)
