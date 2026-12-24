@@ -114,11 +114,15 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import io.github.shoalapps.swordfish.data.FeedFilter
 import io.github.shoalapps.swordfish.data.LearningTopics
+import io.github.shoalapps.swordfish.data.Recommender
 import io.github.shoalapps.swordfish.data.hides
+import io.github.shoalapps.swordfish.ui.TabReselect
 import io.github.shoalapps.common.expressive.PolygonShape
 import io.github.shoalapps.swordfish.ui.components.VideoRow
 import io.github.shoalapps.swordfish.ui.components.rememberCachedListState
 import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -157,6 +161,21 @@ class HomeViewModel : ViewModel() {
     private var seed = kotlin.random.Random.nextInt(Int.MAX_VALUE)
     private var previous: List<VideoItem> = emptyList()
 
+    /** More videos are on their way as you reach the end. */
+    var loadingMore by mutableStateOf(false)
+        private set
+    var moreFailed by mutableStateOf(false)
+        private set
+    /** Fetches the next page; null once there's nothing more. */
+    private var more by mutableStateOf<(suspend () -> List<VideoItem>)?>(null)
+    val hasMore get() = more != null
+    private var moreJob: Job? = null
+    /** Shown briefly when a refresh fails: the videos already here stay. */
+    var refreshError by mutableStateOf<String?>(null)
+        private set
+    private var loadedAtMs = 0L
+    private var lastOnline: Boolean? = null
+
     /** Changes to any of these mean the feed must be rebuilt. */
     private fun feedKey(): String {
         val s = AppGraph.store.settings.value
@@ -187,12 +206,58 @@ class HomeViewModel : ViewModel() {
 
     fun refresh() { seed = (seed + 1) and Int.MAX_VALUE; load(pull = true) }
 
+    /**
+     * Home came back on screen. Like YouTube, it stays as you left it unless it's hours old;
+     * only an empty feed or a change of connection loads it again.
+     */
+    fun onShown(online: Boolean) {
+        val reconnected = lastOnline != null && lastOnline != online
+        lastOnline = online
+        val stale = loadedAtMs > 0 && System.currentTimeMillis() - loadedAtMs > STALE_MS
+        when {
+            items.isEmpty() -> if (!loading) load()
+            reconnected || stale -> refresh()
+        }
+    }
+
+    fun refreshErrorShown() { refreshError = null }
+
+    fun loadMore() {
+        val fetch = more ?: return
+        if (loadingMore || loading || refreshing) return
+        loadingMore = true
+        moreFailed = false
+        moreJob = viewModelScope.launch {
+            try {
+                // A page can be all videos you've filtered out, so look a little further before giving up.
+                var added = emptyList<VideoItem>()
+                var tries = 0
+                while (added.isEmpty() && more != null && tries++ < 3) {
+                    val have = items.map { it.id }.toSet()
+                    added = FeedFilter.apply(fetch()).filterNot { it.id in have }
+                }
+                if (added.isEmpty()) more = null else items = items + added
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                moreFailed = true
+            } finally {
+                if (isActive) loadingMore = false
+            }
+        }
+    }
+
     fun reloadIfChanged() {
         if (loadedKey != feedKey()) { chip = "All"; load() }
     }
 
     private fun load(pull: Boolean = false) {
         job?.cancel()
+        moreJob?.cancel()
+        moreJob = null
+        loadingMore = false; moreFailed = false
+        // Everything shown so far, including pages added while scrolling.
+        if (items.isNotEmpty()) previous = items
         loadedKey = feedKey()
         if (pull) refreshing = true else { loading = true; items = emptyList() }
         error = null
@@ -201,6 +266,7 @@ class HomeViewModel : ViewModel() {
                 if (io.github.shoalapps.swordfish.player.NetworkInfo.offline()) {
                     items = FeedFilter.apply(AppGraph.offline.videos.value.filter { it.complete }.map { it.video })
                     shorts = emptyList()
+                    more = null
                     return@launch
                 }
                 val s = AppGraph.store.settings.value
@@ -209,6 +275,8 @@ class HomeViewModel : ViewModel() {
                     async { runCatching { AppGraph.repo.shorts(AppGraph.store.subs.value) }.getOrDefault(emptyList()) }
                 } else null
                 var list: List<VideoItem> = emptyList()
+                next = null
+                inOrder = false
                 // The phone's connection can take a moment after launch, so retry a couple of times.
                 for (attempt in 0..2) {
                     try {
@@ -225,7 +293,11 @@ class HomeViewModel : ViewModel() {
                         delay(2500L * (attempt + 1))
                     }
                 }
-                items = io.github.shoalapps.swordfish.data.FreshFeed.order(FeedFilter.apply(list), previous, seed)
+                // Recommendations arrive in the order they're meant to be seen; charts and searches are mixed.
+                val filtered = FeedFilter.apply(list)
+                items = if (inOrder) filtered else io.github.shoalapps.swordfish.data.FreshFeed.order(filtered, previous, seed)
+                more = next
+                loadedAtMs = System.currentTimeMillis()
                 previous = items
                 // Preload the first few videos so tapping them starts instantly.
                 AppGraph.scope.launch { AppGraph.repo.prefetch(items.take(io.github.shoalapps.swordfish.player.NetworkPace.preloadCount()).map { it.id }) }
@@ -235,10 +307,11 @@ class HomeViewModel : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                error = io.github.shoalapps.swordfish.player.NetworkInfo.friendlyError(e)
+                val message = io.github.shoalapps.swordfish.player.NetworkInfo.friendlyError(e)
+                if (items.isEmpty()) error = message else refreshError = message
             } finally {
-                loading = false
-                refreshing = false
+                // Cancelled means a newer load has taken over.
+                if (isActive) { loading = false; refreshing = false }
                 io.github.shoalapps.swordfish.ui.StartupState.homeReady = true
             }
         }
@@ -249,15 +322,64 @@ class HomeViewModel : ViewModel() {
             val feed = runCatching { AppGraph.account.home() }.getOrNull()
             if (feed != null && feed.videos.isNotEmpty()) {
                 if (wantShorts) shorts = FeedFilter.apply(feed.shorts).take(12)
+                inOrder = true
+                var token = feed.next
+                if (token != null) next = {
+                    val page = token?.let { AppGraph.account.homeMore(it) }
+                    token = page?.next
+                    page?.videos.orEmpty()
+                }
                 return feed.videos
             }
         }
-        val discover = AppGraph.repo.discoverFeed(AppGraph.store.subs.value)
-        return discover.ifEmpty { search("popular videos") }
+        return recommended()
     }
 
-    private suspend fun search(q: String) =
-        AppGraph.repo.search(q).items.filterIsInstance<Entry.Video>().map { it.item }.filterNot { it.isShort }
+    /** Signed-out Home: suggestions from what you've watched, with your subscriptions and a few charts. */
+    private suspend fun recommended(): List<VideoItem> = coroutineScope {
+        val subs = AppGraph.store.subs.value
+        val history = if (io.github.shoalapps.swordfish.data.NetworkPolicy.savingData()) emptyList() else AppGraph.store.history.value
+        val seeds = Recommender.seeds(history, seed)
+        if (seeds.isEmpty()) return@coroutineScope AppGraph.repo.discoverFeed(subs).ifEmpty { search("popular videos") }
+        val suggested = async { AppGraph.repo.suggestedFrom(seeds) }
+        val following = async { if (subs.isEmpty()) emptyList() else runCatching { AppGraph.repo.feed(subs).take(30) }.getOrDefault(emptyList()) }
+        val popular = async { AppGraph.repo.discoverFeed(emptyList()) }
+        val watched = history.map { it.id }.toSet()
+        // Refreshing leads with videos you weren't just shown.
+        val shown = previous.map { it.id }.toSet()
+        val charts = popular.await()
+        val first = Recommender.mix(suggested.await(), following.await(), charts.take(12), watched, shown)
+        inOrder = true
+        val used = seeds.map { it.id }.toMutableSet()
+        var page = 1
+        next = {
+            val extra = Recommender.seeds(history, seed + page, used)
+            used += extra.map { it.id }
+            Recommender.mix(AppGraph.repo.suggestedFrom(extra), emptyList(), charts.drop(12 * page++).take(12), watched, shown)
+        }
+        first.ifEmpty { charts }
+    }
+
+    private suspend fun search(q: String): List<VideoItem> {
+        val first = AppGraph.repo.search(q)
+        var page = first.next
+        if (page != null) next = {
+            val result = page?.let { AppGraph.repo.search(q, it) }
+            page = result?.next
+            result?.items.orEmpty().videos()
+        }
+        return first.items.videos()
+    }
+
+    private fun List<Entry>.videos() = filterIsInstance<Entry.Video>().map { it.item }.filterNot { it.isShort }
+
+    /** Set while a feed loads: how to get its next page, and whether its order should be kept. */
+    private var next: (suspend () -> List<VideoItem>)? = null
+    private var inOrder = false
+
+    private companion object {
+        const val STALE_MS = 3 * 3600_000L
+    }
 }
 
 @Composable
@@ -277,11 +399,21 @@ fun HomeScreen(
     LaunchedEffect(cookie, pageId, settings.feedMode, settings.learningTopics, settings.shortsDisabled) { vm.reloadIfChanged() }
     // Back online after a failed load: try again without making the user tap.
     val online by AppGraph.online.collectAsState()
-    LaunchedEffect(online) { vm.refresh() }
+    LaunchedEffect(online) { vm.onShown(online) }
     var showFeedSheet by remember { mutableStateOf(false) }
     val columns = feedColumns()
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val listState = rememberCachedListState()
+    // Like YouTube: tapping Home again goes to the top, and once there it refreshes.
+    LaunchedEffect(Unit) {
+        TabReselect.taps.collect { route ->
+            if (route == "home") { if (listState.canScrollBackward) listState.animateScrollToItem(0) else vm.refresh() }
+        }
+    }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(vm.refreshError) {
+        vm.refreshError?.let { io.github.shoalapps.swordfish.ui.components.toast(context, it); vm.refreshErrorShown() }
+    }
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0),
@@ -336,6 +468,13 @@ fun HomeScreen(
                         ) { v, _, mod ->
                             if (settings.compactFeed) VideoRow(v, { onVideo(v) }, mod)
                             else VideoCard(v, onClick = { onVideo(v) }, onChannel = onChannel, modifier = mod, inGrid = cols > 1)
+                        }
+                        if (vm.hasMore) item(key = "more") {
+                            LaunchedEffect(vm.items.size, vm.refreshing) { vm.loadMore() }
+                            Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                                if (vm.moreFailed) OutlinedButton(onClick = vm::loadMore) { Text("Try again") }
+                                else androidx.compose.material3.LoadingIndicator()
+                            }
                         }
                     }
                 }
@@ -563,6 +702,12 @@ fun SubscriptionsScreen(
     // Outside the list, so the result dialog survives the empty state going away.
     val transfer = io.github.shoalapps.swordfish.ui.components.rememberSubscriptionTransfer()
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val listState = rememberCachedListState()
+    LaunchedEffect(Unit) {
+        TabReselect.taps.collect { route ->
+            if (route == "subs") { if (listState.canScrollBackward) listState.animateScrollToItem(0) else vm.load(true) }
+        }
+    }
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0),
@@ -582,7 +727,7 @@ fun SubscriptionsScreen(
             },
             modifier = Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()),
         ) {
-            LazyColumn(Modifier.fillMaxSize(), state = rememberCachedListState(), contentPadding = listPadding(LocalBottomPadding.current)) {
+            LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = listPadding(LocalBottomPadding.current)) {
                 if (subs.isEmpty() && !AppGraph.store.signedIn) {
                     item {
                         EmptyState(

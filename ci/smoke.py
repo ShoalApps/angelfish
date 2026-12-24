@@ -144,6 +144,8 @@ def main():
     adb("shell cmd uimode night no")
     adb(f"shell am start -n {PKG}/.MainActivity")
     time.sleep(20)
+    # The error report question comes up on first launch and would cover every screen after it.
+    tap("No thanks", exact=True)
     tap("Done", exact=True)
     shot("home_light")
     check_text("home", "Angelfish", "Home", "Shorts", "Subscriptions", "You")

@@ -12,10 +12,12 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -741,6 +743,9 @@ fun PlayerControls(
     val activity = context as? Activity
     val audio = remember { context.getSystemService(android.content.Context.AUDIO_SERVICE) as android.media.AudioManager }
     var swipeHint by remember { mutableStateOf<String?>(null) }
+    var holding by remember { mutableStateOf(false) }
+    // Rotating or closing mid-hold must not leave the video at double speed.
+    DisposableEffect(Unit) { onDispose { vm.holdFast(false) } }
     LaunchedEffect(swipeHint) { if (swipeHint != null) { delay(900); swipeHint = null } }
     // Give the screen its normal brightness back when leaving full screen.
     DisposableEffect(fullscreen) {
@@ -762,6 +767,7 @@ fun PlayerControls(
                     vm.seekBy(if (left) -seekSec * 1000L else seekSec * 1000L)
                     seekHint = if (left) "« ${seekSec}s" else "${seekSec}s »"
                 },
+                onHold = { held -> holding = vm.holdFast(held) },
             )
             .then(
                 if (fullscreen && settings.swipeGestures) Modifier.pointerInput(Unit) {
@@ -793,7 +799,18 @@ fun PlayerControls(
                 } else Modifier,
             ),
     ) {
-        AnimatedVisibility(visible, enter = fadeIn(), exit = fadeOut()) {
+        if (holding) Text(
+            "2x",
+            localise = false,
+            color = Color.White,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = 12.dp)
+                .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(50))
+                .padding(horizontal = 14.dp, vertical = 6.dp),
+        )
+        AnimatedVisibility(visible && !holding, enter = fadeIn(), exit = fadeOut()) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.42f))) {
                 // Top row
                 Row(
@@ -934,10 +951,17 @@ fun PlayerControls(
 /** Leftover fraction of a volume step between drag events. */
 private var audioAcc = 0f
 
-private fun Modifier.pointerInputTaps(onTap: () -> Unit, onDoubleTap: (left: Boolean) -> Unit): Modifier =
+private fun Modifier.pointerInputTaps(onTap: () -> Unit, onDoubleTap: (left: Boolean) -> Unit, onHold: (Boolean) -> Unit): Modifier =
     this.then(
         Modifier.pointerInput(Unit) {
+            var held = false
             detectTapGestures(
+                onPress = {
+                    try { tryAwaitRelease() } finally {
+                        if (held) { held = false; onHold(false) }
+                    }
+                },
+                onLongPress = { held = true; onHold(true) },
                 onTap = { onTap() },
                 onDoubleTap = { offset -> onDoubleTap(offset.x < size.width / 2f) },
             )
@@ -1564,17 +1588,28 @@ private fun CommentsTeaser(vm: PlayerViewModel, onOpen: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
     ) {
         Column(Modifier.padding(12.dp).animateContentSize()) {
-            Text("Comments", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Comments", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    vm.commentCount?.let { formatCount(it.toLong()) }.orEmpty(),
+                    localise = false,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 8.dp).weight(1f),
+                )
+                Icon(Icons.Rounded.KeyboardArrowDown, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             when {
-                first != null -> Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Avatar(first.avatar, 24.dp)
+                first != null -> Row(Modifier.padding(top = 8.dp)) {
+                    Avatar(first.avatar, 28.dp)
                     val plain = remember(first.html) {
                         runCatching { AnnotatedString.fromHtml(first.html).text }.getOrDefault(first.html)
                     }
                     Text(
                         plain,
-                        style = MaterialTheme.typography.bodySmall,
-                        maxLines = 2,
+                        localise = false,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(start = 10.dp),
                     )
@@ -1671,10 +1706,17 @@ private fun DescriptionPanel(vm: PlayerViewModel, onLink: (String) -> Unit, modi
 
 /** Title and close button at the top of the comments and description panels. */
 @Composable
-private fun PanelHeader(title: String, onClose: () -> Unit) {
+private fun PanelHeader(title: String, onClose: () -> Unit, count: String? = null) {
     Column {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(title, style = MaterialTheme.typography.titleLargeEmphasized, modifier = Modifier.weight(1f))
+            Text(title, style = MaterialTheme.typography.titleLargeEmphasized)
+            Text(
+                count.orEmpty(),
+                localise = false,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 8.dp).weight(1f),
+            )
             IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, "Close $title".lowercase().replaceFirstChar { it.uppercase() }) }
         }
         HorizontalDivider()
@@ -1699,7 +1741,7 @@ private fun CommentsPanel(vm: PlayerViewModel, onLink: (String) -> Unit, modifie
     val signedIn = AppGraph.store.signedIn
     run {
         Column(modifier.fillMaxWidth().imePadding()) {
-            PanelHeader("Comments", onDismiss)
+            PanelHeader("Comments", onDismiss, vm.commentCount?.let { formatCount(it.toLong()) })
             LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp)) {
                 itemsIndexed(vm.comments, key = { i, c -> c.id.ifEmpty { "c$i" } }) { i, c ->
                     CommentRow(c, vm, onLink, onReply = if (signedIn) ({ replyTo = c }) else null)
@@ -1718,8 +1760,13 @@ private fun CommentsPanel(vm: PlayerViewModel, onLink: (String) -> Unit, modifie
                         if (vm.repliesLoading[c.id] == true) {
                             LoadingIndicator(Modifier.padding(start = 60.dp).size(28.dp))
                         }
-                        androidx.compose.animation.AnimatedVisibility(open) {
-                            Column(Modifier.padding(start = 40.dp)) {
+                        // Straight down: the default also widens from one corner, which swept replies in sideways.
+                        androidx.compose.animation.AnimatedVisibility(
+                            open,
+                            enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+                            exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
+                        ) {
+                            Column(Modifier.fillMaxWidth().padding(start = 32.dp)) {
                                 vm.replies[c.id].orEmpty().forEach { r ->
                                     CommentRow(r, vm, onLink, onReply = if (signedIn) ({ replyTo = c }) else null, small = true)
                                 }
@@ -1841,19 +1888,51 @@ fun CommentThumbs(videoId: String, c: Comment) {
 private fun CommentRow(c: Comment, vm: PlayerViewModel, onLink: (String) -> Unit, onReply: (() -> Unit)?, small: Boolean = false) {
     val text = rememberHtml(c.html, onLink)
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (small) 6.dp else 10.dp)) {
-        Avatar(c.avatar, if (small) 24.dp else 28.dp)
+        Avatar(c.avatar, if (small) 28.dp else 36.dp)
         Column(Modifier.padding(start = 12.dp).weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (c.pinned) Icon(Icons.Rounded.PushPin, "Pinned", Modifier.size(14.dp).padding(end = 2.dp))
                 Text(
-                    listOfNotNull(c.author, c.date).joinToString(" · "),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    c.author,
+                    localise = false,
+                    style = MaterialTheme.typography.labelLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                c.date?.let {
+                    Text(
+                        it,
+                        localise = false,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
+            }
+            // Long comments fold, so one essay doesn't bury the rest.
+            var unfolded by remember(c.id) { mutableStateOf(false) }
+            var folded by remember(c.id) { mutableStateOf(false) }
+            Text(
+                text,
+                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 21.sp),
+                maxLines = if (unfolded) Int.MAX_VALUE else 6,
+                overflow = TextOverflow.Ellipsis,
+                onTextLayout = { if (!unfolded) folded = it.hasVisualOverflow },
+                modifier = Modifier.padding(top = 4.dp),
+            )
+            if (folded || unfolded) {
+                Text(
+                    if (unfolded) "Show less" else "Read more",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { unfolded = !unfolded }
+                        .padding(vertical = 6.dp),
                 )
             }
-            Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 2.dp))
             Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                 (vm.info?.id ?: vm.current?.id)?.let { CommentThumbs(it, c) }
                 if (c.hearted) {

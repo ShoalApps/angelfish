@@ -105,6 +105,9 @@ class PlayerViewModel : ViewModel() {
     var commentsLoading by mutableStateOf(false)
         private set
     private var commentsNext: Page? = null
+    /** How many comments YouTube says the video has, once known. */
+    var commentCount by mutableStateOf<Int?>(null)
+        private set
 
     // Live player state
     var isPlaying by mutableStateOf(false)
@@ -591,7 +594,7 @@ class PlayerViewModel : ViewModel() {
         // A silent reload of the same video keeps the section.
         if (!keepRecovered) repeat = SectionRepeat()
         commentsJob?.cancel(); commentsLoading = false
-        comments = emptyList(); commentsNext = null; commentsError = null; replies.clear()
+        comments = emptyList(); commentsNext = null; commentsError = null; commentCount = null; replies.clear()
         captionTracks = emptyList(); captionTrack = null; cues = emptyList(); captionText = null
         chapters = emptyList(); chapterIndex = -1
         quality = preferredQuality().also { policyQuality = it }
@@ -771,6 +774,7 @@ class PlayerViewModel : ViewModel() {
                 .onSuccess {
                     comments = (comments + it.items).distinctBy { c -> c.id.ifEmpty { c.author + c.html } }
                     commentsNext = it.next
+                    it.total?.let { n -> commentCount = n }
                 }
                 .onFailure { commentsError = NetworkInfo.friendlyError(it) }
             commentsLoading = false
@@ -888,6 +892,13 @@ class PlayerViewModel : ViewModel() {
         speed = s
         player.setPlaybackSpeed(s)
         if (store.settings.value.rememberSpeed) store.updateSettings { it.copy(defaultSpeed = s) }
+    }
+
+    /** Double speed while a finger is held on the video, then back to your own speed. Returns whether it's on. */
+    fun holdFast(on: Boolean): Boolean {
+        val fast = on && player.isPlaying && !isLive
+        player.setPlaybackSpeed(if (fast) 2f else speed)
+        return fast
     }
 
     /** Returns false if the user needs to sign in first. */

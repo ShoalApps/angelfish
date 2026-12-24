@@ -138,4 +138,17 @@ class YtiTest {
     @Test fun commentActionsForAMissingCommentAreEmpty() {
         assertTrue(Yti.commentActions(parse("""{"a":{"commentId":"other"}}"""), "UgxNONE").isEmpty())
     }
+
+    @Test fun nextPageIgnoresTopicChips() {
+        val root = parse(
+            """
+            {"header":{"chip":{"navigationEndpoint":{"continuationCommand":{"token":"MUSIC"}}}},
+             "contents":[{"richItemRenderer":{"content":{}}},
+               {"continuationItemRenderer":{"continuationEndpoint":{"continuationCommand":{"token":"MORE"}}}}],
+             "later":{"chip":{"navigationEndpoint":{"continuationCommand":{"token":"GAMING"}}}}}
+            """,
+        )
+        assertEquals("MORE", Yti.nextPage(root))
+        assertEquals(null, Yti.nextPage(parse("""{"chip":{"navigationEndpoint":{"continuationCommand":{"token":"MUSIC"}}}}""")))
+    }
 }
