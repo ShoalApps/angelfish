@@ -36,6 +36,19 @@ class SettingsTest : TubeTest() {
         assertEquals(1, AppGraph.store.settings.value.theme)
     }
 
+    @Test fun pitchBlackIsOfferedOnlyWhenTheThemeCanBeDark() {
+        openSettings()
+        compose.onNodeWithText("Dark").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Pitch black").performClick()
+        compose.waitForIdle()
+        assertTrue(AppGraph.store.settings.value.pitchBlack)
+
+        compose.onNodeWithText("Light").performClick()
+        compose.waitForIdle()
+        assertTrue("Pitch black still showing", gone(hasText("Pitch black")))
+    }
+
     @Test fun turningOffShortsHidesTheTab() {
         openSettings()
         scrollTo("Turn off Shorts")

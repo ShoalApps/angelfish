@@ -568,5 +568,7 @@
   "{0} videos": "{0} vidéos",
   "{0} views": "{0} vues",
   "{0} {1}{2} ago": "{0} {1} {2} il y a",
-  "{0}p (default)": "{0}p (par défaut)"
+  "{0}p (default)": "{0}p (par défaut)",
+  "Pitch black": "Noir absolu",
+  "Pure black backgrounds in the dark theme": "Arrière-plans entièrement noirs avec le thème sombre"
 }

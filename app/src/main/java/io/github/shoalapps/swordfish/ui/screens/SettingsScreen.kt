@@ -149,6 +149,9 @@ fun SettingsScreen(
 
         group("Appearance") {
             row { sh -> Segmented("Theme", listOf("Auto", "Light", "Dark"), s.theme, sh) { i -> update { it.copy(theme = i) } } }
+            if (s.theme != 1) {
+                row { sh -> Toggle("Pitch black", "Pure black backgrounds in the dark theme", s.pitchBlack, sh) { v -> update { it.copy(pitchBlack = v) } } }
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 row { sh -> Toggle("Dynamic colour", "Match colours to your wallpaper", s.dynamicColor, sh) { v -> update { it.copy(dynamicColor = v) } } }
             }
