@@ -44,11 +44,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -307,9 +309,9 @@ fun rememberChannelAvatar(channelUrl: String?): String? {
     return url
 }
 
-/** The ⋮ menu on every video. */
+/** The ⋮ menu on every video. [onRemove] adds "Remove from history" on the history screen. */
 @Composable
-fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?) {
+fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> Unit)? = null) {
     var showPlaylist by remember { mutableStateOf(false) }
     if (showPlaylist) AddToPlaylistDialog(item) { showPlaylist = false }
     val context = LocalContext.current
@@ -351,6 +353,24 @@ fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?) {
                     text = { Text("Go to channel") },
                     leadingIcon = { Icon(Icons.Rounded.AccountCircle, null) },
                     onClick = { open = false; onChannel(item.channelUrl) },
+                )
+            }
+            if (onRemove != null) {
+                DropdownMenuItem(
+                    text = { Text("Remove from history") },
+                    leadingIcon = { Icon(Icons.Rounded.Close, null) },
+                    onClick = { open = false; onRemove() },
+                )
+            }
+            if (item.channelUrl != null) {
+                DropdownMenuItem(
+                    text = { Text("Hide this channel") },
+                    leadingIcon = { Icon(Icons.Rounded.VisibilityOff, null) },
+                    onClick = {
+                        open = false
+                        AppGraph.store.hideChannel(item.channelUrl, item.channelName)
+                        toast(context, "Channel hidden. Unhide it in Settings > Hidden channels.")
+                    },
                 )
             }
         }
@@ -423,7 +443,13 @@ fun VideoCard(
 
 /** Compact row: small thumbnail on the left (history, playlists). */
 @Composable
-fun VideoRow(item: VideoItem, onClick: () -> Unit, modifier: Modifier = Modifier, large: Boolean = false) {
+fun VideoRow(
+    item: VideoItem,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    large: Boolean = false,
+    onRemove: (() -> Unit)? = null,
+) {
     val branding = rememberBranding(item)
     val source = remember { MutableInteractionSource() }
     var bounds by remember { mutableStateOf<Rect?>(null) }
@@ -459,7 +485,7 @@ fun VideoRow(item: VideoItem, onClick: () -> Unit, modifier: Modifier = Modifier
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
-        VideoMenu(item, null)
+        VideoMenu(item, null, onRemove)
     }
 }
 

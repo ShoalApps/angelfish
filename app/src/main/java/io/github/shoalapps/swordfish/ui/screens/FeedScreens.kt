@@ -114,6 +114,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import io.github.shoalapps.swordfish.data.FeedFilter
 import io.github.shoalapps.swordfish.data.LearningTopics
+import io.github.shoalapps.swordfish.data.hides
 import io.github.shoalapps.common.expressive.PolygonShape
 import io.github.shoalapps.swordfish.ui.components.VideoRow
 import io.github.shoalapps.swordfish.ui.components.rememberCachedListState
@@ -163,6 +164,16 @@ class HomeViewModel : ViewModel() {
     }
 
     val learning get() = AppGraph.store.settings.value.feedMode == "learning"
+
+    init {
+        // Hiding a channel drops its videos from the loaded feed straight away.
+        viewModelScope.launch {
+            AppGraph.store.hiddenChannels.collect { hidden ->
+                items = items.filterNot { hidden.hides(it) }
+                shorts = shorts.filterNot { hidden.hides(it) }
+            }
+        }
+    }
 
     fun chips(): List<String> =
         if (learning) listOf("All") + AppGraph.store.settings.value.learningTopics.mapNotNull { LearningTopics.of(it)?.label }
@@ -490,6 +501,12 @@ class SubsViewModel : ViewModel() {
     private var loadedFor: Int = -1
     private var job: Job? = null
 
+    init {
+        viewModelScope.launch {
+            AppGraph.store.hiddenChannels.collect { hidden -> items = items.filterNot { hidden.hides(it) } }
+        }
+    }
+
     fun loadIfNeeded() {
         val key = AppGraph.store.subs.value.hashCode() * 31 + AppGraph.store.signedIn.hashCode()
         if (key != loadedFor) load(false)
@@ -543,6 +560,8 @@ fun SubscriptionsScreen(
     val columns = feedColumns()
     val online by AppGraph.online.collectAsState()
     LaunchedEffect(online) { vm.load(false) }
+    // Outside the list, so the result dialog survives the empty state going away.
+    val transfer = io.github.shoalapps.swordfish.ui.components.rememberSubscriptionTransfer()
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
@@ -570,7 +589,9 @@ fun SubscriptionsScreen(
                             Icons.Rounded.Subscriptions,
                             "No subscriptions yet",
                             "Sign in from the You tab, or search for creators and tap Subscribe.",
-                        )
+                        ) {
+                            OutlinedButton(onClick = { transfer.import() }, enabled = !transfer.busy) { Text("Import subscriptions") }
+                        }
                     }
                     return@LazyColumn
                 }
@@ -651,6 +672,7 @@ fun YouScreen(
     onSwitchChannel: () -> Unit,
     onAbout: () -> Unit,
     onLocalPlaylist: (String) -> Unit = {},
+    onHistory: () -> Unit = {},
     vm: YouViewModel = viewModel(),
 ) {
     val account by AppGraph.store.account.collectAsState()
@@ -721,7 +743,8 @@ fun YouScreen(
             item(key = "downloads") { io.github.shoalapps.swordfish.ui.components.Downloads(onVideo) }
 
             item(key = "history-head") {
-                SectionHeader("History", if (history.isNotEmpty() && !signedIn) "Clear" else null) { AppGraph.store.clearHistory() }
+                // Always offered: the screen also holds the Pause history switch.
+                SectionHeader("History", "See all", onHistory)
             }
             item(key = "history") {
                 if (history.isEmpty()) {

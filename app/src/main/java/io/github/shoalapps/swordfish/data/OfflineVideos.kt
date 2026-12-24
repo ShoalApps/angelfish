@@ -123,6 +123,8 @@ class OfflineVideos(private val context: Context) {
     fun keep(video: VideoItem, audioOnly: Boolean = false) {
         if (!validId(video.id) || video.isLive) return
         dismissed.remove(video.id)
+        // Wanted again, so leaving the video mustn't delete the new copy.
+        deferredDeletes.remove(video.id)
         val previous = _videos.value.firstOrNull { it.video.id == video.id }
         // Asking for the other kind replaces the copy that's here, once the new one's wanted.
         val switching = previous != null && previous.audioOnly != audioOnly
@@ -254,7 +256,13 @@ class VideoDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         try {
             // Only a video you asked to save shows anything, as Android requires for a long download.
             // Automatic copies stay out of sight and simply pick up later if Android stops them.
-            if (!automatic) setForeground(foreground(video))
+            if (!automatic) try {
+                setForeground(foreground(video))
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: IllegalStateException) {
+                // Android 12 and later refuse this when the job starts in the background: carry on as ordinary work.
+            }
             // Both libraries initialise once. No shell interpolation or remote backend is involved.
             synchronized(YoutubeDL.getInstance()) {
                 YoutubeDL.getInstance().init(applicationContext)

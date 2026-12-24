@@ -11,6 +11,8 @@ open-source apps that take on your wallpaper colours with Material You.
 - SponsorBlock, DeArrow and Return YouTube Dislike built in
 - A playback queue, and named playlists kept on your phone, with no account needed, which you can export and import
 - Save a video or just its audio for offline. Automatic downloads are off by default, come only from your subscriptions, and wait until you've stopped watching
+- A searchable watch history kept on your phone, hidden channels, and subscription import and export (NewPipe and Google Takeout)
+- Repeat a section, fine playback speeds and a sleep timer
 - Buffering follows your measured connection speed, fetching only as much as it needs
 - TV mode for big screens, remotes and Bluetooth/USB controllers (see below)
 

@@ -20,12 +20,14 @@ import io.github.shoalapps.swordfish.data.Comment
 import io.github.shoalapps.swordfish.data.RydVotes
 import io.github.shoalapps.swordfish.data.SbSegment
 import io.github.shoalapps.swordfish.data.WatchPositions
+import io.github.shoalapps.swordfish.data.hides
 import io.github.shoalapps.swordfish.data.VideoItem
 import io.github.shoalapps.swordfish.data.toVideo
 import io.github.shoalapps.swordfish.data.videoIdOf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.schabi.newpipe.extractor.Page
 import org.schabi.newpipe.extractor.stream.StreamInfo
@@ -89,6 +91,13 @@ class PlayerViewModel : ViewModel() {
     var sleepMinutes by mutableIntStateOf(0)
         private set
     private var sleepAtMs = 0L
+    /** Seconds until the sleep timer pauses, while it's counting down. */
+    var sleepSecondsLeft by mutableLongStateOf(0L)
+        private set
+
+    /** The section being repeated in this video, if any. */
+    var repeat by mutableStateOf(SectionRepeat())
+        private set
 
     // Comments
     var comments by mutableStateOf<List<Comment>>(emptyList())
@@ -117,6 +126,8 @@ class PlayerViewModel : ViewModel() {
     var skipped by mutableStateOf<SbSegment?>(null)
         private set
     private val skippedIds = mutableSetOf<String>()
+    /** Those skipped for you, rather than gone back into: a repeated section skips them again. */
+    private val autoSkippedIds = mutableSetOf<String>()
 
     // Sheet: 0 = mini player, 1 = full screen watch page
     val expand = Animatable(0f)
@@ -129,6 +140,9 @@ class PlayerViewModel : ViewModel() {
     var fullscreen by mutableStateOf(false)
 
     private var loadJob: Job? = null
+    private var commentsJob: Job? = null
+    /** The quality the network policy last asked for, so a quality you pick yourself is left alone. */
+    private var policyQuality = 0
     private var usingLocal = false
     private var nextJob: Job? = null
     private var queuedPlayback = false
@@ -143,14 +157,20 @@ class PlayerViewModel : ViewModel() {
     private var lastWatchSaveMs = 0L
     private var completedVideo = false
 
+    val isLive: Boolean
+        get() = current?.isLive == true || player.isCurrentMediaItemLive ||
+            info?.streamType == org.schabi.newpipe.extractor.stream.StreamType.LIVE_STREAM ||
+            info?.streamType == org.schabi.newpipe.extractor.stream.StreamType.AUDIO_LIVE_STREAM
+
+    /** A section needs a loaded video with a fixed length, so not a live stream. */
+    val canRepeat: Boolean
+        get() = !loading && durationMs > 0 && player.duration > 0 && !isLive
+
     /** Snapshot Media3 on its application thread; Store writes the immutable copy on IO. */
     fun saveWatchPosition() {
         val video = current ?: return
         if (loading || completedVideo || player.currentMediaItem?.mediaId != video.id || player.duration <= 0) return
-        val live = video.isLive || player.isCurrentMediaItemLive ||
-            info?.streamType == org.schabi.newpipe.extractor.stream.StreamType.LIVE_STREAM ||
-            info?.streamType == org.schabi.newpipe.extractor.stream.StreamType.AUDIO_LIVE_STREAM
-        store.recordWatchPosition(video.copy(isLive = live), player.currentPosition.coerceAtLeast(0), player.duration)
+        store.recordWatchPosition(video.copy(isLive = isLive), player.currentPosition.coerceAtLeast(0), player.duration)
         lastWatchSaveMs = android.os.SystemClock.elapsedRealtime()
     }
 
@@ -264,7 +284,7 @@ class PlayerViewModel : ViewModel() {
             completedVideo = false
             // Going back into a segment means you want to watch it: don't skip it, and load it.
             val pos = new.positionMs / 1000.0
-            segments.firstOrNull { pos >= it.startSec && pos < it.endSec - 0.4 }?.let { skippedIds += it.uuid }
+            segments.firstOrNull { pos >= it.startSec && pos < it.endSec - 0.4 }?.let { skippedIds += it.uuid; autoSkippedIds -= it.uuid }
             planSkips()
         }
         override fun onPlayerError(e: PlaybackException) = onPlaybackFailed(e)
@@ -272,23 +292,32 @@ class PlayerViewModel : ViewModel() {
 
     init {
         player.addListener(listener)
+        // Also keeps autoplay away from a channel hidden after the suggestions loaded.
+        viewModelScope.launch {
+            store.hiddenChannels.collect { hidden -> related = related.filterNot { hidden.hides(it) } }
+        }
         viewModelScope.launch {
             io.github.shoalapps.swordfish.data.NetworkPolicy.changes.collect {
                 val i = info
                 val q = preferredQuality()
-                if (!usingLocal && !loading && i != null && quality != q) {
-                    val resume = player.currentPosition
-                    val wantedPlay = player.playWhenReady
-                    quality = q
-                    play(i, resume)
-                    player.playWhenReady = wantedPlay
+                if (!usingLocal && !loading && i != null && policyQuality != q) {
+                    policyQuality = q
+                    if (quality != q) {
+                        val resume = player.currentPosition
+                        val wantedPlay = player.playWhenReady
+                        quality = q
+                        play(i, resume)
+                        player.playWhenReady = wantedPlay
+                    }
                 }
             }
         }
         viewModelScope.launch {
             AppGraph.offline.videos.collect {
                 val video = current ?: return@collect
-                if (!usingLocal && !loading && AppGraph.offline.local(video.id) != null) {
+                // An audio-only copy would take the picture away from a video that's playing.
+                if (!usingLocal && !loading && AppGraph.offline.local(video.id) != null &&
+                    AppGraph.offline.videos.value.none { it.video.id == video.id && it.audioOnly }) {
                     val resume = player.currentPosition.coerceAtLeast(0)
                     val playingNow = player.playWhenReady
                     playLocal(video.id, resume, playingNow)
@@ -322,18 +351,27 @@ class PlayerViewModel : ViewModel() {
             val idx = chapters.indexOfLast { it.startMs <= positionMs }
             if (idx != chapterIndex) chapterIndex = idx
         }
-        if (sleepMinutes > 0 && System.currentTimeMillis() >= sleepAtMs) {
-            player.pause()
-            sleepMinutes = 0
+        if (sleepMinutes > 0) {
+            val now = System.currentTimeMillis()
+            sleepSecondsLeft = secondsLeft(sleepAtMs, now)
+            if (now >= sleepAtMs) {
+                player.pause()
+                sleepMinutes = 0
+            }
         }
         // While wanting to play, not just playing: loading stops at a segment, so the player may be
         // waiting there for the skip.
         if (!player.playWhenReady) return
+        repeat = repeat.at(positionMs)
+        repeat.loopFrom(positionMs)?.let { restartSection(it); return }
         val pos = positionMs / 1000.0
         val seg = segments.firstOrNull {
             it.uuid !in skippedIds && pos >= it.startSec && pos < it.endSec - 0.4
         } ?: return
         skippedIds += seg.uuid
+        autoSkippedIds += seg.uuid
+        // A skip that would leave the repeated section goes back to its start instead.
+        repeat.loopFrom((seg.endSec * 1000).toLong())?.let { restartSection(it); return }
         val dur = player.duration
         if (dur > 0 && seg.endSec * 1000 >= dur - 1500) {
             // It runs to the end (an outro): that's the end of the video, so finish as if it ended,
@@ -352,8 +390,25 @@ class PlayerViewModel : ViewModel() {
         }
     }
 
+    private fun restartSection(startMs: Long) {
+        // Segments skipped on the last time round are skipped again.
+        skippedIds.removeAll(autoSkippedIds)
+        autoSkippedIds.clear()
+        endHandled = false
+        completedVideo = false
+        player.seekTo(startMs)
+        planSkips()
+    }
+
     private fun onEnded() {
         if (endHandled || loading || current == null) return
+        // A section that runs to the end repeats, unless you asked to sleep at the end of the video.
+        val again = repeat.loopAtVideoEnd()
+        if (again != null && sleepMinutes != -1) {
+            restartSection(again)
+            player.play()
+            return
+        }
         endHandled = true
         completedVideo = true
         current?.let { store.removeWatchPosition(it.id) }
@@ -499,6 +554,8 @@ class PlayerViewModel : ViewModel() {
             return
         }
         io.github.shoalapps.swordfish.Telemetry.report(e)
+        // Try again carries on from here.
+        pendingStartMs = player.currentPosition.coerceAtLeast(0)
         error = when (e.errorCode) {
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
@@ -530,11 +587,14 @@ class PlayerViewModel : ViewModel() {
         endHandled = false
         if (!keepRecovered) recovered = false
         info = null; error = null; onlyYouTubeCanPlay = false; segments = emptyList(); votes = null; rating = Rating.NONE
-        related = emptyList(); skipped = null; skippedIds.clear(); firstFrame = false
+        related = emptyList(); skipped = null; skippedIds.clear(); autoSkippedIds.clear(); firstFrame = false
+        // A silent reload of the same video keeps the section.
+        if (!keepRecovered) repeat = SectionRepeat()
+        commentsJob?.cancel(); commentsLoading = false
         comments = emptyList(); commentsNext = null; commentsError = null; replies.clear()
         captionTracks = emptyList(); captionTrack = null; cues = emptyList(); captionText = null
         chapters = emptyList(); chapterIndex = -1
-        quality = preferredQuality()
+        quality = preferredQuality().also { policyQuality = it }
         audioTracks = emptyList()
         audioTrackId = null
         speed = store.settings.value.defaultSpeed
@@ -560,7 +620,6 @@ class PlayerViewModel : ViewModel() {
             return
         }
         if (NetworkInfo.offline()) {
-            pendingStartMs = 0
             loading = false
             error = "This video isn't saved for offline playback."
             if (queuedPlayback) {
@@ -605,14 +664,14 @@ class PlayerViewModel : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                pendingStartMs = 0
                 // A video that YouTube explicitly marks unavailable is a playback outcome.
                 if (!NetworkInfo.isUnavailableVideo(e)) io.github.shoalapps.swordfish.Telemetry.report(e)
                 error = NetworkInfo.friendlyError(e)
                 onlyYouTubeCanPlay = io.github.shoalapps.swordfish.data.KidsClient.shouldTry(e)
                 skipFailed = queuedPlayback
             } finally {
-                loading = false
+                // Cancelled means another video is loading by now.
+                if (isActive) loading = false
             }
             if (skipFailed) {
                 queueNotice("Skipped ${current?.title.orEmpty().ifBlank { "video" }}: couldn't play this video.")
@@ -705,8 +764,10 @@ class PlayerViewModel : ViewModel() {
         if (comments.isNotEmpty() && commentsNext == null) return
         commentsLoading = true
         commentsError = null
-        viewModelScope.launch {
-            runCatching { AppGraph.repo.comments(url, commentsNext) }
+        commentsJob = viewModelScope.launch {
+            val result = runCatching { AppGraph.repo.comments(url, commentsNext) }
+            if (!isActive) return@launch
+            result
                 .onSuccess {
                     comments = (comments + it.items).distinctBy { c -> c.id.ifEmpty { c.author + c.html } }
                     commentsNext = it.next
@@ -793,8 +854,32 @@ class PlayerViewModel : ViewModel() {
 
     fun setSleepTimer(minutes: Int) {
         sleepMinutes = minutes
-        if (minutes > 0) sleepAtMs = System.currentTimeMillis() + minutes * 60_000L
+        if (minutes > 0) {
+            sleepAtMs = System.currentTimeMillis() + minutes * 60_000L
+            sleepSecondsLeft = minutes * 60L
+        }
     }
+
+    /** Ten more minutes on a running timer. */
+    fun extendSleepTimer() {
+        if (sleepMinutes <= 0) return
+        val now = System.currentTimeMillis()
+        sleepAtMs = extendSleep(sleepAtMs, now)
+        sleepSecondsLeft = secondsLeft(sleepAtMs, now)
+    }
+
+    fun setRepeatStart() {
+        if (canRepeat) repeat = repeat.withStart(player.currentPosition)
+    }
+
+    /** Returns false if here is before the start, or too close to it. */
+    fun setRepeatEnd(): Boolean {
+        if (!canRepeat) return false
+        repeat = repeat.withEnd(player.currentPosition) ?: return false
+        return true
+    }
+
+    fun clearRepeat() { repeat = SectionRepeat() }
 
     fun toggleLoop() = store.updateSettings { it.copy(loopVideo = !it.loopVideo) }
     fun toggleAutoplay() = store.updateSettings { it.copy(autoplayNext = !it.autoplayNext) }
@@ -830,7 +915,7 @@ class PlayerViewModel : ViewModel() {
     }
 
     fun seekBy(ms: Long) = seekTo((player.currentPosition + ms).coerceAtLeast(0))
-    fun seekTo(ms: Long) { endHandled = false; completedVideo = false; player.seekTo(ms) }
+    fun seekTo(ms: Long) { endHandled = false; completedVideo = false; repeat = repeat.seekedTo(ms); player.seekTo(ms) }
 
     fun showSheet(target: Float) {
         sheetVisible = true
@@ -845,11 +930,13 @@ class PlayerViewModel : ViewModel() {
         resumeNotice = null
         nextJob?.cancel()
         loadJob?.cancel()
+        loading = false
         player.stop()
         player.clearMediaItems()
         sheetVisible = false
         fullscreen = false
         current = null
+        repeat = SectionRepeat()
         store.queueCurrent(null)
         AppGraph.offline.watching(null)
         info = null

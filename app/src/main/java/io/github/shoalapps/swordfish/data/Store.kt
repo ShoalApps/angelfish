@@ -50,6 +50,8 @@ data class Settings(
     // Playback
     val backgroundPlay: Boolean = true,
     val rememberWatchPositions: Boolean = true,
+    /** Stops videos being added to the history kept on this phone. */
+    val pauseHistory: Boolean = false,
     val autoPip: Boolean = true,
     val autoplayNext: Boolean = true,
 
@@ -144,6 +146,9 @@ class Store(context: Context) {
 
     private val _subs = MutableStateFlow(load<List<Sub>>("subs") ?: emptyList())
     val subs: StateFlow<List<Sub>> = _subs
+
+    private val _hiddenChannels = MutableStateFlow(load<List<HiddenChannel>>("hiddenChannels") ?: emptyList())
+    val hiddenChannels: StateFlow<List<HiddenChannel>> = _hiddenChannels
 
     private val _history = MutableStateFlow(load<List<VideoItem>>("history") ?: emptyList())
     val history: StateFlow<List<VideoItem>> = _history
@@ -319,8 +324,25 @@ class Store(context: Context) {
     }
 
     fun replaceSubs(list: List<Sub>) {
-        _subs.value = list
-        save("subs", list)
+        // YouTube's list doesn't carry bells, so keep the ones set on this phone.
+        _subs.update { old ->
+            val bells = old.associate { it.url to it.notifications }
+            list.map { it.copy(notifications = bells[it.url] ?: it.notifications) }
+        }
+        save("subs", _subs.value)
+    }
+
+    /** Newest first; hiding a channel again just moves it to the top. */
+    fun hideChannel(url: String, name: String) {
+        val key = channelKey(url) ?: return
+        _hiddenChannels.update { list -> listOf(HiddenChannel(url, name)) + list.filterNot { channelKey(it.url) == key } }
+        save("hiddenChannels", _hiddenChannels.value)
+    }
+
+    fun unhideChannel(url: String) {
+        val key = channelKey(url)
+        _hiddenChannels.update { list -> list.filterNot { channelKey(it.url) == key } }
+        save("hiddenChannels", _hiddenChannels.value)
     }
 
     fun setPageId(id: String?) {
@@ -346,7 +368,13 @@ class Store(context: Context) {
         set(value) = prefs.edit().putLong("lastUpdateCheck", value).apply()
 
     fun addHistory(item: VideoItem) {
+        if (settings.value.pauseHistory) return
         _history.update { list -> (listOf(item) + list.filterNot { it.id == item.id }).take(300) }
+        save("history", _history.value)
+    }
+
+    fun removeFromHistory(id: String) {
+        _history.update { list -> list.filterNot { it.id == id } }
         save("history", _history.value)
     }
 

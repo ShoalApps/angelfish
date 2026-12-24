@@ -112,6 +112,7 @@ fun SettingsScreen(
     onSwitchChannel: () -> Unit,
     onDeveloper: () -> Unit,
     onAbout: () -> Unit,
+    onHiddenChannels: () -> Unit,
 ) {
     val store = AppGraph.store
     val s by store.settings.collectAsState()
@@ -121,6 +122,7 @@ fun SettingsScreen(
     var choice by remember { mutableStateOf<Choice?>(null) }
     var clearPositions by remember { mutableStateOf(false) }
     val update: ((Settings) -> Settings) -> Unit = { store.updateSettings(it) }
+    val subscriptionTransfer = io.github.shoalapps.swordfish.ui.components.rememberSubscriptionTransfer()
 
     SettingsScaffold("Settings", onBack) {
         item(key = "support") {
@@ -169,6 +171,20 @@ fun SettingsScreen(
                         Text("Learning topics", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(bottom = 8.dp))
                         TopicPicker(s.learningTopics) { t -> update { it.copy(learningTopics = t) } }
                     }
+                }
+            }
+        }
+
+        group("Subscriptions") {
+            row { sh -> Link("Hidden channels", "Channels kept out of your feeds, search and suggestions", sh, onClick = onHiddenChannels) }
+            row { sh ->
+                Link("Import subscriptions from a file", "A NewPipe file or subscriptions.csv from Google Takeout", sh) {
+                    if (!subscriptionTransfer.busy) subscriptionTransfer.import()
+                }
+            }
+            row { sh ->
+                Link("Export subscriptions", "Save a file that NewPipe and similar apps can open", sh) {
+                    if (!subscriptionTransfer.busy) subscriptionTransfer.export()
                 }
             }
         }

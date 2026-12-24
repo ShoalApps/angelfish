@@ -226,6 +226,7 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
         if (vm.sheetVisible) vm.collapse()
         nav.navigate("channel/${Uri.encode(url)}")
     }
+    val onHiddenChannels: () -> Unit = { nav.navigate("hidden-channels") }
     val openShort: (VideoItem) -> Unit = { short ->
         io.github.shoalapps.swordfish.ui.screens.ShortsLaunch.start = short
         vm.collapse()
@@ -310,7 +311,11 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                             onLocalPlaylist = { id -> nav.navigate("local-playlist/$id") },
                             onSwitchChannel = { nav.navigate("channels") },
                             onAbout = { nav.navigate("about") },
+                            onHistory = { nav.navigate("history") },
                         )
+                    }
+                    composable("history") {
+                        io.github.shoalapps.swordfish.ui.screens.HistoryScreen(onBack = { nav.popBackStack() }, onVideo = openVideo)
                     }
                     composable("search") {
                         SearchScreen(onBack = { nav.popBackStack() }, onVideo = openVideo, onChannel = openChannel)
@@ -343,10 +348,14 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                             onSwitchChannel = { nav.navigate("channels") },
                             onDeveloper = { nav.navigate("developer") },
                             onAbout = { nav.navigate("about") },
+                            onHiddenChannels = onHiddenChannels,
                         )
                     }
                     composable("developer") { DeveloperSettingsScreen(onBack = { nav.popBackStack() }) }
                     composable("about") { AboutScreen(onBack = { nav.popBackStack() }) }
+                    composable("hidden-channels") {
+                        io.github.shoalapps.swordfish.ui.screens.HiddenChannelsScreen(onBack = { nav.popBackStack() })
+                    }
                     composable("login") {
                         LoginScreen(
                             onDone = { nav.navigate("channels") { popUpTo("login") { inclusive = true } } },

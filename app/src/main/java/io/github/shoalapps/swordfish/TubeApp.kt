@@ -150,9 +150,11 @@ object AppGraph {
 
     /** Switch which channel on the Google account Tube acts as. */
     fun selectChannel(choice: io.github.shoalapps.swordfish.data.ChannelChoice) {
+        // Picking the channel already in use, as signing in does, mustn't drop channels followed on this phone.
+        val changed = choice.pageId != store.pageId.value
         store.setPageId(choice.pageId)
         store.setAccount(io.github.shoalapps.swordfish.data.Account(choice.name, choice.handle, choice.avatar))
-        syncAccount(replaceSubs = true)
+        syncAccount(replaceSubs = changed)
         scope.launch { actions.flush() }
     }
 
