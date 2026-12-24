@@ -20,7 +20,7 @@
     "automatic": true
   },
   "zh-TW": {
-    "translated": 550,
+    "translated": 549,
     "total": 579,
     "automatic": true
   },
@@ -95,7 +95,7 @@
     "automatic": false
   },
   "sw": {
-    "translated": 518,
+    "translated": 514,
     "total": 579,
     "automatic": true
   },
@@ -195,7 +195,7 @@
     "automatic": false
   },
   "ur": {
-    "translated": 477,
+    "translated": 476,
     "total": 579,
     "automatic": true
   },
@@ -245,7 +245,7 @@
     "automatic": false
   },
   "fa": {
-    "translated": 552,
+    "translated": 548,
     "total": 579,
     "automatic": true
   },
@@ -275,7 +275,7 @@
     "automatic": true
   },
   "zh-CN": {
-    "translated": 546,
+    "translated": 545,
     "total": 579,
     "automatic": true
   },
@@ -295,7 +295,7 @@
     "automatic": false
   },
   "tr": {
-    "translated": 563,
+    "translated": 560,
     "total": 579,
     "automatic": true
   },
@@ -305,7 +305,7 @@
     "automatic": false
   },
   "el": {
-    "translated": 564,
+    "translated": 553,
     "total": 579,
     "automatic": true
   },
@@ -395,7 +395,7 @@
     "automatic": true
   },
   "ms": {
-    "translated": 550,
+    "translated": 549,
     "total": 579,
     "automatic": true
   },
@@ -420,12 +420,12 @@
     "automatic": true
   },
   "az": {
-    "translated": 553,
+    "translated": 485,
     "total": 579,
     "automatic": true
   },
   "zh": {
-    "translated": 546,
+    "translated": 545,
     "total": 579,
     "automatic": true
   },
@@ -490,7 +490,7 @@
     "automatic": false
   },
   "he": {
-    "translated": 528,
+    "translated": 525,
     "total": 579,
     "automatic": true
   },

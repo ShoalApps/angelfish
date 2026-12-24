@@ -1,10 +1,6 @@
 [
   {
-    "title": "Videos play after YouTube redirects them",
-    "body": "The player keeps the video connection on HTTPS when YouTube's servers redirect a request, fixing the cleartext error that stopped some videos from starting."
-  },
-  {
-    "title": "A new look for What's New",
-    "body": "Release notes follow your Material You colours, with animated cards and a shape that morphs as the screen opens. The same notes appear on GitHub alongside the APK."
+    "title": "Cleaner translations",
+    "body": "Stray ▁ marks no longer appear between words in 23 languages, including French, Greek and Malay. A few phrases that hadn't translated properly now show in English instead."
   }
 ]
