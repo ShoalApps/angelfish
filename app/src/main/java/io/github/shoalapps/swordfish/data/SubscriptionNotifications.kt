@@ -74,7 +74,7 @@ class SubscriptionWorker(context: Context, params: WorkerParameters) : Coroutine
                     val pending = PendingIntent.getActivity(applicationContext, video.id.hashCode(), intent,
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
                     nm.notify(video.id.hashCode(), NotificationCompat.Builder(applicationContext, "subscriptions")
-                        .setSmallIcon(android.R.drawable.ic_media_play)
+                        .setSmallIcon(io.github.shoalapps.swordfish.R.drawable.ic_stat_cuttle)
                         .setContentTitle(sub.name).setContentText(video.title)
                         .setStyle(NotificationCompat.BigTextStyle().bigText(video.title))
                         .setContentIntent(pending).setAutoCancel(true).build())

@@ -23,7 +23,7 @@ index b4ad2c5..e6be714 100644
      add_custom_target(${PROJECT_NAME}.nro
          DEPENDS ${PROJECT_NAME}
 -        COMMAND ${NX_NACPTOOL_EXE} --create "Switch-NewPipe" "${PROJECT_AUTHOR}" "${PROJECT_VERSION}" ${PROJECT_NAME}.nacp
-+        COMMAND ${NX_NACPTOOL_EXE} --create "Angelfish" "${PROJECT_AUTHOR}" "${PROJECT_VERSION}" ${PROJECT_NAME}.nacp
++        COMMAND ${NX_NACPTOOL_EXE} --create "CuttleTube" "${PROJECT_AUTHOR}" "${PROJECT_VERSION}" ${PROJECT_NAME}.nacp
          COMMAND ${CMAKE_COMMAND} -E copy_directory ${PROJECT_RESOURCES} ${CMAKE_BINARY_DIR}/resources
          COMMAND ${NX_ELF2NRO_EXE} ${PROJECT_NAME}.elf ${PROJECT_NAME}.nro
              --icon=${PROJECT_ICON}
@@ -56,14 +56,14 @@ index 2d1455b..a724183 100644
  {
    "app": {
 -    "title": "Switch-NewPipe",
-+    "title": "Angelfish",
++    "title": "CuttleTube",
      "home": "Home",
      "search": "Search",
      "subscriptions": "Subscriptions",
      "library": "Library",
      "settings": "Settings",
 -    "info_body": "Switch-NewPipe\nVersion: {}\n\nReal YouTube home, search, subscriptions, related feeds, channel navigation, and on-device playback are connected.\nYou can change playback quality, startup tab, default home category, short-video filtering, and language in Settings.",
-+    "info_body": "Angelfish\nVersion: {}\n\nReal YouTube home, search, subscriptions, related feeds, channel navigation, and on-device playback are connected.\nYou can change playback quality, startup tab, default home category, short-video filtering, and language in Settings.",
++    "info_body": "CuttleTube\nVersion: {}\n\nReal YouTube home, search, subscriptions, related feeds, channel navigation, and on-device playback are connected.\nYou can change playback quality, startup tab, default home category, short-video filtering, and language in Settings.",
      "playback_failed": "Playback failed: {}"
    },
    "hints": {
@@ -75,14 +75,14 @@ index 73710db..60395da 100644
  {
    "app": {
 -    "title": "Switch-NewPipe",
-+    "title": "Angelfish",
++    "title": "CuttleTube",
      "home": "홈",
      "search": "검색",
      "subscriptions": "구독",
      "library": "라이브러리",
      "settings": "설정",
 -    "info_body": "Switch-NewPipe\n버전: {}\n\n실제 YouTube 홈, 검색, 구독, 연관 피드, 채널 탐색과 실기 재생 경로가 연결되어 있습니다.\n설정에서 재생 품질, 시작 탭, 기본 홈 카테고리, 짧은 영상 필터, 언어를 바꿀 수 있습니다.",
-+    "info_body": "Angelfish\n버전: {}\n\n실제 YouTube 홈, 검색, 구독, 연관 피드, 채널 탐색과 실기 재생 경로가 연결되어 있습니다.\n설정에서 재생 품질, 시작 탭, 기본 홈 카테고리, 짧은 영상 필터, 언어를 바꿀 수 있습니다.",
++    "info_body": "CuttleTube\n버전: {}\n\n실제 YouTube 홈, 검색, 구독, 연관 피드, 채널 탐색과 실기 재생 경로가 연결되어 있습니다.\n설정에서 재생 품질, 시작 탭, 기본 홈 카테고리, 짧은 영상 필터, 언어를 바꿀 수 있습니다.",
      "playback_failed": "재생 실패: {}"
    },
    "hints": {
@@ -179,7 +179,7 @@ index 161ccdf..47bf4d1 100644
 -                     "Mozilla/5.0 (Nintendo Switch; Switch-NewPipe)");
 -    curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0L);
 -    curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0L);
-+                     "Mozilla/5.0 (Nintendo Switch; Angelfish)");
++                     "Mozilla/5.0 (Nintendo Switch; CuttleTube)");
      curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 15L);
      curl_easy_setopt(curl, CURLOPT_TIMEOUT, 30L);
      curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
@@ -190,7 +190,7 @@ index 161ccdf..47bf4d1 100644
 -                     "Mozilla/5.0 (Nintendo Switch; Switch-NewPipe)");
 -    curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 0L);
 -    curl_easy_setopt(curl, CURLOPT_SSL_VERIFYHOST, 0L);
-+                     "Mozilla/5.0 (Nintendo Switch; Angelfish)");
++                     "Mozilla/5.0 (Nintendo Switch; CuttleTube)");
      curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 15L);
      curl_easy_setopt(curl, CURLOPT_TIMEOUT, 30L);
      curl_easy_setopt(curl, CURLOPT_NOSIGNAL, 1L);
@@ -296,7 +296,7 @@ index 1cd590e..cecc250 100644
  
  constexpr const char* kUserAgent =
 -    "Mozilla/5.0 (Nintendo Switch; Switch-NewPipe)";
-+    "Mozilla/5.0 (Nintendo Switch; Angelfish)";
++    "Mozilla/5.0 (Nintendo Switch; CuttleTube)";
  constexpr const char* kDownloadUserAgent =
      "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip";
  constexpr const char* kUmpDownloadUserAgent =
@@ -386,7 +386,7 @@ index 1cd590e..cecc250 100644
          int height = mode == AppletOperationMode_Console ? 1080 : 720;
  
 -        window_ = SDL_CreateWindow("Switch-NewPipe Player", 0, 0, width, height, SDL_WINDOW_SHOWN);
-+        window_ = SDL_CreateWindow("Angelfish Player", 0, 0, width, height, SDL_WINDOW_SHOWN);
++        window_ = SDL_CreateWindow("CuttleTube Player", 0, 0, width, height, SDL_WINDOW_SHOWN);
          if (!window_) {
              error = std::string("SDL_CreateWindow failed: ") + SDL_GetError();
              return false;

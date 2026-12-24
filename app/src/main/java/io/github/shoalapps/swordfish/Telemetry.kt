@@ -6,8 +6,8 @@ import android.content.Context
 import io.github.shoalapps.common.reports.ErrorReports
 
 /**
- * Angelfish's error reports, handled by the shared Shoal library: only with your agreement, never your
- * accounts, history or anything identifying. See https://shoalapps.github.io/privacy.html
+ * CuttleTube's error reports, handled by the shared Cuttle Apps library: only with your agreement, never your
+ * accounts, history or anything identifying. See [Addresses.PRIVACY].
  */
 object Telemetry {
     private val reports = ErrorReports(ErrorReports.Config(
@@ -17,10 +17,11 @@ object Telemetry {
         debug = BuildConfig.DEBUG,
         translate = { AppLanguage.translate(it) },
         askTitle = "Help fix bugs?",
-        askMessage = "Angelfish can send anonymous crash and error reports to Shoal (through Sentry) so problems get fixed. They include the error, the app and Android version and the phone model, never your accounts, history or anything you've looked at. You can change this in Settings.",
+        askMessage = "CuttleTube can send anonymous crash and error reports to Cuttle Apps (through Sentry) so problems get fixed. They include the error, the app and Android version and the phone model, never your accounts, history or anything you've looked at. You can change this in Settings.",
         sendLabel = "Send reports",
         declineLabel = "No thanks",
         privacyLabel = "Privacy policy",
+        privacyUrl = Addresses.PRIVACY,
     ))
 
     /** Whether reports are on (for the Settings switch). */

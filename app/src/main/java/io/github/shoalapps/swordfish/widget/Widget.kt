@@ -51,7 +51,7 @@ class SwordfishWidget : GlanceAppWidget() {
         provideContent {
             GlanceTheme {
                 WidgetSurface {
-                    WidgetHeader("Angelfish", actionStartActivity(Intent(context, io.github.shoalapps.swordfish.MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)))
+                    WidgetHeader("CuttleTube", actionStartActivity(Intent(context, io.github.shoalapps.swordfish.MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)))
                     if (last != null) {
                         Row(GlanceModifier.fillMaxWidth().padding(top = 10.dp).clickable(open(context, last.url, main)), verticalAlignment = Alignment.CenterVertically) {
                             if (thumb != null) Image(ImageProvider(thumb), null, GlanceModifier.width(96.dp).height(54.dp).cornerRadius(12.dp), contentScale = ContentScale.Crop)
@@ -95,7 +95,7 @@ internal fun WidgetButton(icon: Int, label: String, action: Action, modifier: Gl
     }
 }
 
-/** The app's fish and name along the top. */
+/** The app's cuttlefish and name along the top. */
 @Composable
 internal fun WidgetHeader(name: String, open: Action) {
     Row(GlanceModifier.fillMaxWidth().clickable(open), verticalAlignment = Alignment.CenterVertically) {
@@ -133,7 +133,7 @@ internal fun open(context: Context, uri: String, cls: Class<*>): Action =
     actionStartActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)).setClass(context, cls).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 
 /**
- * A widget of buttons: a slim strip (the fish, then the buttons) when short, or the app's
+ * A widget of buttons: a slim strip (the cuttlefish, then the buttons) when short, or the app's
  * name above bigger buttons when stretched taller.
  */
 @Composable

@@ -1,8 +1,8 @@
-<p align="center"><a href="https://shoalapps.github.io/"><img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/angelfish.svg" alt="Angelfish - a Shoal app, with the rest of the Shoal family" width="100%"></a></p>
+<p align="center"><a href="https://shoalapps.github.io/"><img src="https://raw.githubusercontent.com/ShoalApps/shoalapps.github.io/main/assets/readme/angelfish.svg" alt="CuttleTube, one of the Cuttle Apps" width="100%"></a></p>
 
-*Formerly Swordfish.*
+*Formerly Angelfish, and Swordfish before that.*
 
-A Material 3 Expressive client for watching YouTube videos on Android, part of the **Shoal** project:
+A Material 3 Expressive client for watching YouTube videos on Android, part of the **Cuttle Apps** project:
 open-source apps that take on your wallpaper colours with Material You.
 
 - Jetpack Compose UI with dynamic colour, light/dark themes and spring animations
@@ -32,7 +32,7 @@ TV mode isn't available, since it needs network sockets a WebView can't open.
 ## Getting the APK
 
 Every push to `main` builds a new APK with GitHub Actions.
-Open the **Releases** page on your phone and install `Angelfish.apk` from the newest build.
+Open the **Releases** page on your phone and install `CuttleTube.apk` from the newest build.
 
 Every build is also run on an Android emulator; screenshots and logs land on the `ci-shots` branch.
 
@@ -63,7 +63,7 @@ since YouTube blocks GitHub's servers. Run the full set on a home connection bef
 
 ## Licence
 
-Angelfish is free software under the **GNU General Public License v3.0 or later**
+CuttleTube is free software under the **GNU General Public License v3.0 or later**
 (the same licence as NewPipeExtractor, which it is built on). You may use, study, share
 and change it, as long as anything you distribute that is based on it stays under the
 same licence with its source available. See [LICENSE](LICENSE).
@@ -71,7 +71,7 @@ same licence with its source available. See [LICENSE](LICENSE).
 TV mode includes VacuumTube, MIT License, Copyright (c) 2025-2026 shy; see
 [tv/vacuumtube/LICENSE](tv/vacuumtube/LICENSE).
 
-Angelfish is not affiliated with, endorsed by or sponsored by Google or YouTube.
+CuttleTube is not affiliated with, endorsed by or sponsored by Google or YouTube.
 
 ## Privacy and legal
 
@@ -79,7 +79,7 @@ No ads, no tracking, nothing sent to us unless you agree to anonymous error repo
 
 ## Support
 
-Shoal is free, open source and has no ads. If you'd like to help it keep going, you can [support Shoal on Liberapay](https://liberapay.com/ShoalApps).
+Cuttle Apps is free, open source and has no ads. If you'd like to help it keep going, you can [support Cuttle Apps on Liberapay](https://liberapay.com/ShoalApps).
 
 ## Release notes
 
@@ -91,7 +91,7 @@ The original Nintendo Switch has a native Atmosphère homebrew preview. See the 
 
 ## Offline videos and data use
 
-Angelfish uses on-device yt-dlp with FFmpeg. Automatic downloads are off by default. When turned on in Settings, they take the current video and up to 50 videos from your subscriptions, with no notification, waiting while you watch, on unmetered Wi-Fi unless you allow mobile data. Saved videos are kept separately from automatic copies and can be played or removed in You. Only completed files are used offline; network playback switches to the complete file at the same position when it becomes available. Live streams are excluded.
+CuttleTube uses on-device yt-dlp with FFmpeg. Automatic downloads are off by default. When turned on in Settings, they take the current video and up to 50 videos from your subscriptions, with no notification, waiting while you watch, on unmetered Wi-Fi unless you allow mobile data. Saved videos are kept separately from automatic copies and can be played or removed in You. Only completed files are used offline; network playback switches to the complete file at the same position when it becomes available. Live streams are excluded.
 
 Mobile playback defaults to 720p in both the main player and Shorts. Android Data Saver pauses metered downloads and background prefetching, disables new thumbnail requests and optional community lookups, and caps native playback at 720p.
 

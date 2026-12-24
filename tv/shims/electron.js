@@ -1,4 +1,4 @@
-// Stands in for Electron inside Android's WebView: the "main process" is Angelfish, reached
+// Stands in for Electron inside Android's WebView: the "main process" is CuttleTube, reached
 // through the PufferfishTV bridge (TvBridge.kt). Only what VacuumTube's preload modules use.
 const defaults = require('vt:config-defaults')
 

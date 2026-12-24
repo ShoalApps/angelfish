@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import io.github.shoalapps.common.ui.AppLanguage as Shared
 
 /**
- * Angelfish's app language, handled by the shared Shoal library. The catalogues stay in this app's
+ * CuttleTube's app language, handled by the shared Cuttle Apps library. The catalogues stay in this app's
  * assets (i18n/), and the English phrases stay here so the catalogue extractor still finds them.
  */
 object AppLanguage {

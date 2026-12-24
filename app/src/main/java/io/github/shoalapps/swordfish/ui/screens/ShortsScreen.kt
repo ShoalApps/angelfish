@@ -496,7 +496,7 @@ fun ShortsScreen(onChannel: (String) -> Unit, onExit: () -> Unit, vm: ShortsView
     val settingsNow = AppGraph.store.settings.collectAsState().value
     val layout = settingsNow.shortsLayout
     var commentsFor by remember { mutableStateOf<VideoItem?>(null) }
-    // First visit: let people know short videos have their own Shoal app. Shorts wait while it shows.
+    // First visit: let people know short videos have their own app. Shorts wait while it shows.
     if (!settingsNow.clipsIntroSeen) {
         ClipsIntro(
             onShown = { vm.setActive(false) },
@@ -605,7 +605,7 @@ private fun ClipsIntro(onShown: () -> Unit, onDone: () -> Unit) {
             )
             Button(
                 onClick = {
-                    io.github.shoalapps.swordfish.ui.components.openExternal(context, "https://shoalapps.github.io/#apps")
+                    io.github.shoalapps.swordfish.ui.components.openExternal(context, io.github.shoalapps.swordfish.Addresses.APPS)
                     onDone()
                 },
                 modifier = Modifier.fillMaxWidth().height(56.dp),

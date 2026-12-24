@@ -73,24 +73,26 @@ jobs:
           git push -f origin ci-log
 
       - name: Rename APK
-        # Swordfish.apk is the same file, for copies of Shoal and this app from before the rename.
+        # The other two are the same file, for copies of the installer and this app from before each rename.
         run: |
-          cp app/build/outputs/apk/release/app-release.apk Angelfish.apk
-          cp Angelfish.apk Swordfish.apk
+          cp app/build/outputs/apk/release/app-release.apk CuttleTube.apk
+          cp CuttleTube.apk Angelfish.apk
+          cp CuttleTube.apk Swordfish.apk
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Angelfish
-          path: Angelfish.apk
+          name: CuttleTube
+          path: CuttleTube.apk
 
       - name: Publish release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: build-${{ github.run_number }}
           target_commitish: ${{ github.sha }}
-          name: Angelfish build ${{ github.run_number }}
+          name: CuttleTube build ${{ github.run_number }}
           body_path: ${{ runner.temp }}/release-notes.md
           files: |
+            CuttleTube.apk
             Angelfish.apk
             Swordfish.apk
           make_latest: true
@@ -104,7 +106,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: Angelfish
+          name: CuttleTube
 
       - uses: actions/setup-java@v6
         with:
@@ -134,7 +136,7 @@ jobs:
           # UI tests first (the ones that need YouTube itself are skipped here), then the screenshot tour.
           script: |
             ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notAnnotation=io.github.shoalapps.swordfish.NetworkTest
-            python3 ci/smoke.py Angelfish.apk
+            python3 ci/smoke.py CuttleTube.apk
 
       - name: Upload UI test report
         if: always()

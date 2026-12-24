@@ -126,7 +126,7 @@ private data class ReleaseNote(val title: String, val body: String)
 
 @Composable
 private fun releaseDate(): String {
-    // Observe configuration changes while using the device language even if Angelfish has an override.
+    // Observe configuration changes while using the device language even if CuttleTube has an override.
     val configuration = LocalConfiguration.current
     return remember(configuration) {
         val locale = Resources.getSystem().configuration.locales[0]
