@@ -310,7 +310,11 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                             onLocalPlaylist = { id -> nav.navigate("local-playlist/$id") },
                             onSwitchChannel = { nav.navigate("channels") },
                             onAbout = { nav.navigate("about") },
+                            onHistory = { nav.navigate("history") },
                         )
+                    }
+                    composable("history") {
+                        io.github.shoalapps.swordfish.ui.screens.HistoryScreen(onBack = { nav.popBackStack() }, onVideo = openVideo)
                     }
                     composable("search") {
                         SearchScreen(onBack = { nav.popBackStack() }, onVideo = openVideo, onChannel = openChannel)

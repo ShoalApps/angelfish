@@ -44,6 +44,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.AccountCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Notifications
@@ -307,9 +308,9 @@ fun rememberChannelAvatar(channelUrl: String?): String? {
     return url
 }
 
-/** The ⋮ menu on every video. */
+/** The ⋮ menu on every video. [onRemove] adds "Remove from history" on the history screen. */
 @Composable
-fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?) {
+fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> Unit)? = null) {
     var showPlaylist by remember { mutableStateOf(false) }
     if (showPlaylist) AddToPlaylistDialog(item) { showPlaylist = false }
     val context = LocalContext.current
@@ -351,6 +352,13 @@ fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?) {
                     text = { Text("Go to channel") },
                     leadingIcon = { Icon(Icons.Rounded.AccountCircle, null) },
                     onClick = { open = false; onChannel(item.channelUrl) },
+                )
+            }
+            if (onRemove != null) {
+                DropdownMenuItem(
+                    text = { Text("Remove from history") },
+                    leadingIcon = { Icon(Icons.Rounded.Close, null) },
+                    onClick = { open = false; onRemove() },
                 )
             }
         }
@@ -423,7 +431,13 @@ fun VideoCard(
 
 /** Compact row: small thumbnail on the left (history, playlists). */
 @Composable
-fun VideoRow(item: VideoItem, onClick: () -> Unit, modifier: Modifier = Modifier, large: Boolean = false) {
+fun VideoRow(
+    item: VideoItem,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    large: Boolean = false,
+    onRemove: (() -> Unit)? = null,
+) {
     val branding = rememberBranding(item)
     val source = remember { MutableInteractionSource() }
     var bounds by remember { mutableStateOf<Rect?>(null) }
@@ -459,7 +473,7 @@ fun VideoRow(item: VideoItem, onClick: () -> Unit, modifier: Modifier = Modifier
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
-        VideoMenu(item, null)
+        VideoMenu(item, null, onRemove)
     }
 }
 

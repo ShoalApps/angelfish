@@ -50,6 +50,8 @@ data class Settings(
     // Playback
     val backgroundPlay: Boolean = true,
     val rememberWatchPositions: Boolean = true,
+    /** Stops videos being added to the history kept on this phone. */
+    val pauseHistory: Boolean = false,
     val autoPip: Boolean = true,
     val autoplayNext: Boolean = true,
 
@@ -346,7 +348,13 @@ class Store(context: Context) {
         set(value) = prefs.edit().putLong("lastUpdateCheck", value).apply()
 
     fun addHistory(item: VideoItem) {
+        if (settings.value.pauseHistory) return
         _history.update { list -> (listOf(item) + list.filterNot { it.id == item.id }).take(300) }
+        save("history", _history.value)
+    }
+
+    fun removeFromHistory(id: String) {
+        _history.update { list -> list.filterNot { it.id == id } }
         save("history", _history.value)
     }
 

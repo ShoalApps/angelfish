@@ -651,6 +651,7 @@ fun YouScreen(
     onSwitchChannel: () -> Unit,
     onAbout: () -> Unit,
     onLocalPlaylist: (String) -> Unit = {},
+    onHistory: () -> Unit = {},
     vm: YouViewModel = viewModel(),
 ) {
     val account by AppGraph.store.account.collectAsState()
@@ -721,7 +722,8 @@ fun YouScreen(
             item(key = "downloads") { io.github.shoalapps.swordfish.ui.components.Downloads(onVideo) }
 
             item(key = "history-head") {
-                SectionHeader("History", if (history.isNotEmpty() && !signedIn) "Clear" else null) { AppGraph.store.clearHistory() }
+                // Always offered: the screen also holds the Pause history switch.
+                SectionHeader("History", "See all", onHistory)
             }
             item(key = "history") {
                 if (history.isEmpty()) {
