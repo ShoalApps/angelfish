@@ -72,11 +72,26 @@ class YouTubeRepo {
      * A video's details and streams. [insist] is for a video someone is waiting for: if YouTube wants
      * proof that this isn't a bot, two other YouTube apps are tried before giving up.
      */
-    suspend fun stream(url: String, insist: Boolean = false): StreamInfo = withContext(Dispatchers.IO) {
+    suspend fun stream(url: String, insist: Boolean = false): StreamInfo {
         val id = videoIdOf(url)
         synchronized(streamCache) {
-            streamCache[id]?.let { (at, info) -> if (System.currentTimeMillis() - at < 2 * 3600_000L) return@withContext info }
+            streamCache[id]?.let { (at, info) -> if (System.currentTimeMillis() - at < 2 * 3600_000L) return info }
         }
+        // Tapping a video that's already being looked up ahead of time waits for that, not a second go.
+        val key = id to insist
+        val lookup = synchronized(lookups) {
+            lookups.getOrPut(key) {
+                io.github.shoalapps.swordfish.AppGraph.scope.async {
+                    try { lookUp(id, insist) } finally { synchronized(lookups) { lookups.remove(key) } }
+                }
+            }
+        }
+        return lookup.await()
+    }
+
+    private val lookups = HashMap<Pair<String, Boolean>, kotlinx.coroutines.Deferred<StreamInfo>>()
+
+    private suspend fun lookUp(id: String, insist: Boolean): StreamInfo = withContext(Dispatchers.IO) {
         val info = try {
             StreamInfo.getInfo(yt, "https://www.youtube.com/watch?v=$id")
         } catch (e: Exception) {

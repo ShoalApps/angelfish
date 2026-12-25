@@ -56,7 +56,10 @@ jobs:
           profile: pixel_7
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=io.github.shoalapps.swordfish.ForegroundLifecycleTest,io.github.shoalapps.swordfish.OfflinePersistenceTest
+          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=io.github.shoalapps.swordfish.ForegroundLifecycleTest,io.github.shoalapps.swordfish.OfflinePersistenceTest,io.github.shoalapps.swordfish.FullScreenSwipeTest
+      - name: Say which tests failed
+        if: failure()
+        run: python3 ci/print_test_failures.py
       - name: Upload Android 16 test report
         if: always()
         uses: actions/upload-artifact@v7

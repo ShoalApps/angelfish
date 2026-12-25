@@ -4,4 +4,6 @@
     <color name="icon_bg">#FFFFE1DF</color>
     <color name="icon_shape">#FFDD4649</color>
     <color name="icon_glyph">#FFFFFFFF</color>
+    <!-- The cuttlefish on the launch screen, before the app has drawn anything. -->
+    <color name="splash_cuttle">#FFDD4649</color>
 </resources>

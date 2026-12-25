@@ -36,6 +36,9 @@ import org.schabi.newpipe.extractor.stream.StreamInfoItem
 /** Your rating of the current video. */
 enum class Rating { NONE, LIKE, DISLIKE }
 
+/** How long loading may take after a seek or a new source before it counts as a stall. */
+private const val SETTLE_MS = 8000L
+
 class PlayerViewModel : ViewModel() {
     val player = PlayerHolder.player
     private val store = AppGraph.store
@@ -272,6 +275,7 @@ class PlayerViewModel : ViewModel() {
         }
         override fun onPlaybackStateChanged(state: Int) {
             buffering = state == Player.STATE_BUFFERING
+            if (state == Player.STATE_BUFFERING) onStall() else stallJob?.cancel()
             if (state == Player.STATE_READY) { durationMs = player.duration.coerceAtLeast(0); queueFailures = 0 }
             if (state == Player.STATE_ENDED) onEnded()
         }
@@ -283,6 +287,7 @@ class PlayerViewModel : ViewModel() {
         override fun onRenderedFirstFrame() { firstFrame = true }
         override fun onPositionDiscontinuity(old: Player.PositionInfo, new: Player.PositionInfo, reason: Int) {
             if (reason != Player.DISCONTINUITY_REASON_SEEK) return
+            settledAtMs = android.os.SystemClock.elapsedRealtime() + SETTLE_MS
             endHandled = false
             completedVideo = false
             // Going back into a segment means you want to watch it: don't skip it, and load it.
@@ -346,6 +351,7 @@ class PlayerViewModel : ViewModel() {
             android.util.Log.d("SkipAware", "at ${positionMs / 1000.0}s buffered to ${bufferedMs / 1000.0}s, gate ${SkipAware.gateUs.let { if (it == Long.MAX_VALUE) "none" else (it / 1_000_000.0).toString() }}s, state ${player.playbackState}")
         }
         if (player.duration > 0) durationMs = player.duration
+        if (player.isPlaying) readyNext()
         if (cues.isNotEmpty()) {
             val text = cues.lastOrNull { positionMs in it.startMs until it.endMs }?.text
             if (text != captionText) captionText = text
@@ -581,8 +587,62 @@ class PlayerViewModel : ViewModel() {
         }
     }
 
-    private fun preferredQuality(): Int {
-        return io.github.shoalapps.swordfish.data.NetworkPolicy.quality()
+    private fun preferredQuality(): Int =
+        io.github.shoalapps.swordfish.data.NetworkPolicy.quality().coerceAtMost(slowCap)
+
+    /** The best quality this connection has managed lately without stopping; no limit until it struggles. */
+    private var slowCap = Int.MAX_VALUE
+    private var slowCapUntilMs = 0L
+    private var slowNetwork: android.net.Network? = null
+    private val stalls = ArrayDeque<Long>()
+    /** Loading after a seek or a change of quality is expected, and isn't a stall. */
+    private var settledAtMs = 0L
+    private var stallJob: Job? = null
+
+    private fun network() = AppGraph.app.getSystemService(android.net.ConnectivityManager::class.java)?.activeNetwork
+
+    /** Playback ran dry. A second time within a minute, or six seconds of waiting, lowers the quality. */
+    private fun onStall() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        // Waiting at the start of a segment about to be skipped isn't a stall either.
+        val atSegment = SkipAware.gateUs != Long.MAX_VALUE && player.currentPosition * 1000 + 2_000_000 >= SkipAware.gateUs
+        if (!firstFrame || !player.playWhenReady || usingLocal || playing?.video == null || now < settledAtMs || atSegment) return
+        stalls.addLast(now)
+        while (now - stalls.first() > 60_000) stalls.removeFirst()
+        stallJob?.cancel()
+        stallJob = viewModelScope.launch {
+            if (stalls.size < 2) delay(6000)
+            if (player.playbackState == Player.STATE_BUFFERING && player.playWhenReady) lowerQuality()
+        }
+    }
+
+    private fun lowerQuality() {
+        val i = info ?: return
+        // A quality you picked yourself is left alone.
+        if (quality != policyQuality || NetworkInfo.offline()) return
+        val showing = playing?.video?.let(StreamPicker::heightOf)?.coerceAtMost(quality) ?: return
+        val options = qualities.map { q -> q to (StreamPicker.pick(i, q).video?.itagItem?.bitrate ?: 0).toLong() }
+        val lower = NetworkPace.lowerQuality(showing, options, NetworkPace.speedBps()) ?: return
+        slowCap = lower
+        slowCapUntilMs = android.os.SystemClock.elapsedRealtime() + 10 * 60_000L
+        slowNetwork = network()
+        stalls.clear()
+        policyQuality = lower
+        quality = lower
+        play(i, player.currentPosition)
+    }
+
+    /** The video whose follow-up has been looked up already. */
+    private var nextReadyFor: String? = null
+
+    /** Looks up what plays next while this one finishes, so it starts without a wait. */
+    private fun readyNext() {
+        val id = current?.id ?: return
+        if (nextReadyFor == id || isLive || durationMs <= 0 || durationMs - positionMs > 30_000) return
+        nextReadyFor = id
+        val next = store.queue.value.firstOrNull()
+            ?: related.firstOrNull()?.takeIf { store.settings.value.autoplayNext && sheetVisible } ?: return
+        if (AppGraph.offline.local(next.id) == null) AppGraph.scope.launch { AppGraph.repo.prefetch(listOf(next.id)) }
     }
 
     private fun load(url: String, keepRecovered: Boolean = false) {
@@ -594,6 +654,8 @@ class PlayerViewModel : ViewModel() {
         // A silent reload of the same video keeps the section.
         if (!keepRecovered) repeat = SectionRepeat()
         commentsJob?.cancel(); commentsLoading = false
+        stallJob?.cancel(); stalls.clear()
+        if (android.os.SystemClock.elapsedRealtime() > slowCapUntilMs || network() != slowNetwork) slowCap = Int.MAX_VALUE
         comments = emptyList(); commentsNext = null; commentsError = null; commentCount = null; replies.clear()
         captionTracks = emptyList(); captionTrack = null; cues = emptyList(); captionText = null
         chapters = emptyList(); chapterIndex = -1
@@ -711,6 +773,7 @@ class PlayerViewModel : ViewModel() {
             return
         }
         playing = choice
+        settledAtMs = android.os.SystemClock.elapsedRealtime() + SETTLE_MS
         player.setMediaSource(source, startMs)
         player.setPlaybackSpeed(speed)
         player.prepare()

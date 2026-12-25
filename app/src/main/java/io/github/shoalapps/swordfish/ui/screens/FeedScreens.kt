@@ -113,6 +113,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import io.github.shoalapps.swordfish.data.FeedFilter
+import io.github.shoalapps.swordfish.data.HomeCache
 import io.github.shoalapps.swordfish.data.LearningTopics
 import io.github.shoalapps.swordfish.data.Recommender
 import io.github.shoalapps.swordfish.data.hides
@@ -175,6 +176,10 @@ class HomeViewModel : ViewModel() {
         private set
     private var loadedAtMs = 0L
     private var lastOnline: Boolean? = null
+    /** The feed saved last time is only wanted once, when the app opens. */
+    private var savedTried = false
+    /** Whether Home is scrolled away from the top. */
+    var scrolled = false
 
     /** Changes to any of these mean the feed must be rebuilt. */
     private fun feedKey(): String {
@@ -259,7 +264,7 @@ class HomeViewModel : ViewModel() {
         // Everything shown so far, including pages added while scrolling.
         if (items.isNotEmpty()) previous = items
         loadedKey = feedKey()
-        if (pull) refreshing = true else { loading = true; items = emptyList() }
+        if (pull) refreshing = true else { loading = true; refreshing = false; items = emptyList() }
         error = null
         job = viewModelScope.launch {
             try {
@@ -269,6 +274,7 @@ class HomeViewModel : ViewModel() {
                     more = null
                     return@launch
                 }
+                val fromLastTime = !pull && showSaved()
                 val s = AppGraph.store.settings.value
                 val wantShorts = !s.shortsDisabled && !s.hideShortsShelf && !learning && chip == "All" && io.github.shoalapps.swordfish.data.NetworkPolicy.backgroundAllowed()
                 val shortsJob = if (wantShorts && !AppGraph.store.signedIn) {
@@ -295,15 +301,22 @@ class HomeViewModel : ViewModel() {
                 }
                 // Recommendations arrive in the order they're meant to be seen; charts and searches are mixed.
                 val filtered = FeedFilter.apply(list)
-                items = if (inOrder) filtered else io.github.shoalapps.swordfish.data.FreshFeed.order(filtered, previous, seed)
+                val fresh = if (inOrder) filtered else io.github.shoalapps.swordfish.data.FreshFeed.order(filtered, previous, seed)
+                val follow = fromLastTime && (scrolled || fresh.isEmpty())
+                items = HomeCache.merge(items, fresh, follow)
                 more = next
                 loadedAtMs = System.currentTimeMillis()
                 previous = items
                 // Preload the first few videos so tapping them starts instantly.
-                AppGraph.scope.launch { AppGraph.repo.prefetch(items.take(io.github.shoalapps.swordfish.player.NetworkPace.preloadCount()).map { it.id }) }
+                AppGraph.scope.launch { AppGraph.repo.prefetch(fresh.take(io.github.shoalapps.swordfish.player.NetworkPace.preloadCount()).map { it.id }) }
                 shortsJob?.let { shorts = FeedFilter.apply(it.await()).take(12) }
                 if (!wantShorts) shorts = emptyList()
-                generation++
+                if (!follow) generation++
+                if (chip == "All" && fresh.isNotEmpty()) {
+                    val key = loadedKey.hashCode()
+                    val shelf = shorts
+                    AppGraph.scope.launch { HomeCache.write(key, fresh, shelf) }
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -315,6 +328,23 @@ class HomeViewModel : ViewModel() {
                 io.github.shoalapps.swordfish.ui.StartupState.homeReady = true
             }
         }
+    }
+
+    /** Puts up the feed from last time while the new one loads. False if there's none to show. */
+    private suspend fun showSaved(): Boolean {
+        if (savedTried || chip != "All") return false
+        savedTried = true
+        val key = loadedKey.hashCode()
+        val saved = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { HomeCache.read(key) } ?: return false
+        val videos = FeedFilter.apply(saved.videos)
+        if (videos.isEmpty()) return false
+        items = videos
+        previous = videos
+        if (!AppGraph.store.settings.value.hideShortsShelf) shorts = FeedFilter.apply(saved.shorts)
+        loading = false
+        refreshing = true
+        io.github.shoalapps.swordfish.ui.StartupState.homeReady = true
+        return true
     }
 
     private suspend fun allFeed(wantShorts: Boolean): List<VideoItem> {
@@ -404,6 +434,7 @@ fun HomeScreen(
     val columns = feedColumns()
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val listState = rememberCachedListState()
+    LaunchedEffect(listState) { androidx.compose.runtime.snapshotFlow { listState.canScrollBackward }.collect { vm.scrolled = it } }
     // Like YouTube: tapping Home again goes to the top, and once there it refreshes.
     LaunchedEffect(Unit) {
         TabReselect.taps.collect { route ->

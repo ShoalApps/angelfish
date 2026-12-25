@@ -149,7 +149,7 @@ private fun TabIcon(tab: Tab, selected: Boolean, avatar: String?) {
     }
 }
 
-/** Set once the first Home feed has loaded, so the intro can step aside. */
+/** Set once Home has something to show. The tests wait for it. */
 object StartupState {
     var homeReady by androidx.compose.runtime.mutableStateOf(false)
 }

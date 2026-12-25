@@ -72,7 +72,8 @@ data class Settings(
     val rememberSpeed: Boolean = false,
     val defaultSpeed: Float = 1f,
     val doubleTapSeconds: Int = 10,
-    val swipeGestures: Boolean = true,
+    /** Brightness and volume by swiping in full screen. Off, a swipe down leaves full screen. */
+    val swipeGestures: Boolean = false,
     val loopVideo: Boolean = false,
     // Layout
     val compactFeed: Boolean = false,
@@ -138,6 +139,11 @@ class Store(context: Context) {
         if (!prefs.getBoolean("automatic-downloads-reset", false)) {
             _settings.value = _settings.value.copy(cacheCurrentVideo = false, autoDownloadCount = 0)
             prefs.edit().putString("settings", json.encodeToString(_settings.value)).putBoolean("automatic-downloads-reset", true).apply()
+        }
+        // Brightness and volume swipes used to start out on, and got in the way of leaving full screen.
+        if (!prefs.getBoolean("swipe-controls-reset", false)) {
+            _settings.value = _settings.value.copy(swipeGestures = false)
+            prefs.edit().putString("settings", json.encodeToString(_settings.value)).putBoolean("swipe-controls-reset", true).apply()
         }
     }
 

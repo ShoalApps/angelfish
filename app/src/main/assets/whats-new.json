@@ -1,22 +1,22 @@
 [
   {
-    "title": "A much smaller download",
-    "body": "About 61 MB on most phones, down from 225 MB, with nothing taken out. From the next update on, the app fetches only the file made for your device. CuttleTube.apk still installs on everything, including Waydroid."
+    "title": "A new opening",
+    "body": "The app's own cuttlefish now blinks, jets off and leaves you at Home. It takes under a second and no longer waits for the internet."
   },
   {
-    "title": "When YouTube blocks a video",
-    "body": "If YouTube says it can't tell your network from a bot, the app now tries two other ways to play the video. If those are refused too, you can open it in YouTube, and there are still videos to watch next."
+    "title": "Swipe down to leave full screen",
+    "body": "Swiping in full screen no longer changes the brightness or volume. Swipe down to go back to the video's page, or from the very top for your notifications. The old swipes are under Swipe controls in Developer settings."
   },
   {
-    "title": "Search that keeps up with you",
-    "body": "Fast typing no longer loses letters, and the keyboard goes away when you search."
+    "title": "Home is there when you open it",
+    "body": "The videos from last time show straight away while new ones load. If you've already started scrolling, the new ones join on below instead of moving what you're looking at."
   },
   {
-    "title": "A calmer start",
-    "body": "A new install asks one question at a time, and Shorts opens straight away instead of behind a notice."
+    "title": "Less waiting for videos",
+    "body": "Playback starts sooner on a good connection, and tapping a video that is already being fetched no longer fetches it again. The next video is looked up before this one ends."
   },
   {
-    "title": "Tested before it reaches you",
-    "body": "Every build is now installed and used on a test phone before it is released, instead of after."
+    "title": "Less buffering",
+    "body": "More of the video is kept ready, going back ten seconds doesn't load it again, and if playback keeps stopping the quality drops to one your connection can carry. A quality you pick yourself is left alone."
   }
 ]

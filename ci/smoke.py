@@ -356,6 +356,26 @@ def main():
     time.sleep(3)
     shot("shortcut_search")
 
+    # Opening again from nothing: how long it takes, and whether last time's videos are there
+    for _ in range(3):
+        adb(f"shell am force-stop {PKG}")
+        time.sleep(2)
+        launch = adb(f"shell am start -W -n {PKG}/.MainActivity")
+        note("[launch] " + " ".join(re.findall(r"(?:LaunchState|TotalTime): \w+", launch)))
+        time.sleep(1)
+    shot("reopened_after_1s")
+    # The opening animation, slowed down enough to photograph
+    scale = adb("shell settings get global animator_duration_scale").strip()
+    adb("shell settings put global animator_duration_scale 8")
+    adb(f"shell am force-stop {PKG}")
+    time.sleep(2)
+    adb(f"shell am start -n {PKG}/.MainActivity")
+    for i in range(8):
+        shot(f"opening_{i}")
+    adb(f"shell settings put global animator_duration_scale {scale if re.fullmatch(r'[0-9.]+', scale) else 1}")
+    time.sleep(5)
+    require(shows_videos(), "Home had no videos after opening again")
+
     # Logs
     logcat = adb("logcat -d -v time", timeout=120)
     with open(f"{OUT}/logcat_full.txt", "w") as f:
