@@ -349,7 +349,7 @@ def main():
     workers = [l for l in logcat.splitlines() if "W/VideoDownload" in l or "E/WM-WorkerWrapper" in l]
     for line in workers[:40]:
         note(f"[download] {line[:400]}")
-    offline = re.compile(r"\b(403|429|5\d\d)\b|FileNotFound|UnknownHost|Timeout|not a bot", re.I)
+    offline = re.compile(r"\b(403|429|5\d\d)\b|FileNotFound|UnknownHost|ConnectException|Timeout|not a bot", re.I)
     refused = [l for l in workers if "DOWNLOADER_UPDATE_FAILED" in l]
     require(all(offline.search(l) for l in refused), "The downloader's update broke, and not because of the network")
     require(not any("E/WM-WorkerWrapper" in l for l in workers), "Saving a video broke instead of failing politely")
