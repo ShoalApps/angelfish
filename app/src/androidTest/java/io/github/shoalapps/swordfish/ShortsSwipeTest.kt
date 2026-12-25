@@ -24,6 +24,7 @@ class ShortsSwipeTest : TubeTest() {
     }
 
     private fun swipeUp(from: Float) {
+        letOtherAppsWait(device)
         device.swipe(device.displayWidth / 2, (device.displayHeight * from).toInt(), device.displayWidth / 2, (device.displayHeight * 0.2f).toInt(), 20)
         compose.mainClock.advanceTimeBy(1_000)
     }

@@ -17,7 +17,10 @@ import androidx.test.rule.GrantPermissionRule
 import io.github.shoalapps.swordfish.data.Settings
 import io.github.shoalapps.swordfish.player.PlayerHolder
 import io.github.shoalapps.swordfish.ui.StartupState
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
 import org.junit.After
+import org.junit.Assert.assertFalse
 import org.junit.Before
 import org.junit.Rule
 import org.junit.rules.RuleChain
@@ -67,6 +70,19 @@ abstract class TubeTest {
         compose.runOnUiThread {
             PlayerHolder.player.stop()
             PlayerHolder.player.clearMediaItems()
+        }
+    }
+
+    /**
+     * Answers Android's "isn't responding" box when it is about another app, which on an emulator is
+     * the launcher. Call it before a real swipe, or the box gets the swipe.
+     */
+    fun letOtherAppsWait(device: UiDevice) {
+        repeat(3) {
+            val box = device.findObject(By.textEndsWith("isn't responding")) ?: return
+            assertFalse("CuttleTube stopped responding", box.text.startsWith("CuttleTube"))
+            device.findObject(By.text("Wait"))?.click()
+            Thread.sleep(1_000)
         }
     }
 
