@@ -7,7 +7,8 @@ import io.github.shoalapps.swordfish.data.NetworkPolicy
 /**
  * Watches how fast video is really arriving and decides how much is worth having in hand. A bit like
  * culling in a game: what you aren't about to see doesn't get fetched. A fast connection can fetch
- * the next part any time, so it holds little; a slow one stocks up to ride out the dips.
+ * the next part any time, so it holds less; a slow one stocks up. Even a fast one holds enough to
+ * ride out a lift or a tunnel.
  */
 object NetworkPace {
     /** Measures every video transfer as it happens, and starts again when the network changes. */
@@ -30,9 +31,9 @@ object NetworkPace {
     fun targetSeconds(speedBps: Long, mediaBps: Long, metered: Boolean, saving: Boolean, lowMemory: Boolean, stalledRecently: Boolean): Int {
         val ratio = speedBps.toDouble() / mediaBps.coerceAtLeast(1)
         var target = when {
-            ratio >= 6 -> MIN_SECONDS
-            ratio >= 3 -> 25
-            ratio >= 1.5 -> 50
+            ratio >= 6 -> 40
+            ratio >= 3 -> 50
+            ratio >= 1.5 -> 75
             else -> MAX_SECONDS
         }
         if (stalledRecently) target = maxOf(target, 60)
@@ -51,6 +52,21 @@ object NetworkPace {
         AppGraph.app.getSystemService(android.app.ActivityManager::class.java)?.isLowRamDevice == true,
         lastStallMs > 0 && android.os.SystemClock.elapsedRealtime() - lastStallMs < STALL_MEMORY_MS,
     )
+
+    /** Starts as soon as there's a picture when the connection is comfortably ahead of the video. */
+    fun canStartEarly(speedBps: Long, mediaBps: Long, bufferedMs: Long, rebuffering: Boolean): Boolean =
+        !rebuffering && bufferedMs >= EARLY_START_MS && speedBps >= mediaBps * 3
+    private const val EARLY_START_MS = 400L
+
+    /**
+     * The quality to drop to when playback keeps running dry: the best one below [current] that the
+     * connection can carry, or the lowest if none fits. [options] are heights with their bitrates.
+     */
+    fun lowerQuality(current: Int, options: List<Pair<Int, Long>>, speedBps: Long): Int? {
+        val below = options.filter { it.first in LOWEST_QUALITY until current }.sortedByDescending { it.first }
+        return (below.firstOrNull { it.second * 5 / 4 <= speedBps } ?: below.lastOrNull())?.first
+    }
+    private const val LOWEST_QUALITY = 240
 
     /** How many videos in a list to look up ahead of a tap. */
     fun preloadCount(speedBps: Long, metered: Boolean, saving: Boolean, watching: Boolean): Int = when {

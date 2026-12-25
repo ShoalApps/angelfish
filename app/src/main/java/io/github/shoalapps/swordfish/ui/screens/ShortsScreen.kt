@@ -166,6 +166,9 @@ class ShortsViewModel : ViewModel() {
                 true,
             )
             .setHandleAudioBecomingNoisy(true)
+            // Three players share the connection, so the ones waiting their turn don't load a whole
+            // Short each, and the one on screen starts as soon as it can.
+            .setLoadControl(androidx.media3.exoplayer.DefaultLoadControl.Builder().setBufferDurationsMs(10_000, 20_000, 500, 1500).build())
             .build()
             .apply { repeatMode = Player.REPEAT_MODE_ONE }
     }

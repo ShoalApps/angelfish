@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshotFlow
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.doOnPreDraw
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.session.MediaController
@@ -49,10 +50,15 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) handleIntent(intent)
 
         // Binds the background service so playback survives leaving the app.
-        controller = MediaController.Builder(
-            this,
-            SessionToken(this, ComponentName(this, PlaybackService::class.java)),
-        ).buildAsync()
+        // It isn't needed to draw the first screen, so it waits until that is up.
+        window.decorView.doOnPreDraw { view ->
+            view.post {
+                if (!isDestroyed) controller = MediaController.Builder(
+                    this,
+                    SessionToken(this, ComponentName(this, PlaybackService::class.java)),
+                ).buildAsync()
+            }
+        }
 
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED

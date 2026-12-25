@@ -53,7 +53,10 @@ object SkipAware {
     /** The player's buffering rules, with SponsorBlock's gate added on top of the defaults. */
     fun loadControl(): LoadControl = Gated(
         // The most it could ever hold. NetworkPace decides how much of that's worth having right now.
-        DefaultLoadControl.Builder().setBufferDurationsMs(NetworkPace.MIN_SECONDS * 1000, NetworkPace.MAX_SECONDS * 1000, 1000, 2500).build()
+        DefaultLoadControl.Builder().setBufferDurationsMs(NetworkPace.MIN_SECONDS * 1000, NetworkPace.MAX_SECONDS * 1000, 1000, 2500)
+            // What you just watched stays a while, so going back ten seconds doesn't load it again.
+            .setBackBuffer(20_000, true)
+            .build()
     )
 
     // Kotlin's "by" doesn't forward Java's default methods, so each one ExoPlayer calls is passed on by hand.
@@ -71,7 +74,9 @@ object SkipAware {
         override fun getAllocator(playerId: androidx.media3.exoplayer.analytics.PlayerId) = d.getAllocator(playerId)
         override fun getBackBufferDurationUs(playerId: androidx.media3.exoplayer.analytics.PlayerId) = d.getBackBufferDurationUs(playerId)
         override fun retainBackBufferFromKeyframe(playerId: androidx.media3.exoplayer.analytics.PlayerId) = d.retainBackBufferFromKeyframe(playerId)
-        override fun shouldStartPlayback(parameters: LoadControl.Parameters) = d.shouldStartPlayback(parameters)
+        override fun shouldStartPlayback(parameters: LoadControl.Parameters) =
+            NetworkPace.canStartEarly(NetworkPace.speedBps(), NetworkPace.mediaBps, parameters.bufferedDurationUs / 1000, parameters.rebuffering) ||
+                d.shouldStartPlayback(parameters)
         override fun shouldContinuePreloading(playerId: androidx.media3.exoplayer.analytics.PlayerId, timeline: androidx.media3.common.Timeline, mediaPeriodId: androidx.media3.exoplayer.source.MediaSource.MediaPeriodId, bufferedDurationUs: Long) =
             d.shouldContinuePreloading(playerId, timeline, mediaPeriodId, bufferedDurationUs)
 
