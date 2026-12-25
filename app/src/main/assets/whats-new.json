@@ -1,14 +1,22 @@
 [
   {
-    "title": "Angelfish is now CuttleTube",
-    "body": "It is the same app with a new name. Your accounts, playlists, history and downloads are all where you left them, and updates carry on as before."
+    "title": "A much smaller download",
+    "body": "About 61 MB on most phones, down from 225 MB, with nothing taken out. From the next update on, the app fetches only the file made for your device. CuttleTube.apk still installs on everything, including Waydroid."
   },
   {
-    "title": "Shoal is now Cuttle Apps",
-    "body": "The family has a new name too, and so does its installer. If yours still says Shoal, it still works and changes with its next update."
+    "title": "When YouTube blocks a video",
+    "body": "If YouTube says it can't tell your network from a bot, the app now tries two other ways to play the video. If those are refused too, you can open it in YouTube, and there are still videos to watch next."
   },
   {
-    "title": "Ready for a new address",
-    "body": "Updates, the privacy policy and our website links keep working if the project's web address changes. A download that gets cut off is no longer mistaken for a finished update."
+    "title": "Search that keeps up with you",
+    "body": "Fast typing no longer loses letters, and the keyboard goes away when you search."
+  },
+  {
+    "title": "A calmer start",
+    "body": "A new install asks one question at a time, and Shorts opens straight away instead of behind a notice."
+  },
+  {
+    "title": "Tested before it reaches you",
+    "body": "Every build is now installed and used on a test phone before it is released, instead of after."
   }
 ]

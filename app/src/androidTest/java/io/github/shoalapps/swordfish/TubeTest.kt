@@ -35,7 +35,7 @@ abstract class TubeTest {
             override fun evaluate() {
                 val store = AppGraph.store
                 // Fresh settings, but past the one-time Clips intro, which has its own test.
-                store.updateSettings { Settings(clipsIntroSeen = true) }
+                store.updateSettings { Settings() }
                 store.clearHistory()
                 store.searches.value.forEach(store::removeSearch)
                 base.evaluate()

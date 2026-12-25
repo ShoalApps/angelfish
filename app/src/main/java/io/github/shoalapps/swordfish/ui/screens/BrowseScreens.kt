@@ -227,30 +227,38 @@ fun SearchScreen(
     val focus = remember { FocusRequester() }
     val columns = feedColumns()
     val focusManager = LocalFocusManager.current
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    // Typing flows from the field to the view model only. Copying back on every change could undo a
+    // letter typed in between, so anything that replaces the text sets the field itself.
+    val text = rememberTextFieldState(vm.query)
+    fun replace(q: String) { text.setTextAndPlaceCursorAtEnd(q); vm.onQuery(q) }
+    fun search(q: String) {
+        if (q.isBlank()) return
+        if (text.text.toString() != q) text.setTextAndPlaceCursorAtEnd(q)
+        vm.submit(q)
+        focusManager.clearFocus()
+        keyboard?.hide()
+    }
     LaunchedEffect(Unit) { if (vm.submitted == null) focus.requestFocus() }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
-            // Material 3's search bar field, kept in step with the view model's query.
-            val text = rememberTextFieldState(vm.query)
+            // Material 3's search bar field.
             val barState = androidx.compose.material3.rememberSearchBarState()
             LaunchedEffect(text) {
                 snapshotFlow { text.text.toString() }.collect { if (it != vm.query) vm.onQuery(it) }
-            }
-            LaunchedEffect(vm.query) {
-                if (text.text.toString() != vm.query) text.setTextAndPlaceCursorAtEnd(vm.query)
             }
             Box(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
                 androidx.compose.material3.SearchBarDefaults.InputField(
                     textFieldState = text,
                     searchBarState = barState,
-                    onSearch = { vm.submit(it); focusManager.clearFocus() },
+                    onSearch = ::search,
                     placeholder = { Text("Search YouTube") },
                     leadingIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
                     trailingIcon = {
                         if (vm.query.isNotEmpty()) {
-                            IconButton(onClick = { vm.onQuery(""); focus.requestFocus() }) { Icon(Icons.Rounded.Close, "Clear") }
+                            IconButton(onClick = { replace(""); focus.requestFocus() }) { Icon(Icons.Rounded.Close, "Clear") }
                         }
                     },
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
@@ -277,7 +285,7 @@ fun SearchScreen(
                                 IconButton(onClick = { AppGraph.store.removeSearch(s) }) { Icon(Icons.Rounded.Close, "Remove") }
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable { vm.submit(s); focusManager.clearFocus() },
+                            modifier = Modifier.clickable { search(s) },
                         )
                     }
                     items(vm.suggestions.filterNot { it in recent }) { s ->
@@ -285,10 +293,10 @@ fun SearchScreen(
                             headlineContent = { Text(s, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             leadingContent = { Icon(Icons.Rounded.Search, null) },
                             trailingContent = {
-                                IconButton(onClick = { vm.onQuery("$s ") }) { Icon(Icons.Rounded.NorthWest, "Fill") }
+                                IconButton(onClick = { replace("$s ") }) { Icon(Icons.Rounded.NorthWest, "Fill") }
                             },
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                            modifier = Modifier.clickable { vm.submit(s); focusManager.clearFocus() },
+                            modifier = Modifier.clickable { search(s) },
                         )
                     }
                 }

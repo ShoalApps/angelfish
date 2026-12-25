@@ -27,7 +27,10 @@ import org.schabi.newpipe.extractor.stream.VideoStream
  */
 object KidsClient {
     /** A YouTube app to ask as. If YouTube retires a version, bump it. */
-    private data class Client(val name: String, val id: String, val version: String, val sdk: Int, val os: String, val userAgent: String)
+    private data class Client(
+        val name: String, val id: String, val version: String, val sdk: Int?, val os: String, val userAgent: String,
+        val osName: String = "Android", val make: String? = null, val model: String? = null,
+    )
 
     private val clients = listOf(
         // The YouTube Kids app: full quality, but some kids videos are refused to it too.
@@ -35,6 +38,16 @@ object KidsClient {
         // The YouTube app as yt-dlp presents it (github.com/yt-dlp/yt-dlp, public domain): plays
         // nearly everything, but without a proof-of-origin token only the 360p stream with sound.
         Client("ANDROID", "3", "21.26.364", 30, "11", "com.google.android.youtube/21.26.364 (Linux; U; Android 11) gzip"),
+    )
+
+    /** Asked when YouTube wants proof that this isn't a bot. The first needs no token (from yt-dlp, as above). */
+    private val whenBlocked = listOf(
+        Client(
+            "IOS_PRODUCER", "92", "0.147.945", null, "18.3.2.22D82",
+            "com.google.ios.youtubeproducer/0.147.945 (iPhone16,2; U; CPU iOS 18_3_2 like Mac OS X;)",
+            osName = "iPhone", make = "Apple", model = "iPhone16,2",
+        ),
+        clients.last(),
     )
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -44,10 +57,18 @@ object KidsClient {
     }
 
     /** Tries each client in turn; the last one's error if none can play it. */
-    fun stream(http: OkHttpClient, id: String, country: String = "GB", language: String = "en"): StreamInfo {
+    fun stream(http: OkHttpClient, id: String, country: String = "GB", language: String = "en"): StreamInfo =
+        firstOf(clients, http, id, country, language)
+
+    /** The same, for videos YouTube refuses with its bot check. */
+    fun streamWhenBlocked(http: OkHttpClient, id: String, country: String = "GB", language: String = "en"): StreamInfo =
+        firstOf(whenBlocked, http, id, country, language)
+
+    private fun firstOf(clients: List<Client>, http: OkHttpClient, id: String, country: String, language: String): StreamInfo {
         var last: Throwable? = null
         for (c in clients) {
-            runCatching { return stream(http, c, id, country, language) }.onFailure { last = it }
+            runCatching { return stream(http, c, id, country, language).also { android.util.Log.i("StreamFallback", "played as ${c.name}") } }
+                .onFailure { last = it; android.util.Log.w("StreamFallback", "${c.name}: ${it.message}") }
         }
         throw last ?: IllegalStateException("This video is not available")
     }
@@ -58,8 +79,10 @@ object KidsClient {
                 putJsonObject("client") {
                     put("clientName", c.name)
                     put("clientVersion", c.version)
-                    put("androidSdkVersion", c.sdk)
-                    put("osName", "Android")
+                    c.sdk?.let { put("androidSdkVersion", it) }
+                    c.make?.let { put("deviceMake", it) }
+                    c.model?.let { put("deviceModel", it) }
+                    put("osName", c.osName)
                     put("osVersion", c.os)
                     put("userAgent", c.userAgent)
                     put("hl", language)
@@ -89,18 +112,22 @@ object KidsClient {
 
     /** Fills in related videos and the upload date from YouTube's web "next" endpoint. */
     fun addDetails(http: OkHttpClient, info: StreamInfo) {
+        details(http, info.id)?.let { info.textualUploadDate = it }
+    }
+
+    /** Finds [related] videos, which work even when the video itself is blocked. Returns the upload date. */
+    fun details(http: OkHttpClient, id: String): String? =
         runCatching {
             val body = buildJsonObject {
                 putJsonObject("context") { putJsonObject("client") { put("clientName", "WEB"); put("clientVersion", "2.20261020.00.00"); put("hl", "en"); put("gl", "GB") } }
-                put("videoId", info.id)
+                put("videoId", id)
             }
             val req = Request.Builder().url("https://www.youtube.com/youtubei/v1/next?prettyPrint=false")
                 .post(body.toString().toRequestBody("application/json".toMediaType())).build()
             val root = http.newCall(req).execute().use { json.parseToJsonElement(it.body!!.string()) }
-            related[info.id] = Yti.videos(root).filter { it.id != info.id }
-            Yti.findFirst(root, "dateText")?.let { Yti.text(it) }?.let { info.textualUploadDate = it }
-        }
-    }
+            related[id] = Yti.videos(root).filter { it.id != id }
+            Yti.findFirst(root, "dateText")?.let { Yti.text(it) }
+        }.getOrNull()
 
     /** Turns a player response into the StreamInfo the rest of the app uses. */
     fun parse(id: String, response: JsonObject): StreamInfo {

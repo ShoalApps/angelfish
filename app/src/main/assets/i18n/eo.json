@@ -189,7 +189,6 @@
   "Keep it": "Konservu ĝin",
   "Keep the current video offline": "Konservu la nunan videon offline",
   "Keep the last speed you picked": "Daŭrigu la lastan rapidon, kiun vi elektis",
-  "Keep watching Shorts here": "Vidu, ke la infanoj estas ĉi tie",
   "Keeps your sign-in, subscriptions and history": "Konservu vian signon, abonojn kaj historion",
   "Keyword filter": "Ŝlosilvorto filtrilo",
   "Kinder to your mobile data": "Pli bona al viaj moveblaj datumoj",
@@ -338,7 +337,6 @@
   "Share": "Konigi",
   "Sharing": "Ŝarĝi",
   "Cuttle Apps installs and updates all the Cuttle Apps, and can do it silently with Shizuku or root.": "Cuttle Apps instalas kaj ĝisdatigas ĉiujn Cuttle Apps, kaj povas fari ĝin silente kun Shizuku aŭ radiko.",
-  "Short videos have their own app": "Mallongaj videoj havas sian propran app",
   "Shorts": "La mallongaj",
   "Shorts layout": "Fuŝkontaktoj",
   "Shorts per day": "Mallongaj mallongaj tagoj",
@@ -513,6 +511,5 @@
   "science documentary": "Scienco dokumentas",
   "science explained": "La scienco klarigis",
   "space and astronomy explained": "La spaco kaj astronomio klarigis",
-  "tech explained": "La tekniko klarigis",
-  "with the same daily limits and layouts. Shorts will always keep working here too.": "Ankaŭ ĉe la samaj ĉiutagaj limoj kaj enpaĝigoj."
+  "tech explained": "La tekniko klarigis"
 }

@@ -72,30 +72,22 @@ jobs:
           git commit -qm "Build log ${{ github.run_number }}"
           git push -f origin ci-log
 
-      - name: Rename APK
-        # The other two are the same file, for copies of the installer and this app from before each rename.
+      - name: Name the APKs
         run: |
-          cp app/build/outputs/apk/release/app-release.apk CuttleTube.apk
-          cp CuttleTube.apk Angelfish.apk
-          cp CuttleTube.apk Swordfish.apk
+          mkdir dist
+          for apk in app/build/outputs/apk/release/app-*-release.apk; do
+            type=$(basename "$apk" -release.apk)
+            cp "$apk" "dist/CuttleTube-${type#app-}.apk"
+          done
+          mv dist/CuttleTube-universal.apk dist/CuttleTube.apk
+          cp "$RUNNER_TEMP/release-notes.md" dist/
+          ls -l dist
 
       - uses: actions/upload-artifact@v7
         with:
           name: CuttleTube
-          path: CuttleTube.apk
-
-      - name: Publish release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: build-${{ github.run_number }}
-          target_commitish: ${{ github.sha }}
-          name: CuttleTube build ${{ github.run_number }}
-          body_path: ${{ runner.temp }}/release-notes.md
-          files: |
-            CuttleTube.apk
-            Angelfish.apk
-            Swordfish.apk
-          make_latest: true
+          path: dist
+          if-no-files-found: error
 
   emulator-test:
     needs: build
@@ -107,6 +99,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: CuttleTube
+          path: dist
 
       - uses: actions/setup-java@v6
         with:
@@ -136,7 +129,7 @@ jobs:
           # UI tests first (the ones that need YouTube itself are skipped here), then the screenshot tour.
           script: |
             ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notAnnotation=io.github.shoalapps.swordfish.NetworkTest
-            python3 ci/smoke.py CuttleTube.apk
+            python3 ci/smoke.py dist/CuttleTube-x86_64.apk dist/CuttleTube.apk dist/CuttleTube-arm64-v8a.apk
 
       - name: Upload UI test report
         if: always()
@@ -157,3 +150,29 @@ jobs:
           git add -A
           if ! git commit -qm "Emulator run ${{ github.run_number }}"; then echo "No screenshots this run"; exit 0; fi
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" ci-shots
+
+  # Only a build that has been installed and used on the emulator is released.
+  publish:
+    needs: emulator-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: CuttleTube
+          path: dist
+
+      - name: Keep the old file names
+        # Copies of the installer and this app from before each rename ask for these.
+        run: |
+          cp dist/CuttleTube.apk dist/Angelfish.apk
+          cp dist/CuttleTube.apk dist/Swordfish.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: build-${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: CuttleTube build ${{ github.run_number }}
+          body_path: dist/release-notes.md
+          files: dist/*.apk
+          make_latest: true

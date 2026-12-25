@@ -329,7 +329,7 @@ class VideoDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
             throw e
         } catch (e: Exception) {
             if (steppedAside) return@withContext Result.retry()
-            android.util.Log.w("VideoDownload", "attempt $runAttemptCount: ${e.message?.takeLast(400)}")
+            android.util.Log.w("VideoDownload", "attempt $runAttemptCount: ${e.message?.takeLast(400)}" + generateSequence(e.cause) { it.cause }.joinToString("") { " <- $it" })
             if (runAttemptCount < 2) Result.retry() else {
                 AppGraph.offline.failed(video.id, DownloadErrors.message(e.message.orEmpty()))
                 Result.failure()

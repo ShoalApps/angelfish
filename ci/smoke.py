@@ -2,7 +2,10 @@
 """
 Walks through CuttleTube on an Android emulator, taking screenshots and
 collecting crashes, so the app can be checked without a phone.
-Usage: python3 ci/smoke.py CuttleTube.apk
+Usage: python3 ci/smoke.py CuttleTube-x86_64.apk [CuttleTube.apk CuttleTube-arm64-v8a.apk]
+
+The first APK gets the whole tour. The others are installed over it, as an update would be, and
+opened. Exits with an error if the app crashed, didn't open or didn't load any videos.
 """
 import os
 import re
@@ -16,6 +19,7 @@ OUT = "shots"
 os.makedirs(OUT, exist_ok=True)
 log_lines = []
 step = 0
+problems = []
 
 
 def sh(cmd, timeout=60):
@@ -33,6 +37,27 @@ def adb(c, timeout=60):
 def note(msg):
     print(msg, flush=True)
     log_lines.append(msg)
+
+
+def require(ok, problem):
+    if not ok:
+        note(f"[PROBLEM] {problem}")
+        problems.append(problem)
+
+
+def dismiss_welcome():
+    """What's new comes first, and the error report question only once that is closed."""
+    for _ in range(5):
+        if not (tap("Done", exact=True) or tap("No thanks", exact=True)):
+            return
+
+
+def app_crashes(logcat):
+    """The crash reports in the log that belong to the app, each with its stack trace."""
+    lines = [l for l in logcat.splitlines() if "E/AndroidRuntime" in l]
+    starts = [i for i, l in enumerate(lines) if "FATAL EXCEPTION" in l] + [len(lines)]
+    reports = ["\n".join(lines[a:b]) for a, b in zip(starts, starts[1:])]
+    return [r for r in reports if f"Process: {PKG}," in r]
 
 
 def size():
@@ -127,7 +152,9 @@ def check_text(label, *needles):
 def main():
     global W, H
     apk = sys.argv[1]
-    note(adb(f"install -r -g {apk}", timeout=180).strip())
+    installed = adb(f"install -r -g {apk}", timeout=180).strip()
+    note(installed)
+    require("Success" in installed, "The APK did not install")
     adb(f"shell pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     adb("shell settings put system screen_off_timeout 1800000")
     adb("shell svc power stayon true")
@@ -144,11 +171,15 @@ def main():
     adb("shell cmd uimode night no")
     adb(f"shell am start -n {PKG}/.MainActivity")
     time.sleep(20)
-    # The error report question comes up on first launch and would cover every screen after it.
-    tap("No thanks", exact=True)
-    tap("Done", exact=True)
+    dismiss_welcome()
     shot("home_light")
-    check_text("home", "CuttleTube", "Home", "Shorts", "Subscriptions", "You")
+    for _ in range(6):
+        if "views" in screen_text():
+            break
+        time.sleep(10)
+    found = check_text("home", "CuttleTube", "Shorts", "Subscriptions", "views")
+    require("Shorts" in found and "Subscriptions" in found, "Home did not open")
+    require("views" in found, "Home did not load any videos")
 
     # 2. Scroll down and back up: thumbnails should still be there
     swipe_up(5)
@@ -167,6 +198,8 @@ def main():
     time.sleep(12)
     shot("player_after_24s")
     check_text("player", "not a bot", "Playback error", "Try again", "Comments", "Share")
+    # Runs yt-dlp. YouTube may refuse this machine, so only a broken build counts as a problem.
+    tap("Download", exact=True, wait=1)
     swipe_up(1)
     time.sleep(1)
     shot("watch_page_scrolled")
@@ -219,12 +252,16 @@ def main():
         shot("shorts_fallback")
 
     # 6. Subscriptions, You
-    tap("Subscriptions", exact=True, wait=6)
+    # The screen can't be read while a Short plays, so the first tab is found by its place.
+    tap_xy(int(W * 0.625), int(H * 0.958))
+    time.sleep(6)
     shot("subscriptions")
-    tap("You", exact=True, wait=4)
+    tap("You", exact=True, wait=4, bottom=True)
     shot("you")
+    require("Settings" in check_text("you", "Settings", "Downloads", "History"), "The You tab did not open")
 
     # 7. About + unlock developer settings
+    swipe_up(3)
     if tap("About CuttleTube", wait=5):
         shot("about")
         time.sleep(2)
@@ -299,14 +336,43 @@ def main():
     logcat = adb("logcat -d -v time", timeout=120)
     with open(f"{OUT}/logcat_full.txt", "w") as f:
         f.write(logcat)
-    crashes = [l for l in logcat.splitlines() if "FATAL EXCEPTION" in l or "AndroidRuntime" in l]
+    crashes = app_crashes(logcat)
     app_lines = [l for l in logcat.splitlines() if PKG in l or "materialtube" in l.lower() or " E/" in l]
     with open(f"{OUT}/logcat_app.txt", "w") as f:
         f.write("\n".join(app_lines[-3000:]))
     with open(f"{OUT}/crashes.txt", "w") as f:
-        # include the stack trace lines that follow each AndroidRuntime line
-        f.write("\n".join(crashes) if crashes else "no crashes")
-    note(f"crash lines: {len(crashes)}")
+        f.write("\n\n".join(crashes) if crashes else "no crashes")
+    for line in logcat.splitlines():
+        if "StreamFallback" in line or "PoToken" in line:
+            note(f"[blocked video] {line[:300]}")
+    # The worker handles every ordinary failure itself, so one that escapes means the build is broken.
+    workers = [l for l in logcat.splitlines() if "W/VideoDownload" in l or "E/WM-WorkerWrapper" in l]
+    for line in workers[:40]:
+        note(f"[download] {line[:400]}")
+    offline = re.compile(r"\b(403|429|5\d\d)\b|FileNotFound|UnknownHost|ConnectException|Timeout|not a bot", re.I)
+    refused = [l for l in workers if "DOWNLOADER_UPDATE_FAILED" in l]
+    require(all(offline.search(l) for l in refused), "The downloader's update broke, and not because of the network")
+    require(not any("E/WM-WorkerWrapper" in l for l in workers), "Saving a video broke instead of failing politely")
+    require(alive(), "The app was not running at the end")
+    require(not crashes, f"The app crashed {len(crashes)} times")
+    for crash in crashes:
+        note(crash)
+
+    for other in sys.argv[2:]:
+        adb("logcat -c")
+        installed = adb(f"install -r -g {other}", timeout=180).strip()
+        if "NO_MATCHING_ABIS" in installed:
+            note(f"[skip] this emulator can't run {other}")
+            continue
+        require("Success" in installed, f"{other} did not install as an update: {installed}")
+        adb(f"shell am start -n {PKG}/.MainActivity")
+        time.sleep(25)
+        dismiss_welcome()
+        shot("updated_" + os.path.basename(other).removesuffix(".apk"))
+        require(alive(), f"{other} was not running after 25 seconds")
+        for crash in app_crashes(adb("logcat -d -v time", timeout=120)):
+            require(False, f"{other} crashed\n{crash}")
+
     with open(f"{OUT}/summary.txt", "w") as f:
         f.write("\n".join(log_lines))
 
@@ -317,3 +383,5 @@ if __name__ == "__main__":
     finally:
         with open(f"{OUT}/summary.txt", "w") as f:
             f.write("\n".join(log_lines))
+    if problems:
+        sys.exit("\n".join(["The smoke test failed:"] + problems))

@@ -66,7 +66,13 @@ class YouTubeRepo {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<Long, StreamInfo>>?) = size > 60
     }
 
-    suspend fun stream(url: String): StreamInfo = withContext(Dispatchers.IO) {
+    @Volatile private var blockedUntil = 0L
+
+    /**
+     * A video's details and streams. [insist] is for a video someone is waiting for: if YouTube wants
+     * proof that this isn't a bot, two other YouTube apps are tried before giving up.
+     */
+    suspend fun stream(url: String, insist: Boolean = false): StreamInfo = withContext(Dispatchers.IO) {
         val id = videoIdOf(url)
         synchronized(streamCache) {
             streamCache[id]?.let { (at, info) -> if (System.currentTimeMillis() - at < 2 * 3600_000L) return@withContext info }
@@ -74,9 +80,16 @@ class YouTubeRepo {
         val info = try {
             StreamInfo.getInfo(yt, "https://www.youtube.com/watch?v=$id")
         } catch (e: Exception) {
-            // Made-for-kids videos: YouTube still serves them to its Kids app.
-            if (!KidsClient.shouldTry(e)) throw e
-            runCatching { KidsClient.stream(io.github.shoalapps.swordfish.AppGraph.http, id) }.getOrElse { throw e }
+            val http = io.github.shoalapps.swordfish.AppGraph.http
+            when {
+                // Made-for-kids videos: YouTube still serves them to its Kids app.
+                KidsClient.shouldTry(e) -> runCatching { KidsClient.stream(http, id) }.getOrElse { throw e }
+                // Once every way has been refused, asking again for each video would only prolong a block.
+                insist && System.currentTimeMillis() > blockedUntil && io.github.shoalapps.swordfish.player.NetworkInfo.isBotCheck(e) ->
+                    runCatching { KidsClient.streamWhenBlocked(http, id) }
+                        .getOrElse { blockedUntil = System.currentTimeMillis() + 10 * 60_000L; throw e }
+                else -> throw e
+            }
         }
         synchronized(streamCache) { streamCache[id] = System.currentTimeMillis() to info }
         info
@@ -181,7 +194,8 @@ class YouTubeRepo {
     private fun CommentsInfoItem.toComment() = Comment(
         id = commentId ?: "",
         repliesPage = replies?.takeIf { Page.isValid(it) },
-        author = uploaderName ?: "",
+        // YouTube leaves some names out; the address still has the handle.
+        author = uploaderName?.takeIf { it.isNotBlank() } ?: uploaderUrl.orEmpty().substringAfterLast('/').takeIf { it.startsWith("@") }.orEmpty(),
         avatar = uploaderAvatars.smallUrl(),
         html = commentText?.content ?: "",
         likes = likeCount,

@@ -54,7 +54,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
         // Development builds install alongside the real app instead of replacing it.
@@ -62,6 +64,16 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-dev"
             resValue("string", "app_name", "CuttleTube Dev")
+        }
+    }
+
+    // Releases come as one small APK per processor type, plus one that installs anywhere.
+    splits {
+        abi {
+            isEnable = gradle.startParameter.taskNames.any { "Release" in it }
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+            isUniversalApk = true
         }
     }
 

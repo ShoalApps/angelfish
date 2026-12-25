@@ -1,13 +1,18 @@
 package io.github.shoalapps.swordfish
 
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -40,14 +45,16 @@ class NavigationTest : TubeTest() {
         compose.onNodeWithContentDescription("Choose feed").assertExists()
     }
 
-    @Test fun shortsIntroShowsOnceAndCanBeDismissed() {
-        AppGraph.store.updateSettings { it.copy(clipsIntroSeen = false) }
-        tab("Shorts").performClick()
-        waitForText("Short videos have their own app")
-        compose.onNodeWithText("Keep watching Shorts here").performClick()
+    @Test fun searchKeepsEveryLetterAndClosesTheKeyboard() {
+        compose.onNodeWithContentDescription("Search").performClick()
+        waitForText("Search YouTube")
+        val field = compose.onNode(hasSetTextAction())
+        "big buck bunny".forEach { field.performTextInput(it.toString()) }
+        field.assertTextContains("big buck bunny")
+        field.performImeAction()
         compose.waitForIdle()
-        assertTrue(AppGraph.store.settings.value.clipsIntroSeen)
-        assertTrue(gone(hasText("Short videos have their own app")))
+        field.assertIsNotFocused()
+        field.assertTextContains("big buck bunny")
     }
 
     @Test fun searchOpensAndGoesBack() {
