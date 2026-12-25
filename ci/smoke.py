@@ -342,11 +342,14 @@ def main():
         f.write("\n".join(app_lines[-3000:]))
     with open(f"{OUT}/crashes.txt", "w") as f:
         f.write("\n\n".join(crashes) if crashes else "no crashes")
-    downloads = [l for l in logcat.splitlines() if "VideoDownload" in l]
-    for line in downloads:
-        note(f"[download] {line[:600]}")
-    missing = re.compile(r"ClassNotFound|NoClassDefFound|NoSuchMethod|NoSuchField|InvalidDefinition|UnsatisfiedLink|failed to initialize")
-    require(not any(missing.search(l) for l in downloads), "Saving a video failed because part of the app is missing")
+    for line in logcat.splitlines():
+        if "StreamFallback" in line or "PoToken" in line:
+            note(f"[blocked video] {line[:300]}")
+    # The worker handles every ordinary failure itself, so one that escapes means the build is broken.
+    workers = [l for l in logcat.splitlines() if "W/VideoDownload" in l or "E/WM-WorkerWrapper" in l]
+    for line in workers[:40]:
+        note(f"[download] {line[:400]}")
+    require(not any("E/WM-WorkerWrapper" in l for l in workers), "Saving a video broke instead of failing politely")
     require(alive(), "The app was not running at the end")
     require(not crashes, f"The app crashed {len(crashes)} times")
     for crash in crashes:

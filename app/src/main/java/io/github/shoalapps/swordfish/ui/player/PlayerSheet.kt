@@ -59,6 +59,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
@@ -640,9 +641,12 @@ fun VideoSurface(vm: PlayerViewModel, modifier: Modifier = Modifier) {
             )
         }
         // Errors sit on the video, where you're looking, with what you can do about them.
-        vm.error?.let { message ->
+        vm.error?.let { message -> BoxWithConstraints(Modifier.fillMaxSize()) {
             val context = LocalContext.current
-            Column(
+            // The mini player has no room for a sentence.
+            if (maxWidth < 220.dp) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.ErrorOutline, message, tint = Color.White)
+            } else Column(
                 Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.78f)).padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
@@ -659,7 +663,7 @@ fun VideoSurface(vm: PlayerViewModel, modifier: Modifier = Modifier) {
                     }
                 }
             }
-        }
+        } }
         // Captions, YouTube style: white text on a dark box near the bottom.
         val caption = vm.captionText
         if (caption != null && vm.captionTrack != null) {
@@ -1656,12 +1660,12 @@ private fun DescriptionPanel(vm: PlayerViewModel, onLink: (String) -> Unit, modi
                     Modifier.fillMaxWidth().padding(16.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                 ) {
-                    Stat(info?.likeCount?.takeIf { it >= 0 }?.let(::formatCount) ?: "–", "Likes")
-                    Stat(info?.viewCount?.takeIf { it >= 0 }?.let(::formatCount) ?: "–", "Views")
+                    (info?.likeCount?.takeIf { it >= 0 } ?: vm.votes?.likes)?.let { Stat(formatCount(it), "Likes") }
+                    (info?.viewCount?.takeIf { it >= 0 }?.let(::formatCount) ?: item.viewsText?.substringBefore(" "))?.let { Stat(it, "Views") }
                     val epoch = info?.let { i -> runCatching { i.uploadDate?.offsetDateTime()?.toEpochSecond() }.getOrNull() } ?: item.uploadedEpoch
                     Stat(epoch?.let(::fullDate) ?: item.uploadedText() ?: "–", "Uploaded")
                 }
-                Surface(
+                if (text.isNotBlank()) Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),

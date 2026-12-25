@@ -74,10 +74,15 @@ object WhatsNew {
 
     fun open() { requested = true }
 
+    private fun seenPrefs(context: Context) = context.getSharedPreferences("whats-new", Context.MODE_PRIVATE)
+
+    /** False until the app has been opened once. */
+    fun openedBefore(context: Context) = seenPrefs(context).contains("seen")
+
     @Composable
     fun Host() {
         val context = LocalContext.current
-        val prefs = remember(context) { context.getSharedPreferences("whats-new", Context.MODE_PRIVATE) }
+        val prefs = remember(context) { seenPrefs(context) }
         val packageInfo = remember(context) {
             @Suppress("DEPRECATION")
             context.packageManager.getPackageInfo(context.packageName, 0)
@@ -85,7 +90,12 @@ object WhatsNew {
         val version = PackageInfoCompat.getLongVersionCode(packageInfo)
         val versionName = packageInfo.versionName ?: version.toString()
         val seenKey = "${packageInfo.versionName} ($version)"
-        var pending by rememberSaveable(seenKey) { mutableStateOf(prefs.getString("seen", null) != seenKey) }
+        var pending by rememberSaveable(seenKey) {
+            // Nothing is new to someone who has just installed the app.
+            val fresh = !prefs.contains("seen") && packageInfo.firstInstallTime == packageInfo.lastUpdateTime
+            if (fresh) prefs.edit().putString("seen", seenKey).apply()
+            mutableStateOf(!fresh && prefs.getString("seen", null) != seenKey)
+        }
         val showing = pending || requested
         val visibility = remember { MutableTransitionState(false) }
         LaunchedEffect(showing) { visibility.targetState = showing }

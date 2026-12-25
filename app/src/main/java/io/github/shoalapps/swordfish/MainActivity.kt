@@ -38,7 +38,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Telemetry.askOnce(this)
+        // One question at a time: a new install is asked about notifications first, and this next time.
+        if (WhatsNew.openedBefore(this)) Telemetry.askOnce(this)
         DataMover.offerUninstall(this)
         enableEdgeToEdge()
         crashReport.value = CrashReporter.take(this)

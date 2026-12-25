@@ -16,6 +16,7 @@ import org.schabi.newpipe.extractor.comments.CommentsInfo
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
 import org.schabi.newpipe.extractor.search.SearchInfo
+import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor
 import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 
@@ -66,7 +67,11 @@ class YouTubeRepo {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<Long, StreamInfo>>?) = size > 60
     }
 
-    suspend fun stream(url: String): StreamInfo = withContext(Dispatchers.IO) {
+    /**
+     * A video's details and streams. [insist] is for a video someone is waiting for: if YouTube wants
+     * proof that this isn't a bot, it is asked in other ways before giving up.
+     */
+    suspend fun stream(url: String, insist: Boolean = false): StreamInfo = withContext(Dispatchers.IO) {
         val id = videoIdOf(url)
         synchronized(streamCache) {
             streamCache[id]?.let { (at, info) -> if (System.currentTimeMillis() - at < 2 * 3600_000L) return@withContext info }
@@ -74,13 +79,32 @@ class YouTubeRepo {
         val info = try {
             StreamInfo.getInfo(yt, "https://www.youtube.com/watch?v=$id")
         } catch (e: Exception) {
-            // Made-for-kids videos: YouTube still serves them to its Kids app.
-            if (!KidsClient.shouldTry(e)) throw e
-            runCatching { KidsClient.stream(io.github.shoalapps.swordfish.AppGraph.http, id) }.getOrElse { throw e }
+            val http = io.github.shoalapps.swordfish.AppGraph.http
+            when {
+                // Made-for-kids videos: YouTube still serves them to its Kids app.
+                KidsClient.shouldTry(e) -> runCatching { KidsClient.stream(http, id) }.getOrElse { throw e }
+                insist && io.github.shoalapps.swordfish.player.NetworkInfo.isBotCheck(e) ->
+                    runCatching { KidsClient.streamWhenBlocked(http, id) }.recoverCatching { withProof(id) }
+                        .onFailure { android.util.Log.w("StreamFallback", "blocked everywhere: ${it.message}") }
+                        .getOrElse { throw e }
+                else -> throw e
+            }
         }
         synchronized(streamCache) { streamCache[id] = System.currentTimeMillis() to info }
         info
     }
+
+    /** Asks as YouTube's website, with a proof-of-origin token made the way NewPipe makes one. */
+    private fun withProof(id: String): StreamInfo = synchronized(proofLock) {
+        YoutubeStreamExtractor.setPoTokenProvider(io.github.shoalapps.swordfish.data.potoken.PoTokenProviderImpl)
+        try {
+            StreamInfo.getInfo(yt, "https://www.youtube.com/watch?v=$id")
+                .also { android.util.Log.i("StreamFallback", "played with proof of origin") }
+        } finally {
+            YoutubeStreamExtractor.setPoTokenProvider(null)
+        }
+    }
+    private val proofLock = Any()
 
     /** Drops cached details, e.g. after YouTube rejected one of its stream links. */
     fun forget(url: String) {
@@ -181,7 +205,8 @@ class YouTubeRepo {
     private fun CommentsInfoItem.toComment() = Comment(
         id = commentId ?: "",
         repliesPage = replies?.takeIf { Page.isValid(it) },
-        author = uploaderName ?: "",
+        // YouTube leaves some names out; the address still has the handle.
+        author = uploaderName?.takeIf { it.isNotBlank() } ?: uploaderUrl.orEmpty().substringAfterLast('/').takeIf { it.startsWith("@") }.orEmpty(),
         avatar = uploaderAvatars.smallUrl(),
         html = commentText?.content ?: "",
         likes = likeCount,

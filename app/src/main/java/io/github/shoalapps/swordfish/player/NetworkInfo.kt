@@ -27,6 +27,9 @@ object NetworkInfo {
 
     fun isBotCheck(msg: String?) = msg.orEmpty().let { it.contains("not a bot", true) || it.contains("LOGIN_REQUIRED") }
 
+    /** The same, for an error or anything that caused it. */
+    fun isBotCheck(e: Throwable): Boolean = generateSequence(e) { it.cause }.any { isBotCheck(it.message) }
+
     internal fun isUnavailableVideo(error: Throwable?): Boolean =
         error is org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException &&
             error.message.orEmpty().let { it.contains("UNPLAYABLE") && it.contains("not available", ignoreCase = true) }

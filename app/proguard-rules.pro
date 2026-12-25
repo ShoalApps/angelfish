@@ -14,8 +14,10 @@
 
 # yt-dlp and FFmpeg: unpacked by name, with results read into classes by Jackson.
 -keep class com.yausername.** { *; }
--keep class com.fasterxml.jackson.databind.ext.** { *; }
--keep class com.fasterxml.jackson.annotation.** { *; }
+-keep class com.fasterxml.jackson.** { *; }
+# They unpack Python with these, which create their own classes by reflection.
+-keep class org.apache.commons.compress.** { *; }
+-keep class org.apache.commons.io.** { *; }
 -keepclassmembers enum * { *; }
 
 # Parts of these libraries meant for desktop Java or for extras we don't include.

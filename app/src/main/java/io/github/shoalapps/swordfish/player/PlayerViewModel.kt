@@ -670,7 +670,13 @@ class PlayerViewModel : ViewModel() {
                 // A video that YouTube explicitly marks unavailable is a playback outcome.
                 if (!NetworkInfo.isUnavailableVideo(e)) io.github.shoalapps.swordfish.Telemetry.report(e)
                 error = NetworkInfo.friendlyError(e)
-                onlyYouTubeCanPlay = io.github.shoalapps.swordfish.data.KidsClient.shouldTry(e)
+                onlyYouTubeCanPlay = io.github.shoalapps.swordfish.data.KidsClient.shouldTry(e) || NetworkInfo.isBotCheck(e)
+                // There is still something to watch next, even if this one won't play.
+                launch(kotlinx.coroutines.Dispatchers.IO) {
+                    io.github.shoalapps.swordfish.data.KidsClient.details(AppGraph.http, videoId)
+                    val found = io.github.shoalapps.swordfish.data.FeedFilter.apply(io.github.shoalapps.swordfish.data.KidsClient.related[videoId].orEmpty())
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { if (current?.id == videoId && related.isEmpty()) related = found }
+                }
                 skipFailed = queuedPlayback
             } finally {
                 // Cancelled means another video is loading by now.
@@ -683,18 +689,16 @@ class PlayerViewModel : ViewModel() {
         }
     }
 
-    private fun isBotCheck(msg: String) = NetworkInfo.isBotCheck(msg)
-
-    /** The bot check is sometimes a one-off, so give it one quiet second try. */
+    /** The bot check is sometimes a one-off, so give it one quiet second try, asking in other ways too. */
     private suspend fun streamWithRetry(url: String): StreamInfo =
         try {
             AppGraph.repo.stream(url)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            if (!isBotCheck(e.message.orEmpty())) throw e
+            if (!NetworkInfo.isBotCheck(e)) throw e
             delay(1500)
-            AppGraph.repo.stream(url)
+            AppGraph.repo.stream(url, insist = true)
         }
 
     private fun play(i: StreamInfo, startMs: Long) {
