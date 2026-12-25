@@ -199,7 +199,7 @@ def main():
     shot("player_after_24s")
     check_text("player", "not a bot", "Playback error", "Try again", "Comments", "Share")
     # Runs yt-dlp. YouTube may refuse this machine, so only a broken build counts as a problem.
-    tap("Save audio", wait=1)
+    tap("Download", exact=True, wait=1)
     swipe_up(1)
     time.sleep(1)
     shot("watch_page_scrolled")
@@ -252,12 +252,16 @@ def main():
         shot("shorts_fallback")
 
     # 6. Subscriptions, You
-    tap("Subscriptions", exact=True, wait=6)
+    # The screen can't be read while a Short plays, so the first tab is found by its place.
+    tap_xy(int(W * 0.625), int(H * 0.958))
+    time.sleep(6)
     shot("subscriptions")
-    tap("You", exact=True, wait=4)
+    tap("You", exact=True, wait=4, bottom=True)
     shot("you")
+    require("Settings" in check_text("you", "Settings", "Downloads", "History"), "The You tab did not open")
 
     # 7. About + unlock developer settings
+    swipe_up(3)
     if tap("About CuttleTube", wait=5):
         shot("about")
         time.sleep(2)
