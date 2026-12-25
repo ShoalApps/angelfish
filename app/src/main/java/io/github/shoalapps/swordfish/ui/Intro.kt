@@ -44,7 +44,10 @@ private const val OPENING_MS = 750
 @Composable
 fun IntroOverlay() {
     var shown by rememberSaveable { mutableStateOf(true) }
-    if (!shown) return
+    if (!shown) {
+        LaunchedEffect(Unit) { StartupState.opened = true }
+        return
+    }
     val time = remember { Animatable(0f) }
     val fish = remember { Cuttlefish() }
     val surface = MaterialTheme.colorScheme.surface

@@ -364,6 +364,9 @@ def main():
         note("[launch] " + " ".join(re.findall(r"(?:LaunchState|TotalTime): \w+", launch)))
         time.sleep(1)
     shot("reopened_after_1s")
+    # Opened a second time, the app asks about error reports
+    dismiss_welcome()
+    shot("reopened")
     # The opening animation, slowed down enough to photograph
     scale = adb("shell settings get global animator_duration_scale").strip()
     adb("shell settings put global animator_duration_scale 8")
@@ -374,6 +377,7 @@ def main():
         shot(f"opening_{i}")
     adb(f"shell settings put global animator_duration_scale {scale if re.fullmatch(r'[0-9.]+', scale) else 1}")
     time.sleep(5)
+    dismiss_welcome()
     require(shows_videos(), "Home had no videos after opening again")
 
     # Logs

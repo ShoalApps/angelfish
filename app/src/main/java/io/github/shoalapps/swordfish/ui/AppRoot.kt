@@ -152,6 +152,8 @@ private fun TabIcon(tab: Tab, selected: Boolean, avatar: String?) {
 /** Set once Home has something to show. The tests wait for it. */
 object StartupState {
     var homeReady by androidx.compose.runtime.mutableStateOf(false)
+    /** The opening animation has finished. */
+    var opened by androidx.compose.runtime.mutableStateOf(false)
 }
 
 /** Lets the Shorts screen ask for the screen to stay on. */

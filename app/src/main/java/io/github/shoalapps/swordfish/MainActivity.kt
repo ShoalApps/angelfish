@@ -26,6 +26,7 @@ import io.github.shoalapps.swordfish.player.PlayerViewModel
 import io.github.shoalapps.swordfish.ui.AppRoot
 import io.github.shoalapps.swordfish.ui.theme.TubeTheme
 import com.google.common.util.concurrent.ListenableFuture
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -40,7 +41,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // One question at a time: a new install is asked about notifications first, and this next time.
-        if (WhatsNew.openedBefore(this)) Telemetry.askOnce(this)
+        // It waits for the opening to finish, rather than covering it.
+        if (savedInstanceState == null) io.github.shoalapps.swordfish.ui.StartupState.opened = false
+        if (WhatsNew.openedBefore(this)) lifecycleScope.launch {
+            snapshotFlow { io.github.shoalapps.swordfish.ui.StartupState.opened }.first { it }
+            Telemetry.askOnce(this@MainActivity)
+        }
         DataMover.offerUninstall(this)
         enableEdgeToEdge()
         crashReport.value = CrashReporter.take(this)
