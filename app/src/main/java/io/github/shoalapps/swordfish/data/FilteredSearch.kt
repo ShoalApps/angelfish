@@ -3,6 +3,7 @@ package io.github.shoalapps.swordfish.data
 import com.grack.nanojson.JsonObject
 import com.grack.nanojson.JsonWriter
 import org.schabi.newpipe.extractor.InfoItem
+import org.schabi.newpipe.extractor.ListExtractor
 import org.schabi.newpipe.extractor.MultiInfoItemsCollector
 import org.schabi.newpipe.extractor.Page
 import org.schabi.newpipe.extractor.StreamingService
@@ -42,6 +43,6 @@ object FilteredSearch {
                     next = Page(YoutubeParsingHelper.YOUTUBEI_V1_URL + "search?" + YoutubeParsingHelper.DISABLE_PRETTY_PRINT_PARAMETER, it)
                 }
         }
-        return found.items to next
+        return ListExtractor.InfoItemsPage(found, next).items to next
     }
 }
