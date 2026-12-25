@@ -4,8 +4,8 @@
     "body": "About 61 MB on most phones, down from 225 MB, with nothing taken out. From the next update on, the app fetches only the file made for your device. CuttleTube.apk still installs on everything, including Waydroid."
   },
   {
-    "title": "More ways past the bot check",
-    "body": "When YouTube says it can't tell your network from a bot, the app now asks for the video in other ways before giving up. If none works, you can open it in YouTube, and there are still videos to watch next."
+    "title": "When YouTube blocks a video",
+    "body": "If YouTube says it can't tell your network from a bot, the app now tries two other ways to play the video. If those are refused too, you can open it in YouTube, and there are still videos to watch next."
   },
   {
     "title": "Search that keeps up with you",

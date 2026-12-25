@@ -16,7 +16,6 @@ import org.schabi.newpipe.extractor.comments.CommentsInfo
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem
 import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
 import org.schabi.newpipe.extractor.search.SearchInfo
-import org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor
 import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 
@@ -67,9 +66,11 @@ class YouTubeRepo {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Pair<Long, StreamInfo>>?) = size > 60
     }
 
+    @Volatile private var blockedUntil = 0L
+
     /**
      * A video's details and streams. [insist] is for a video someone is waiting for: if YouTube wants
-     * proof that this isn't a bot, it is asked in other ways before giving up.
+     * proof that this isn't a bot, two other YouTube apps are tried before giving up.
      */
     suspend fun stream(url: String, insist: Boolean = false): StreamInfo = withContext(Dispatchers.IO) {
         val id = videoIdOf(url)
@@ -83,28 +84,16 @@ class YouTubeRepo {
             when {
                 // Made-for-kids videos: YouTube still serves them to its Kids app.
                 KidsClient.shouldTry(e) -> runCatching { KidsClient.stream(http, id) }.getOrElse { throw e }
-                insist && io.github.shoalapps.swordfish.player.NetworkInfo.isBotCheck(e) ->
-                    runCatching { KidsClient.streamWhenBlocked(http, id) }.recoverCatching { withProof(id) }
-                        .onFailure { android.util.Log.w("StreamFallback", "blocked everywhere: ${it.message}") }
-                        .getOrElse { throw e }
+                // Once every way has been refused, asking again for each video would only prolong a block.
+                insist && System.currentTimeMillis() > blockedUntil && io.github.shoalapps.swordfish.player.NetworkInfo.isBotCheck(e) ->
+                    runCatching { KidsClient.streamWhenBlocked(http, id) }
+                        .getOrElse { blockedUntil = System.currentTimeMillis() + 10 * 60_000L; throw e }
                 else -> throw e
             }
         }
         synchronized(streamCache) { streamCache[id] = System.currentTimeMillis() to info }
         info
     }
-
-    /** Asks as YouTube's website, with a proof-of-origin token made the way NewPipe makes one. */
-    private fun withProof(id: String): StreamInfo = synchronized(proofLock) {
-        YoutubeStreamExtractor.setPoTokenProvider(io.github.shoalapps.swordfish.data.potoken.PoTokenProviderImpl)
-        try {
-            StreamInfo.getInfo(yt, "https://www.youtube.com/watch?v=$id")
-                .also { android.util.Log.i("StreamFallback", "played with proof of origin") }
-        } finally {
-            YoutubeStreamExtractor.setPoTokenProvider(null)
-        }
-    }
-    private val proofLock = Any()
 
     /** Drops cached details, e.g. after YouTube rejected one of its stream links. */
     fun forget(url: String) {

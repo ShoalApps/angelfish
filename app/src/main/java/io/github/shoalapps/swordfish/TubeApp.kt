@@ -269,7 +269,10 @@ object AppGraph {
             Localization.fromLocale(locale),
             ContentCountry(locale.country.ifBlank { "GB" }),
         )
-        // Proof-of-origin tokens (data/potoken) are only used when YouTube blocks a video: see YouTubeRepo.stream.
+        // YouTube increasingly wants a proof-of-origin token; data/potoken makes one the way NewPipe
+        // does. Off until it's been tested on a connection YouTube isn't throttling (on one it was
+        // blocking, playback failed just the same); to try it:
+        // YoutubeStreamExtractor.setPoTokenProvider(io.github.shoalapps.swordfish.data.potoken.PoTokenProviderImpl)
         if (store.signedIn && store.account.value == null) syncAccount()
         scope.launch { store.settings.collect {
             online.value = !io.github.shoalapps.swordfish.player.NetworkInfo.offline()
