@@ -55,6 +55,13 @@ class NetworkInfoTest {
         assertEquals("This live event has ended.", d("""Got error LIVE_STREAM_OFFLINE: "This live event has ended.""""))
     }
 
+    @Test fun connectionProblemsAreToldFromOneBadVideo() {
+        assertTrue(NetworkInfo.blocksEverything(RuntimeException("Source error", UnknownHostException("www.youtube.com"))))
+        assertTrue(NetworkInfo.blocksEverything(RuntimeException("Sign in to confirm you're not a bot")))
+        org.junit.Assert.assertFalse(NetworkInfo.blocksEverything(RuntimeException("Source error", IOException("Response code: 403"))))
+        assertEquals("Couldn't reach YouTube. Check your connection and try again.", d("Source error", RuntimeException("Source error", UnknownHostException("www.youtube.com"))))
+    }
+
     @Test fun fallbacks() {
         assertEquals("Something went wrong. Try again.", d(null))
         assertEquals("Some new message", d("Some new message"))

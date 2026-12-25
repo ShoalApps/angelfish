@@ -1,5 +1,13 @@
 [
   {
+    "title": "Shorts keep moving",
+    "body": "A short swipe now turns to the next Short; before, a slower one could spring back. It works from anywhere on the screen, including the message over a Short that won't play, and that message says so when your connection is the problem."
+  },
+  {
+    "title": "Tidier settings",
+    "body": "The app language now sits with the other Appearance settings, and its list opens at the language you're using."
+  },
+  {
     "title": "A new opening",
     "body": "The app's own cuttlefish now blinks, jets off and leaves you at Home. It takes under a second and no longer waits for the internet."
   },
