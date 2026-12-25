@@ -530,21 +530,23 @@ fun ShortsScreen(onChannel: (String) -> Unit, onExit: () -> Unit, vm: ShortsView
                     modifier = Modifier.fillMaxSize(),
                 ) { page ->
                     val item = vm.items[page]
-                    ShortPage(vm, item, isCurrent = item.id == vm.currentId, layout = layout, onChannel = onChannel, onComments = { commentsFor = item })
-                }
-                vm.networkError?.let { msg ->
-                    // Not a Surface: that keeps touches to itself, and a swipe here should still turn the page.
-                    Column(
-                        Modifier
-                            .align(Alignment.Center)
-                            // Clear of the buttons down the right-hand side.
-                            .padding(start = 24.dp, end = 88.dp)
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(24.dp))
-                            .padding(20.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(msg, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
-                        Button(onClick = vm::retryNetwork, modifier = Modifier.padding(top = 12.dp)) { Text("Try again") }
+                    Box(Modifier.fillMaxSize()) {
+                        ShortPage(vm, item, isCurrent = item.id == vm.currentId, layout = layout, onChannel = onChannel, onComments = { commentsFor = item })
+                    vm.networkError?.let { msg ->
+                        // Part of the page, so a swipe that starts on it still turns the page.
+                        Column(
+                            Modifier
+                                .align(Alignment.Center)
+                                // Clear of the buttons down the right-hand side.
+                                .padding(start = 24.dp, end = 88.dp)
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(24.dp))
+                                .padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(msg, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                            Button(onClick = vm::retryNetwork, modifier = Modifier.padding(top = 12.dp)) { Text("Try again") }
+                        }
+                    }
                     }
                 }
             }
