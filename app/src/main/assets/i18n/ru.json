@@ -559,5 +559,21 @@
   "Using {0} on this phone": "Занято на телефоне: {0}",
   "Show all {0}": "Показать все ({0})",
   "Audio only": "Только аудио",
-  "Automatic": "Автоматически"
+  "Automatic": "Автоматически",
+  "Any time": "За всё время",
+  "Today": "Сегодня",
+  "This week": "На этой неделе",
+  "This month": "В этом месяце",
+  "This year": "В этом году",
+  "Any length": "Любая длительность",
+  "Under 3 minutes": "Менее 3 минут",
+  "3 to 20 minutes": "От 3 до 20 минут",
+  "Over 20 minutes": "Более 20 минут",
+  "Best match": "По релевантности",
+  "Most popular": "Самые популярные",
+  "Upload date": "Дата загрузки",
+  "Length": "Длительность",
+  "Order": "Порядок",
+  "Show results": "Показать результаты",
+  "Filters": "Фильтры"
 }

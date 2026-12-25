@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -35,6 +36,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.rounded.NorthWest
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import io.github.shoalapps.common.ui.LocalisedIcon as Icon
@@ -121,6 +123,9 @@ class SearchViewModel : ViewModel() {
     /** "", "videos" or "channels" */
     var filter by mutableStateOf("")
         private set
+    /** Upload date, length and order. Only videos have these, so choosing any shows videos. */
+    var options by mutableStateOf(io.github.shoalapps.swordfish.data.SearchOptions())
+        private set
     private var next: Page? = null
     private var suggestJob: Job? = null
     private var searchJob: Job? = null
@@ -137,6 +142,14 @@ class SearchViewModel : ViewModel() {
     fun chooseFilter(f: String) {
         if (f == filter) return
         filter = f
+        if (f != "videos") options = io.github.shoalapps.swordfish.data.SearchOptions()
+        submitted?.let { submit(it) }
+    }
+
+    fun chooseOptions(o: io.github.shoalapps.swordfish.data.SearchOptions) {
+        if (o == options) return
+        options = o
+        if (o.active) filter = "videos"
         submitted?.let { submit(it) }
     }
 
@@ -179,7 +192,7 @@ class SearchViewModel : ViewModel() {
                     }.map { it.video }).map { io.github.shoalapps.swordfish.data.Entry.Video(it) }
                     return@launch
                 }
-                val page = AppGraph.repo.search(q, filter = selectedFilter)
+                val page = AppGraph.repo.search(q, filter = selectedFilter, options = options)
                 if (request != generation) return@launch
                 results = io.github.shoalapps.swordfish.data.FeedFilter.entries(page.items)
                 next = page.next
@@ -308,6 +321,8 @@ fun SearchScreen(
                         last >= listState.layoutInfo.totalItemsCount - 4
                     }.distinctUntilChanged().filter { it }.collect { vm.loadMore() }
                 }
+                var choosing by remember { mutableStateOf(false) }
+                if (choosing) SearchFiltersSheet(vm.options, { choosing = false }) { choosing = false; vm.chooseOptions(it) }
                 // Wide screens get a readable list (thumbnail beside the details), like the official tablet search.
                 LazyColumn(
                     Modifier.fillMaxSize().then(if (columns > 1) Modifier.wrapContentWidth().widthIn(max = 1000.dp) else Modifier),
@@ -319,6 +334,15 @@ fun SearchScreen(
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            item(key = "options") {
+                                androidx.compose.material3.FilterChip(
+                                    selected = vm.options.active,
+                                    onClick = { choosing = true },
+                                    label = { Text("Filters") },
+                                    leadingIcon = { Icon(Icons.Rounded.Tune, null, Modifier.size(18.dp)) },
+                                    shape = RoundedCornerShape(8.dp),
+                                )
+                            }
                             items(listOf("" to "All", "videos" to "Videos", "channels" to "Channels")) { (key, label) ->
                                 androidx.compose.material3.FilterChip(
                                     selected = vm.filter == key,

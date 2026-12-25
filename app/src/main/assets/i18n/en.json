@@ -620,5 +620,21 @@
   "Using {0} on this phone": "Using {0} on this phone",
   "Show all {0}": "Show all {0}",
   "Audio only": "Audio only",
-  "Automatic": "Automatic"
+  "Automatic": "Automatic",
+  "Any time": "Any time",
+  "Today": "Today",
+  "This week": "This week",
+  "This month": "This month",
+  "This year": "This year",
+  "Any length": "Any length",
+  "Under 3 minutes": "Under 3 minutes",
+  "3 to 20 minutes": "3 to 20 minutes",
+  "Over 20 minutes": "Over 20 minutes",
+  "Best match": "Best match",
+  "Most popular": "Most popular",
+  "Upload date": "Upload date",
+  "Length": "Length",
+  "Order": "Order",
+  "Show results": "Show results",
+  "Filters": "Filters"
 }

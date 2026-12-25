@@ -334,6 +334,13 @@ def main():
         adb("shell input keyevent 66")
         time.sleep(10)
         shot("search_results")
+        if tap("Filters", exact=True, wait=2):
+            tap("This week", exact=True, wait=1)
+            tap("Over 20 minutes", exact=True, wait=1)
+            shot("search_filters")
+            tap("Show results", exact=True, wait=8)
+            shot("search_filtered")
+            require(alive(), "The app closed while filtering a search")
         back()
         back()
 

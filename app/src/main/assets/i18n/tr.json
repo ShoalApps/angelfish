@@ -558,5 +558,21 @@
   "Using {0} on this phone": "Bu telefonda {0} kullanılıyor",
   "Show all {0}": "Tümünü göster ({0})",
   "Audio only": "Yalnızca ses",
-  "Automatic": "Otomatik"
+  "Automatic": "Otomatik",
+  "Any time": "Herhangi bir zaman",
+  "Today": "Bugün",
+  "This week": "Bu hafta",
+  "This month": "Bu ay",
+  "This year": "Bu yıl",
+  "Any length": "Herhangi bir uzunluk",
+  "Under 3 minutes": "3 dakikadan kısa",
+  "3 to 20 minutes": "3-20 dakika",
+  "Over 20 minutes": "20 dakikadan uzun",
+  "Best match": "En alakalı",
+  "Most popular": "En popüler",
+  "Upload date": "Yüklenme tarihi",
+  "Length": "Uzunluk",
+  "Order": "Sıralama",
+  "Show results": "Sonuçları göster",
+  "Filters": "Filtreler"
 }

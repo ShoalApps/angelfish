@@ -591,5 +591,21 @@
   "Using {0} on this phone": "{0} auf diesem Gerät belegt",
   "Show all {0}": "Alle {0} anzeigen",
   "Audio only": "Nur Audio",
-  "Automatic": "Automatisch"
+  "Automatic": "Automatisch",
+  "Any time": "Beliebiges Datum",
+  "Today": "Heute",
+  "This week": "Diese Woche",
+  "This month": "Dieser Monat",
+  "This year": "Dieses Jahr",
+  "Any length": "Beliebige Länge",
+  "Under 3 minutes": "Unter 3 Minuten",
+  "3 to 20 minutes": "3 bis 20 Minuten",
+  "Over 20 minutes": "Über 20 Minuten",
+  "Best match": "Beste Treffer",
+  "Most popular": "Am beliebtesten",
+  "Upload date": "Upload-Datum",
+  "Length": "Länge",
+  "Order": "Reihenfolge",
+  "Show results": "Ergebnisse anzeigen",
+  "Filters": "Filter"
 }

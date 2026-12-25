@@ -570,5 +570,21 @@
   "Using {0} on this phone": "{0} används på den här telefonen",
   "Show all {0}": "Visa alla {0}",
   "Audio only": "Endast ljud",
-  "Automatic": "Automatisk"
+  "Automatic": "Automatisk",
+  "Any time": "När som helst",
+  "Today": "I dag",
+  "This week": "Den här veckan",
+  "This month": "Den här månaden",
+  "This year": "I år",
+  "Any length": "Alla längder",
+  "Under 3 minutes": "Under 3 minuter",
+  "3 to 20 minutes": "3 till 20 minuter",
+  "Over 20 minutes": "Över 20 minuter",
+  "Best match": "Bästa träff",
+  "Most popular": "Mest populära",
+  "Upload date": "Uppladdningsdatum",
+  "Length": "Längd",
+  "Order": "Ordning",
+  "Show results": "Visa resultat",
+  "Filters": "Filter"
 }

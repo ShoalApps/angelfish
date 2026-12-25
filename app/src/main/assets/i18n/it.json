@@ -584,5 +584,21 @@
   "Using {0} on this phone": "{0} usati su questo telefono",
   "Show all {0}": "Mostra tutti ({0})",
   "Audio only": "Solo audio",
-  "Automatic": "Automatico"
+  "Automatic": "Automatico",
+  "Any time": "Qualsiasi data",
+  "Today": "Oggi",
+  "This week": "Questa settimana",
+  "This month": "Questo mese",
+  "This year": "Quest'anno",
+  "Any length": "Qualsiasi durata",
+  "Under 3 minutes": "Meno di 3 minuti",
+  "3 to 20 minutes": "Da 3 a 20 minuti",
+  "Over 20 minutes": "Più di 20 minuti",
+  "Best match": "Più pertinenti",
+  "Most popular": "Più popolari",
+  "Upload date": "Data di caricamento",
+  "Length": "Durata",
+  "Order": "Ordine",
+  "Show results": "Mostra risultati",
+  "Filters": "Filtri"
 }

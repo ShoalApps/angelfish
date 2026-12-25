@@ -591,5 +591,21 @@
   "Using {0} on this phone": "{0} in gebruik op deze telefoon",
   "Show all {0}": "Alle {0} tonen",
   "Audio only": "Alleen audio",
-  "Automatic": "Automatisch"
+  "Automatic": "Automatisch",
+  "Any time": "Elke datum",
+  "Today": "Vandaag",
+  "This week": "Deze week",
+  "This month": "Deze maand",
+  "This year": "Dit jaar",
+  "Any length": "Elke lengte",
+  "Under 3 minutes": "Korter dan 3 minuten",
+  "3 to 20 minutes": "3 tot 20 minuten",
+  "Over 20 minutes": "Langer dan 20 minuten",
+  "Best match": "Beste overeenkomst",
+  "Most popular": "Populairst",
+  "Upload date": "Uploaddatum",
+  "Length": "Lengte",
+  "Order": "Volgorde",
+  "Show results": "Resultaten tonen",
+  "Filters": "Filters"
 }
