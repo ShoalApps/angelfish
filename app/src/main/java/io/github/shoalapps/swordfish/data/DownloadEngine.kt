@@ -20,7 +20,7 @@ object DownloadEngine {
         try {
             http.newCall(Request.Builder().url(URL).build()).execute().use { response ->
                 if (!response.isSuccessful) throw IOException("yt-dlp: HTTP ${response.code}")
-                part.outputStream().use { response.body.byteStream().copyTo(it) }
+                part.outputStream().use { response.body!!.byteStream().copyTo(it) }
             }
             // A Python program in one file. A sign-in page from a hotel's Wi-Fi isn't.
             val python = part.inputStream().use { it.readNBytesUpTo(2) } == "#!"
