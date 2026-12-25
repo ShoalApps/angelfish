@@ -332,6 +332,7 @@ class HomeViewModel : ViewModel() {
 
     /** Puts up the feed from last time while the new one loads. False if there's none to show. */
     private suspend fun showSaved(): Boolean {
+        if (io.github.shoalapps.swordfish.ui.StartupState.trial == "nohome") return false
         if (savedTried || chip != "All") return false
         savedTried = true
         val key = loadedKey.hashCode()

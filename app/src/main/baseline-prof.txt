@@ -1,0 +1,6 @@
+# Tells Android to compile the app's own code ahead of time instead of while you wait for it.
+# Compose, Media3 and the other libraries bring their own lists.
+HSPLio/github/shoalapps/swordfish/**;->**(**)**
+Lio/github/shoalapps/swordfish/**;
+HSPLio/github/shoalapps/common/**;->**(**)**
+Lio/github/shoalapps/common/**;

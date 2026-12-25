@@ -18,12 +18,14 @@ def adb(*args):
 
 
 def opening_ms(apk):
+    trial = apk.partition("@")[2]
+    activity = "TrialActivity" if trial == "oldsplash" else "MainActivity"
     adb("shell", "am", "force-stop", PKG)
     adb("logcat", "-c")
     time.sleep(3)
-    found = re.search(r"TotalTime: (\d+)", adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity"))
+    found = re.search(r"TotalTime: (\d+)", adb("shell", "am", "start", "-W", "-n", f"{PKG}/.{activity}", *(["--es", "trial", trial] if trial else [])))
     full = None
-    deadline = time.time() + 15
+    deadline = time.time() + (4 if "106" in apk else 12)
     while not full and time.time() < deadline:
         time.sleep(1)
         full = re.search(r"Fully drawn " + re.escape(PKG) + r"\S*: \+(?:(\d+)s)?(\d+)ms", adb("logcat", "-d", "-s", "ActivityTaskManager"))
@@ -31,6 +33,9 @@ def opening_ms(apk):
         ready[apk].append(int(full.group(1) or 0) * 1000 + int(full.group(2)))
     else:
         missing[apk] += 1
+    notes = re.findall(r"StartTrial\s*(?:\(\s*\d+\))?: (.*)", adb("logcat", "-d", "-s", "StartTrial"))
+    if notes:
+        print(f"[launch times] {trial or 'as is'}: {found.group(1) if found else None} ms; {', '.join(n.strip() for n in notes)}")
     return int(found.group(1)) if found else None
 
 
@@ -45,7 +50,7 @@ missing = {apk: 0 for apk in sys.argv[1:]}
 for turn in range(4):
     for apk in sys.argv[1:] if turn % 2 == 0 else sys.argv[:0:-1]:
         adb("uninstall", PKG)
-        if "Success" not in adb("install", "-g", apk):
+        if "Success" not in adb("install", "-g", apk.partition("@")[0]):
             print(f"[launch times] {apk} did not install")
             continue
         first[apk].append(opening_ms(apk))
