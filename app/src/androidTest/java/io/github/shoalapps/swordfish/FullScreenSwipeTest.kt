@@ -17,18 +17,27 @@ class FullScreenSwipeTest : TubeTest() {
     )
 
     private fun enter() {
+        // Android explains full screen the first time, in a box that swallows every touch.
+        device.executeShellCommand("settings put secure immersive_mode_confirmations confirmed")
         // It doesn't matter whether the video itself loads: the way out has to work either way.
         compose.runOnUiThread { vm.openUrl("https://www.youtube.com/watch?v=aqz-KE-bpKQ"); vm.fullscreen = true }
         val wide = runCatching { compose.waitUntil(10_000) { device.displayWidth > device.displayHeight } }
         assertTrue("the screen turned sideways", wide.isSuccess)
-        Thread.sleep(1500)
+        // The test drives the app's clock, so it has to be told to draw the turned screen.
+        compose.mainClock.advanceTimeBy(1_000)
+        Thread.sleep(1000)
+        compose.mainClock.advanceTimeBy(500)
     }
+
+    private fun onScreen(): String = java.io.ByteArrayOutputStream().also { device.dumpWindowHierarchy(it) }.toString()
+        .let { Regex("""(?:text|content-desc|package)="([^"]+)"""").findAll(it).map { m -> m.groupValues[1] }.distinct().joinToString(" | ") }
 
     @Test fun swipingDownLeavesFullScreen() {
         compose.runOnUiThread { AppGraph.store.updateSettings { it.copy(swipeGestures = false) } }
         enter()
         swipeDown(0.3f)
-        compose.waitUntil(5_000) { !fullscreen() }
+        val left = runCatching { compose.waitUntil(5_000) { !fullscreen() } }
+        assertTrue("still in full screen, showing ${onScreen()}", left.isSuccess)
     }
 
     @Test fun swipingFromTheTopEdgeStaysInFullScreen() {
