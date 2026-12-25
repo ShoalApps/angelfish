@@ -87,6 +87,8 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Fetch the last release, to compare how fast they open
+        run: curl -fsSL --retry 3 -o last-release.apk "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/CuttleTube-x86_64.apk"
       - name: Use the release build on Android 15
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -96,7 +98,9 @@ jobs:
           profile: pixel_7
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 ci/smoke.py app/build/outputs/apk/release/app-x86_64-release.apk app/build/outputs/apk/release/app-universal-release.apk app/build/outputs/apk/release/app-arm64-v8a-release.apk
+          script: |
+            python3 ci/launch_times.py last-release.apk app/build/outputs/apk/release/app-x86_64-release.apk
+            python3 ci/smoke.py app/build/outputs/apk/release/app-x86_64-release.apk app/build/outputs/apk/release/app-universal-release.apk app/build/outputs/apk/release/app-arm64-v8a-release.apk
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v7

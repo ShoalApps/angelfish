@@ -152,6 +152,8 @@ private fun TabIcon(tab: Tab, selected: Boolean, avatar: String?) {
 /** Set once Home has something to show. The tests wait for it. */
 object StartupState {
     var homeReady by androidx.compose.runtime.mutableStateOf(false)
+    /** The opening animation has finished. */
+    var opened by androidx.compose.runtime.mutableStateOf(false)
 }
 
 /** Lets the Shorts screen ask for the screen to stay on. */
@@ -181,6 +183,8 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.popExit(): ExitTra
 
 @Composable
 fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, onRouteHandled: () -> Unit = {}) {
+    // Tells Android (and the launch comparison in ci/) when there is something to watch on screen.
+    androidx.activity.compose.ReportDrawnWhen { StartupState.homeReady }
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
