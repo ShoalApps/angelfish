@@ -22,4 +22,14 @@ class DownloadErrorsTest {
     @Test fun aBotCheckSaysSoInsteadOfBlamingTheVideo() {
         assertTrue(DownloadErrors.message("ERROR: [youtube] x: Sign in to confirm you're not a bot. This helps protect").contains("VPN"))
     }
+
+    @Test fun aSavedMessageKeepsItsReason() {
+        listOf(
+            "DOWNLOADER_UPDATE_FAILED", "HTTP Error 403: Forbidden", "ENOSPC", "Downloads are paused by your network settings",
+            "ERROR: [youtube] abc: Sign in to confirm you're not a bot", "ERROR: [youtube] abc: Video unavailable", "Private video", "something else",
+        ).forEach { raw ->
+            val once = DownloadErrors.message(raw)
+            org.junit.Assert.assertEquals(once, DownloadErrors.message(once))
+        }
+    }
 }

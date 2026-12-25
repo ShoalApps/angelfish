@@ -531,5 +531,10 @@
   "{0} more taps to unlock developer settings": "{0} mais toques para desbloquear configurações do desenvolvedor",
   "{0} seconds": "{0} segundos",
   "Pitch black": "Preto absoluto",
-  "Pure black backgrounds in the dark theme": "Fundos totalmente pretos no tema escuro"
+  "Pure black backgrounds in the dark theme": "Fundos totalmente pretos no tema escuro",
+  "Removed": "Removido",
+  "Using {0} on this phone": "{0} usados neste telefone",
+  "Show all {0}": "Mostrar todos ({0})",
+  "Audio only": "Só áudio",
+  "Automatic": "Automático"
 }

@@ -54,5 +54,10 @@
   "Unknown": "Nieznana",
   "Updates": "Aktualizacje",
   "Videos": "Wideo",
-  "Website": "Strona internetowa"
+  "Website": "Strona internetowa",
+  "Removed": "Usunięto",
+  "Using {0} on this phone": "Zajęte na tym telefonie: {0}",
+  "Show all {0}": "Pokaż wszystkie ({0})",
+  "Audio only": "Tylko dźwięk",
+  "Automatic": "Automatycznie"
 }

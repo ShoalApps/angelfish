@@ -562,5 +562,10 @@
   "{0} subscribers": "{0} 가입자",
   "{0} videos": "{0} 동영상",
   "{0} views": "{0} 조회",
-  "{0}p (default)": "{0}p (기본값)"
+  "{0}p (default)": "{0}p (기본값)",
+  "Removed": "삭제됨",
+  "Using {0} on this phone": "이 휴대전화에서 {0} 사용 중",
+  "Show all {0}": "모두 보기({0})",
+  "Audio only": "오디오만",
+  "Automatic": "자동"
 }
