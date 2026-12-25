@@ -14,6 +14,7 @@ import androidx.core.app.NotificationCompat
 import androidx.work.*
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
+import com.yausername.youtubedl_android.YoutubeDLException
 import com.yausername.youtubedl_android.YoutubeDLRequest
 import io.github.shoalapps.swordfish.AppGraph
 import io.github.shoalapps.swordfish.player.NetworkInfo
@@ -410,7 +411,15 @@ class VideoDownloadWorker(context: Context, params: WorkerParameters) : Coroutin
         check(NetworkPolicy.downloadsAllowed()) { "Downloads are paused by your network settings" }
         try {
             withTimeout(60_000) {
-                runInterruptible { YoutubeDL.getInstance().updateYoutubeDL(applicationContext, YoutubeDL.UpdateChannel.STABLE) }
+                runInterruptible {
+                    try {
+                        YoutubeDL.getInstance().updateYoutubeDL(applicationContext, YoutubeDL.UpdateChannel.STABLE)
+                    } catch (e: YoutubeDLException) {
+                        // The library asks GitHub's API, which only answers so many questions an hour from
+                        // one address, and phones on mobile data share theirs. The plain link has no such limit.
+                        DownloadEngine.fetch(AppGraph.http, DownloadEngine.file(applicationContext), applicationContext.cacheDir)
+                    }
+                }
             }
             prefs.edit().putLong("last-successful-update", System.currentTimeMillis()).apply()
         } catch (e: TimeoutCancellationException) {
