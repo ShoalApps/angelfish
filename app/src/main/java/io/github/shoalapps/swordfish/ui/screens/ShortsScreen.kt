@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -527,6 +528,9 @@ fun ShortsScreen(onChannel: (String) -> Unit, onExit: () -> Unit, vm: ShortsView
                     state = pager,
                     beyondViewportPageCount = 1,
                     key = { vm.items[it].id },
+                    // A short drag turns the page, not just one past the middle: a quick flick isn't always
+                    // recognised as one while a phone is busy starting a video.
+                    flingBehavior = PagerDefaults.flingBehavior(pager, snapPositionalThreshold = 0.15f),
                     modifier = Modifier.fillMaxSize(),
                 ) { page ->
                     val item = vm.items[page]

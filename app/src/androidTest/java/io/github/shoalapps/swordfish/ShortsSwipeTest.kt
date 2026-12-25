@@ -4,7 +4,6 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
@@ -15,7 +14,12 @@ import org.junit.Test
 /** Swiping moves to the next Short, whether or not this one plays. */
 class ShortsSwipeTest : TubeTest() {
     private val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-    private val shorts = listOf("aqz-KE-bpKQ", "jNQXAC9IVRw", "dQw4w9WgXcQ", "9bZkp7q19f0", "kJQP7kiw5Fk").mapIndexed { i, id ->
+    /** Ids with a part of their real titles, which take over from ours if YouTube does answer. */
+    private val videos = listOf(
+        "aqz-KE-bpKQ" to "Big Buck Bunny", "jNQXAC9IVRw" to "Me at the zoo", "dQw4w9WgXcQ" to "Never Gonna Give You Up",
+        "9bZkp7q19f0" to "GANGNAM", "kJQP7kiw5Fk" to "Despacito",
+    )
+    private val shorts = videos.mapIndexed { i, (id, _) ->
         VideoItem(url = "https://www.youtube.com/watch?v=$id", id = id, title = "Test Short ${i + 1}", channelName = "Test", isShort = true)
     }
 
@@ -24,22 +28,23 @@ class ShortsSwipeTest : TubeTest() {
         compose.mainClock.advanceTimeBy(1_000)
     }
 
-    private fun showing(title: String) = runCatching { compose.onNodeWithText(title).assertIsDisplayed() }.isSuccess
+    private fun title(number: Int) = hasText("Test Short $number") or hasText(videos[number - 1].second, substring = true)
+    private fun showing(number: Int) = runCatching { compose.onNode(title(number)).assertIsDisplayed() }.isSuccess
 
     /** Every Short and message in the app right now, with where it is, for when a test fails. */
     private fun state() = compose.onAllNodes(hasText("", substring = true)).fetchSemanticsNodes().joinToString("; ") { n ->
         n.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString() + " @" + n.boundsInRoot.top.toInt()
     }
 
-    private fun expect(title: String, after: String) {
-        val moved = runCatching { compose.waitUntil(5_000) { showing(title) } }.isSuccess
-        assertTrue("$title after $after, but there is: ${if (moved) "" else state()}", moved)
+    private fun expect(number: Int, after: String) {
+        val moved = runCatching { compose.waitUntil(5_000) { showing(number) } }.isSuccess
+        assertTrue("Short $number after $after, but there is: ${if (moved) "" else state()}", moved)
     }
 
     private fun openShorts() {
         compose.runOnUiThread { AppGraph.shortsCache = shorts }
         tab("Shorts").performClick()
-        waitForText("Test Short 1")
+        waitFor(title(1))
         // Time for YouTube to refuse, as it does on test machines, which puts a message over the Short.
         Thread.sleep(6_000)
     }
@@ -47,14 +52,14 @@ class ShortsSwipeTest : TubeTest() {
     @Test fun swipingUpMovesToTheNextShort() {
         openShorts()
         swipeUp(0.75f)
-        expect("Test Short 2", "one swipe")
+        expect(2, "one swipe")
         swipeUp(0.75f)
-        expect("Test Short 3", "two swipes")
+        expect(3, "two swipes")
     }
 
     @Test fun swipingOnTheMessageMovesToTheNextShort() {
         openShorts()
         swipeUp(0.5f)
-        expect("Test Short 2", "a swipe on the message")
+        expect(2, "a swipe on the message")
     }
 }
