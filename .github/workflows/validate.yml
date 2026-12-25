@@ -56,7 +56,9 @@ jobs:
           profile: pixel_7
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=io.github.shoalapps.swordfish.ForegroundLifecycleTest,io.github.shoalapps.swordfish.OfflinePersistenceTest,io.github.shoalapps.swordfish.FullScreenSwipeTest,io.github.shoalapps.swordfish.ShortsSwipeTest,io.github.shoalapps.swordfish.RemoveDownloadTest
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=io.github.shoalapps.swordfish.ForegroundLifecycleTest,io.github.shoalapps.swordfish.OfflinePersistenceTest,io.github.shoalapps.swordfish.FullScreenSwipeTest,io.github.shoalapps.swordfish.ShortsSwipeTest,io.github.shoalapps.swordfish.RemoveDownloadTest,io.github.shoalapps.swordfish.SeekPreviewTest
       - name: Say which tests failed
         if: failure()
         run: python3 ci/print_test_failures.py

@@ -90,6 +90,9 @@ class PlayerViewModel : ViewModel() {
         private set
     var chapterIndex by mutableIntStateOf(-1)
         private set
+    /** Pictures for the seek bar; null when YouTube has none, as for live and saved videos. */
+    var seekFrames by mutableStateOf<SeekFrames?>(null)
+        private set
     /** Minutes chosen for the sleep timer: 0 off, -1 end of video. */
     var sleepMinutes by mutableIntStateOf(0)
         private set
@@ -658,7 +661,7 @@ class PlayerViewModel : ViewModel() {
         if (android.os.SystemClock.elapsedRealtime() > slowCapUntilMs || network() != slowNetwork) slowCap = Int.MAX_VALUE
         comments = emptyList(); commentsNext = null; commentsError = null; commentCount = null; replies.clear()
         captionTracks = emptyList(); captionTrack = null; cues = emptyList(); captionText = null
-        chapters = emptyList(); chapterIndex = -1
+        chapters = emptyList(); chapterIndex = -1; seekFrames = null
         quality = preferredQuality().also { policyQuality = it }
         audioTracks = emptyList()
         audioTrackId = null
@@ -726,6 +729,7 @@ class PlayerViewModel : ViewModel() {
                 pendingStartMs = 0
                 captionTracks = Captions.tracks(i)
                 chapters = Chapters.of(i)
+                seekFrames = if (video.isLive) null else SeekFrames.of(i, io.github.shoalapps.swordfish.data.NetworkPolicy.metered())
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

@@ -140,6 +140,8 @@ import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
@@ -889,8 +891,8 @@ fun PlayerControls(
                     }
                 }
 
-                // Centre row
-                Row(
+                // Centre row. Out of the way while you drag, so the picture of the moment can be seen.
+                if (scrubMs == null) Row(
                     Modifier.align(Alignment.Center),
                     horizontalArrangement = Arrangement.spacedBy(28.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -906,12 +908,11 @@ fun PlayerControls(
 
                 // Bottom row
                 Column(Modifier.fillMaxWidth().align(Alignment.BottomStart).padding(horizontal = 12.dp)) {
-                    // While dragging, the time and chapter follow your finger, before you let go.
-                    val shownMs = scrubMs ?: vm.positionMs
-                    val shownChapter = if (scrubMs != null) vm.chapters.lastOrNull { it.startMs <= scrubMs!! } else vm.chapters.getOrNull(vm.chapterIndex)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    val shownChapter = vm.chapters.getOrNull(vm.chapterIndex)
+                    // While dragging, the bubble above your finger has the time and chapter, and needs this room.
+                    Row(Modifier.alpha(if (scrubMs == null) 1f else 0f), verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "${formatDuration(shownMs / 1000)} / ${formatDuration(vm.durationMs / 1000)}" +
+                            "${formatDuration(vm.positionMs / 1000)} / ${formatDuration(vm.durationMs / 1000)}" +
                                 (shownChapter?.title?.takeIf { it.isNotBlank() }?.let { "  •  $it" } ?: ""),
                             color = Color.White,
                             fontSize = 12.sp,
@@ -946,6 +947,7 @@ fun PlayerControls(
                         onSeek = { vm.seekTo(it); poke++ },
                         onDragging = { poke++ },
                         onScrub = { scrubMs = it },
+                        frames = vm.seekFrames,
                     )
                 }
             }
@@ -1063,7 +1065,7 @@ private fun PlayPauseButton(playing: Boolean, buffering: Boolean, onClick: () ->
 }
 
 @Composable
-private fun SeekBar(
+internal fun SeekBar(
     positionMs: Long,
     durationMs: Long,
     bufferedMs: Long,
@@ -1072,6 +1074,7 @@ private fun SeekBar(
     onSeek: (Long) -> Unit,
     onDragging: () -> Unit,
     onScrub: (Long?) -> Unit = {},
+    frames: io.github.shoalapps.swordfish.player.SeekFrames? = null,
 ) {
     var drag by remember { mutableStateOf<Float?>(null) }
     LaunchedEffect(drag, durationMs) { onScrub(drag?.let { (it * durationMs).toLong() }) }
@@ -1082,25 +1085,22 @@ private fun SeekBar(
     val primary = MaterialTheme.colorScheme.primary
 
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-    // The chapter you'd land on, above your finger, like the official player.
+    // What you'd land on, above your finger, like the official player.
     val dragFrac = drag
-    val dragChapter = dragFrac?.let { f -> chapters.lastOrNull { it.startMs <= f * durationMs } }
-    if (dragFrac != null && dragChapter != null && dragChapter.title.isNotBlank()) {
-        val bubbleWidth = 240.dp
-        val x = (maxWidth * dragFrac - bubbleWidth / 2).coerceIn(0.dp, (maxWidth - bubbleWidth).coerceAtLeast(0.dp))
-        Text(
-            dragChapter.title,
-            color = Color.White,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Medium,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-            modifier = Modifier
-                .offset(x = x, y = (-30).dp)
-                .width(bubbleWidth)
-                .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(8.dp))
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+    if (dragFrac != null && durationMs > 0) {
+        val ms = (dragFrac * durationMs).toLong()
+        SeekPreview(
+            frames,
+            ms,
+            chapters.lastOrNull { it.startMs <= ms }?.title,
+            maxPicture = (maxWidth * 0.42f).coerceAtMost(220.dp),
+            // Takes no room of its own, so the bar stays under your finger.
+            modifier = Modifier.layout { measurable, constraints ->
+                val bubble = measurable.measure(Constraints(maxWidth = constraints.maxWidth))
+                val x = (constraints.maxWidth * dragFrac - bubble.width / 2f).toInt()
+                    .coerceIn(0, (constraints.maxWidth - bubble.width).coerceAtLeast(0))
+                layout(constraints.maxWidth, 0) { bubble.place(x, -bubble.height) }
+            },
         )
     }
     Canvas(
