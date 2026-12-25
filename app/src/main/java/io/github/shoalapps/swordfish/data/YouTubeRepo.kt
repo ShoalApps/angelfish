@@ -45,8 +45,12 @@ class YouTubeRepo {
         extractor.initialPage.items.filterIsInstance<StreamInfoItem>().map { it.toVideo() }
     }
 
-    /** [filter] is "", "videos" or "channels". */
-    suspend fun search(query: String, page: Page? = null, filter: String = ""): Paged<Entry> = withContext(Dispatchers.IO) {
+    /** [filter] is "", "videos" or "channels". [options] narrow it further, to videos only. */
+    suspend fun search(query: String, page: Page? = null, filter: String = "", options: SearchOptions = SearchOptions()): Paged<Entry> = withContext(Dispatchers.IO) {
+        if (page == null && options.active) {
+            val (found, next) = FilteredSearch.firstPage(yt, query, options)
+            return@withContext Paged(found.mapNotNull { it.toEntry() }, next.orNull())
+        }
         val handler = yt.searchQHFactory.fromQuery(query, if (filter.isBlank()) emptyList() else listOf(filter), "")
         if (page == null) {
             val info = SearchInfo.getInfo(yt, handler)

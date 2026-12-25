@@ -567,5 +567,21 @@
   "Using {0} on this phone": "이 휴대전화에서 {0} 사용 중",
   "Show all {0}": "모두 보기({0})",
   "Audio only": "오디오만",
-  "Automatic": "자동"
+  "Automatic": "자동",
+  "Any time": "전체 기간",
+  "Today": "오늘",
+  "This week": "이번 주",
+  "This month": "이번 달",
+  "This year": "올해",
+  "Any length": "모든 길이",
+  "Under 3 minutes": "3분 미만",
+  "3 to 20 minutes": "3~20분",
+  "Over 20 minutes": "20분 초과",
+  "Best match": "관련성순",
+  "Most popular": "인기순",
+  "Upload date": "업로드 날짜",
+  "Length": "길이",
+  "Order": "정렬",
+  "Show results": "결과 보기",
+  "Filters": "필터"
 }

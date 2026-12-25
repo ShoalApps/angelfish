@@ -560,5 +560,21 @@
   "Using {0} on this phone": "このスマートフォンで {0} 使用中",
   "Show all {0}": "すべて表示（{0}）",
   "Audio only": "音声のみ",
-  "Automatic": "自動"
+  "Automatic": "自動",
+  "Any time": "すべての期間",
+  "Today": "今日",
+  "This week": "今週",
+  "This month": "今月",
+  "This year": "今年",
+  "Any length": "すべての長さ",
+  "Under 3 minutes": "3分未満",
+  "3 to 20 minutes": "3〜20分",
+  "Over 20 minutes": "20分以上",
+  "Best match": "関連度順",
+  "Most popular": "人気順",
+  "Upload date": "アップロード日",
+  "Length": "長さ",
+  "Order": "並び順",
+  "Show results": "結果を表示",
+  "Filters": "フィルタ"
 }
