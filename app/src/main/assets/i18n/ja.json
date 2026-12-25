@@ -576,5 +576,9 @@
   "Length": "長さ",
   "Order": "並び順",
   "Show results": "結果を表示",
-  "Filters": "フィルタ"
+  "Filters": "フィルタ",
+  "Transcript": "文字起こし",
+  "Search the transcript": "文字起こしを検索",
+  "Couldn't load the transcript": "文字起こしを読み込めませんでした",
+  "Follow the video": "動画に合わせる"
 }
