@@ -16,7 +16,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshotFlow
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.core.view.doOnPreDraw
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.media3.session.MediaController
@@ -41,11 +40,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // One question at a time: a new install is asked about notifications first, and this next time.
-        // It waits for the opening to finish, rather than covering it.
+        val ask = WhatsNew.openedBefore(this)
         if (savedInstanceState == null) io.github.shoalapps.swordfish.ui.StartupState.opened = false
-        if (WhatsNew.openedBefore(this)) lifecycleScope.launch {
+        // Neither of these should cover or hold up the opening, so they wait for it.
+        lifecycleScope.launch {
             snapshotFlow { io.github.shoalapps.swordfish.ui.StartupState.opened }.first { it }
-            Telemetry.askOnce(this@MainActivity)
+            // Binds the background service so playback survives leaving the app.
+            controller = MediaController.Builder(
+                this@MainActivity,
+                SessionToken(this@MainActivity, ComponentName(this@MainActivity, PlaybackService::class.java)),
+            ).buildAsync()
+            if (ask) Telemetry.askOnce(this@MainActivity)
         }
         DataMover.offerUninstall(this)
         enableEdgeToEdge()
@@ -54,17 +59,6 @@ class MainActivity : ComponentActivity() {
         // Only a fresh launch: being recreated (a theme or font size change) or reopened from Recents
         // hands over the same link again, which would replace what's playing now.
         if (savedInstanceState == null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) handleIntent(intent)
-
-        // Binds the background service so playback survives leaving the app.
-        // It isn't needed to draw the first screen, so it waits until that is up.
-        window.decorView.doOnPreDraw { view ->
-            view.post {
-                if (!isDestroyed) controller = MediaController.Builder(
-                    this,
-                    SessionToken(this, ComponentName(this, PlaybackService::class.java)),
-                ).buildAsync()
-            }
-        }
 
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
