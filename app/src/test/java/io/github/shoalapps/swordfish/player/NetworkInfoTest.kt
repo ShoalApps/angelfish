@@ -49,6 +49,12 @@ class NetworkInfoTest {
         org.junit.Assert.assertFalse(NetworkInfo.isUnavailableVideo(IOException(message)))
     }
 
+    @Test fun youTubesReasonsLoseTheirWrapping() {
+        assertEquals("This video isn't available.", d("""Got error UNPLAYABLE: "This content isn't available.""""))
+        assertEquals("This content isn't available, try again later.", d("""Got error UNPLAYABLE: "This content isn't available, try again later.""""))
+        assertEquals("This live event has ended.", d("""Got error LIVE_STREAM_OFFLINE: "This live event has ended.""""))
+    }
+
     @Test fun fallbacks() {
         assertEquals("Something went wrong. Try again.", d(null))
         assertEquals("Some new message", d("Some new message"))

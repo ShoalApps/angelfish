@@ -18,5 +18,9 @@
   {
     "title": "Less buffering",
     "body": "More of the video is kept ready, going back ten seconds doesn't load it again, and if playback keeps stopping the quality drops to one your connection can carry. A quality you pick yourself is left alone."
+  },
+  {
+    "title": "Clearer messages when a video won't play",
+    "body": "The player gives YouTube's reason in plain words, without the error code around it."
   }
 ]
