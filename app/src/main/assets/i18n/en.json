@@ -615,5 +615,10 @@
   "The end must be at least a second after the start": "The end must be at least a second after the start",
   "{0} left": "{0} left",
   "Read more": "Read more",
-  "Show less": "Show less"
+  "Show less": "Show less",
+  "Removed": "Removed",
+  "Using {0} on this phone": "Using {0} on this phone",
+  "Show all {0}": "Show all {0}",
+  "Audio only": "Audio only",
+  "Automatic": "Automatic"
 }
