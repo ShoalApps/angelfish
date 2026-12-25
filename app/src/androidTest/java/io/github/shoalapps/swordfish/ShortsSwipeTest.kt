@@ -49,7 +49,8 @@ class ShortsSwipeTest : TubeTest() {
         compose.runOnUiThread { AppGraph.shortsCache = shorts }
         tab("Shorts").performClick()
         waitFor(title(1))
-        waitFor(hasText("Try again"), 20_000)
+        val told = runCatching { waitFor(hasText("Try again"), 20_000) }.isSuccess
+        assertTrue("a message about the connection, but there is: ${if (told) "" else state()}", told)
     }
 
     @After fun reconnect() {
