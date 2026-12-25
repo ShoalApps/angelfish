@@ -131,6 +131,10 @@ jobs:
             ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notAnnotation=io.github.shoalapps.swordfish.NetworkTest
             python3 ci/smoke.py dist/CuttleTube-x86_64.apk dist/CuttleTube.apk dist/CuttleTube-arm64-v8a.apk
 
+      - name: Say which tests failed
+        if: failure()
+        run: python3 ci/print_test_failures.py
+
       - name: Upload UI test report
         if: always()
         uses: actions/upload-artifact@v7
