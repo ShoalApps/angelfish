@@ -81,7 +81,26 @@ def alive():
 
 
 def dump():
-    """Returns a list of (text, desc, cx, cy) for every node on screen."""
+    """
+    Returns a list of (text, desc, cx, cy) for every node on screen. When Android's own "isn't
+    responding" box is in the way, it is told to wait first. It only counts against the app when
+    the app is the one named: the emulator's launcher freezes now and then too.
+    """
+    for _ in range(3):
+        nodes = read_screen()
+        frozen = next((t for t, _, _, _ in nodes if t.endswith("isn't responding")), None)
+        if not frozen:
+            break
+        note(f"[frozen] {frozen}")
+        require(not frozen.startswith("CuttleTube"), "The app stopped responding")
+        for t, _, x, y in nodes:
+            if t == "Wait":
+                tap_xy(x, y)
+        time.sleep(3)
+    return nodes
+
+
+def read_screen():
     for _ in range(3):
         out = adb("shell uiautomator dump /sdcard/ui.xml", timeout=30)
         if "dumped" in out:
@@ -104,6 +123,11 @@ def dump():
 
 def screen_text():
     return " | ".join(t or d for t, d, _, _ in dump() if (t or d))
+
+
+def shows_videos():
+    """Live videos have no view count, so a video's length or its LIVE mark counts as well."""
+    return any("views" in t or t == "LIVE" or re.fullmatch(r"(\d+:)?\d+:\d\d", t) for t, _, _, _ in dump())
 
 
 def tap_xy(x, y):
@@ -174,12 +198,12 @@ def main():
     dismiss_welcome()
     shot("home_light")
     for _ in range(6):
-        if "views" in screen_text():
+        if shows_videos():
             break
         time.sleep(10)
-    found = check_text("home", "CuttleTube", "Shorts", "Subscriptions", "views")
+    found = check_text("home", "CuttleTube", "Shorts", "Subscriptions")
     require("Shorts" in found and "Subscriptions" in found, "Home did not open")
-    require("views" in found, "Home did not load any videos")
+    require(shows_videos(), "Home did not load any videos")
 
     # 2. Scroll down and back up: thumbnails should still be there
     swipe_up(5)
