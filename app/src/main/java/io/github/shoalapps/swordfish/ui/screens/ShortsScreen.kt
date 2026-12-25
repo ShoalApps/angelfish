@@ -335,10 +335,9 @@ class ShortsViewModel : ViewModel() {
      */
     fun markFailed(id: String, cause: Throwable? = null) {
         val msg = cause?.message.orEmpty()
-        val networkWide = msg.contains("not a bot", true) || msg.contains("LOGIN_REQUIRED") ||
-            cause is java.io.IOException || ++failStreak > 3
+        val networkWide = cause is java.io.IOException || cause != null && NetworkInfo.blocksEverything(cause) || ++failStreak > 3
         if (networkWide) {
-            networkError = NetworkInfo.friendlyError(msg.ifBlank { "YouTube isn't letting this network play Shorts right now." })
+            networkError = if (cause != null && msg.isNotBlank()) NetworkInfo.friendlyError(cause) else "YouTube isn't letting this network play Shorts right now."
             return
         }
         val index = items.indexOfFirst { it.id == id }
@@ -534,16 +533,18 @@ fun ShortsScreen(onChannel: (String) -> Unit, onExit: () -> Unit, vm: ShortsView
                     ShortPage(vm, item, isCurrent = item.id == vm.currentId, layout = layout, onChannel = onChannel, onComments = { commentsFor = item })
                 }
                 vm.networkError?.let { msg ->
-                    Surface(
-                        shape = RoundedCornerShape(24.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        // Clear of the buttons down the right-hand side.
-                        modifier = Modifier.align(Alignment.Center).padding(start = 24.dp, end = 88.dp),
+                    // Not a Surface: that keeps touches to itself, and a swipe here should still turn the page.
+                    Column(
+                        Modifier
+                            .align(Alignment.Center)
+                            // Clear of the buttons down the right-hand side.
+                            .padding(start = 24.dp, end = 88.dp)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(24.dp))
+                            .padding(20.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(msg, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-                            Button(onClick = vm::retryNetwork, modifier = Modifier.padding(top = 12.dp)) { Text("Try again") }
-                        }
+                        Text(msg, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+                        Button(onClick = vm::retryNetwork, modifier = Modifier.padding(top = 12.dp)) { Text("Try again") }
                     }
                 }
             }

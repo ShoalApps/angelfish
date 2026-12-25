@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -147,9 +149,15 @@ fun SettingsScreen(
             }
         }
 
-        item(key = "app-language") { io.github.shoalapps.swordfish.AppLanguage.SettingsRow() }
-
         group("Appearance") {
+            row { sh ->
+                val ctx = androidx.compose.ui.platform.LocalContext.current
+                val chosen = AppLanguage.chosen(ctx)
+                Link("App language", "${AppLanguage.name(chosen)}\n${AppLanguage.notice}", sh) {
+                    val options = (listOf("") + AppLanguage.available(ctx)).map { AppLanguage.name(it) to it }
+                    choice = Choice(AppLanguage.translate("Choose app language"), options, chosen) { AppLanguage.set(ctx, it) }
+                }
+            }
             row { sh -> Segmented("Theme", listOf("Auto", "Light", "Dark"), s.theme, sh) { i -> update { it.copy(theme = i) } } }
             if (s.theme != 1) {
                 row { sh -> Toggle("Pitch black", "Pure black backgrounds in the dark theme", s.pitchBlack, sh) { v -> update { it.copy(pitchBlack = v) } } }
@@ -717,8 +725,10 @@ private fun ChoiceDialog(c: Choice, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(c.title, localise = false) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                c.options.forEach { (label, value) ->
+            // Opens at the current choice, which matters in a list as long as the languages.
+            val chosen = c.options.indexOfFirst { it.second == c.selected }
+            LazyColumn(state = rememberLazyListState((chosen - 2).coerceAtLeast(0))) {
+                items(c.options) { (label, value) ->
                     ListItem(
                         headlineContent = { Text(label) },
                         leadingContent = { RadioButton(selected = c.selected == value, onClick = null) },

@@ -30,6 +30,10 @@ object NetworkInfo {
     /** The same, for an error or anything that caused it. */
     fun isBotCheck(e: Throwable): Boolean = generateSequence(e) { it.cause }.any { isBotCheck(it.message) }
 
+    /** True when the connection or YouTube's bot check is at fault, so every other video would fail too. */
+    fun blocksEverything(e: Throwable): Boolean = isBotCheck(e) ||
+        generateSequence(e) { it.cause }.any { it is UnknownHostException || it is ConnectException || it is SocketTimeoutException }
+
     internal fun isUnavailableVideo(error: Throwable?): Boolean =
         error is org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException &&
             error.message.orEmpty().let { it.contains("UNPLAYABLE") && it.contains("not available", ignoreCase = true) }
