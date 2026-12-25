@@ -8,18 +8,15 @@ import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
 import io.github.shoalapps.swordfish.data.VideoItem
+import io.github.shoalapps.swordfish.player.NetworkInfo
+import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Swiping moves to the next Short, whether or not this one plays. */
 class ShortsSwipeTest : TubeTest() {
     private val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-    /** Ids with a part of their real titles, which take over from ours if YouTube does answer. */
-    private val videos = listOf(
-        "aqz-KE-bpKQ" to "Big Buck Bunny", "jNQXAC9IVRw" to "Me at the zoo", "dQw4w9WgXcQ" to "Never Gonna Give You Up",
-        "9bZkp7q19f0" to "GANGNAM", "kJQP7kiw5Fk" to "Despacito",
-    )
-    private val shorts = videos.mapIndexed { i, (id, _) ->
+    private val shorts = listOf("aqz-KE-bpKQ", "jNQXAC9IVRw", "dQw4w9WgXcQ", "9bZkp7q19f0", "kJQP7kiw5Fk").mapIndexed { i, id ->
         VideoItem(url = "https://www.youtube.com/watch?v=$id", id = id, title = "Test Short ${i + 1}", channelName = "Test", isShort = true)
     }
 
@@ -29,7 +26,7 @@ class ShortsSwipeTest : TubeTest() {
         compose.mainClock.advanceTimeBy(1_000)
     }
 
-    private fun title(number: Int) = hasText("Test Short $number") or hasText(videos[number - 1].second, substring = true)
+    private fun title(number: Int) = hasText("Test Short $number")
     private fun showing(number: Int) = runCatching { compose.onNode(title(number)).assertIsDisplayed() }.isSuccess
 
     /** Every Short and message in the app right now, with where it is, for when a test fails. */
@@ -43,11 +40,19 @@ class ShortsSwipeTest : TubeTest() {
     }
 
     private fun openShorts() {
+        // Without a connection the feed always behaves the same: every Short stays, with a message over it.
+        // With one, YouTube decides. A Short it calls unavailable is taken out, and the next moves up.
+        device.executeShellCommand("cmd connectivity airplane-mode enable")
+        compose.waitUntil(15_000) { NetworkInfo.offline() }
         compose.runOnUiThread { AppGraph.shortsCache = shorts }
         tab("Shorts").performClick()
         waitFor(title(1))
-        // Time for YouTube to refuse, as it does on test machines, which puts a message over the Short.
-        Thread.sleep(6_000)
+        waitFor(hasText("Try again"), 20_000)
+    }
+
+    @After fun reconnect() {
+        device.executeShellCommand("cmd connectivity airplane-mode disable")
+        runCatching { compose.waitUntil(20_000) { !NetworkInfo.offline() } }
     }
 
     @Test fun swipingUpMovesToTheNextShort() {
