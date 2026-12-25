@@ -100,6 +100,12 @@ def dump():
     return nodes
 
 
+def search_lengths():
+    """How long the videos on screen are, in seconds."""
+    found = [t for t, _, _, _ in dump() if re.fullmatch(r"(\d+:)?\d?\d:\d\d", t)]
+    return [sum(int(p) * 60 ** i for i, p in enumerate(reversed(t.split(":")))) for t in found]
+
+
 def read_screen():
     for _ in range(3):
         out = adb("shell uiautomator dump /sdcard/ui.xml", timeout=30)
@@ -334,6 +340,7 @@ def main():
         adb("shell input keyevent 66")
         time.sleep(10)
         shot("search_results")
+        plain = search_lengths()
         if tap("Filters", exact=True, wait=2):
             tap("This week", exact=True, wait=1)
             tap("Over 20 minutes", exact=True, wait=1)
@@ -341,6 +348,11 @@ def main():
             tap("Show results", exact=True, wait=8)
             shot("search_filtered")
             require(alive(), "The app closed while filtering a search")
+            filtered = search_lengths()
+            note(f"[search] lengths before {plain}, over 20 minutes {filtered}")
+            # Only when YouTube answered the plain search: then the filtered one has to work too.
+            if plain:
+                require(filtered and all(s >= 1200 for s in filtered), "Search filters gave the wrong videos")
         back()
         back()
 
