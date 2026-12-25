@@ -579,5 +579,10 @@
   "Set end here": "Imposta qui la fine",
   "Add 10 minutes": "Aggiungi 10 minuti",
   "Read more": "Leggi di più",
-  "Show less": "Mostra meno"
+  "Show less": "Mostra meno",
+  "Removed": "Rimosso",
+  "Using {0} on this phone": "{0} usati su questo telefono",
+  "Show all {0}": "Mostra tutti ({0})",
+  "Audio only": "Solo audio",
+  "Automatic": "Automatico"
 }

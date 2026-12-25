@@ -553,5 +553,10 @@
   "{0} videos": "{0} videoları",
   "{0} views": "{0} views",
   "{0} {1}{2} ago": "{0} {1}{2}",
-  "{0}p (default)": "{0}p (default)"
+  "{0}p (default)": "{0}p (default)",
+  "Removed": "Kaldırıldı",
+  "Using {0} on this phone": "Bu telefonda {0} kullanılıyor",
+  "Show all {0}": "Tümünü göster ({0})",
+  "Audio only": "Yalnızca ses",
+  "Automatic": "Otomatik"
 }

@@ -140,7 +140,8 @@ private fun DownloadRow(entry: OfflineVideo, size: Long?, percent: Int?, onPlay:
                     localise = false,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (entry.error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 3,
+                    // A failure has to be readable to the end: the advice comes last.
+                    maxLines = if (entry.error != null) 8 else 3,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 4.dp),
                 )

@@ -565,5 +565,10 @@
   "{0} subscribers": "{0} abonnenter",
   "{0} videos": "{0} videor",
   "{0} views": "{0} åsikter",
-  "{0}p (default)": "{0}p (standard)"
+  "{0}p (default)": "{0}p (standard)",
+  "Removed": "Borttagen",
+  "Using {0} on this phone": "{0} används på den här telefonen",
+  "Show all {0}": "Visa alla {0}",
+  "Audio only": "Endast ljud",
+  "Automatic": "Automatisk"
 }
