@@ -27,11 +27,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.gestures.verticalDrag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -258,7 +262,10 @@ fun PlayerSheet(
     val ambient = AppGraph.store.settings.collectAsState().value.ambientMode &&
         MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val isFullscreen = vm.fullscreen || (landscape && !largeScreen && p > 0.99f)
-    FullscreenEffect(isFullscreen, vm)
+    // Counted, because turning the phone sideways fills the screen without the button being pressed.
+    var exits by remember { mutableIntStateOf(0) }
+    val exitFullscreen: () -> Unit = { vm.fullscreen = false; exits++ }
+    FullscreenEffect(isFullscreen, vm, exits, largeScreen)
 
     PredictiveBackHandler(enabled = p > 0.5f && !isFullscreen) { events ->
         try {
@@ -272,10 +279,14 @@ fun PlayerSheet(
     }
 
     if (isFullscreen) {
-        BackHandler { vm.fullscreen = false }
-        Box(Modifier.fillMaxSize().background(Color.Black)) {
+        BackHandler { exitFullscreen() }
+        val swipeControls = AppGraph.store.settings.collectAsState().value.swipeGestures
+        Box(
+            Modifier.fillMaxSize().background(Color.Black)
+                .then(if (swipeControls) Modifier else Modifier.swipeDownToExit(exitFullscreen)),
+        ) {
             VideoSurface(vm, Modifier.fillMaxSize())
-            PlayerControls(vm, fullscreen = true, onCollapse = { vm.fullscreen = false })
+            PlayerControls(vm, fullscreen = true, onCollapse = exitFullscreen)
         }
         return
     }
@@ -684,16 +695,29 @@ fun VideoSurface(vm: PlayerViewModel, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun FullscreenEffect(fullscreen: Boolean, vm: PlayerViewModel) {
+private fun FullscreenEffect(fullscreen: Boolean, vm: PlayerViewModel, exits: Int, largeScreen: Boolean) {
     val view = LocalView.current
     val activity = LocalContext.current as? Activity ?: return
-    LaunchedEffect(vm.fullscreen) {
+    LaunchedEffect(vm.fullscreen, exits) {
         if (vm.fullscreen) {
             activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-        } else if (activity.requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE) {
-            activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-            delay(2500)
+        } else if (exits > 0 || activity.requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE) {
+            // A phone still held sideways would go straight back to full screen, so it stays upright
+            // until it has been turned upright.
+            if (!largeScreen) {
+                activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+                awaitUpright(activity)
+            }
             activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+    // Closing the player part way through any of this must not leave the app stuck one way round.
+    DisposableEffect(Unit) {
+        onDispose {
+            if (!vm.fullscreen) {
+                activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                WindowCompat.getInsetsController(activity.window, view).show(WindowInsetsCompat.Type.systemBars())
+            }
         }
     }
     DisposableEffect(fullscreen) {
@@ -705,6 +729,37 @@ private fun FullscreenEffect(fullscreen: Boolean, vm: PlayerViewModel) {
             controller.show(WindowInsetsCompat.Type.systemBars())
         }
         onDispose { }
+    }
+}
+
+/** Waits until the phone is held upright, or a moment on devices that can't tell. */
+private suspend fun awaitUpright(context: android.content.Context) {
+    val turned = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+    val listener = object : android.view.OrientationEventListener(context) {
+        override fun onOrientationChanged(degrees: Int) {
+            if (degrees in 0..30 || degrees >= 330) turned.trySend(Unit)
+        }
+    }
+    if (!listener.canDetectOrientation()) { delay(2500); return }
+    listener.enable()
+    try { turned.receive() } finally { listener.disable() }
+}
+
+/**
+ * Swiping down leaves full screen. A swipe that begins at the very top is left to Android, which
+ * uses it to bring back the status bar and notifications.
+ */
+private fun Modifier.swipeDownToExit(onExit: () -> Unit): Modifier = pointerInput(Unit) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        if (down.position.y < 48.dp.toPx()) return@awaitEachGesture
+        val start = awaitVerticalTouchSlopOrCancellation(down.id) { change, over -> if (over > 0) change.consume() }
+            ?: return@awaitEachGesture
+        var left = false
+        verticalDrag(start.id) { change ->
+            change.consume()
+            if (!left && change.position.y - down.position.y > 56.dp.toPx()) { left = true; onExit() }
+        }
     }
 }
 
@@ -874,7 +929,7 @@ fun PlayerControls(
                                 tint = if (vm.captionTracks.isEmpty()) Color.White.copy(alpha = 0.4f) else Color.White,
                             )
                         }
-                        IconButton(onClick = { vm.fullscreen = !fullscreen; poke++ }) {
+                        IconButton(onClick = { if (fullscreen) onCollapse() else vm.fullscreen = true; poke++ }) {
                             Icon(
                                 if (fullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
                                 "Fullscreen",

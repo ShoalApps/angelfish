@@ -4,6 +4,10 @@
     "body": "The app's own cuttlefish now blinks, jets off and leaves you at Home. It takes under a second and no longer waits for the internet."
   },
   {
+    "title": "Swipe down to leave full screen",
+    "body": "Swiping in full screen no longer changes the brightness or volume. Swipe down to go back to the video's page, or from the very top for your notifications. The old swipes are under Swipe controls in Developer settings."
+  },
+  {
     "title": "Home is there when you open it",
     "body": "The videos from last time show straight away while new ones load. If you've already started scrolling, the new ones join on below instead of moving what you're looking at."
   },
