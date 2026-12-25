@@ -34,7 +34,11 @@ TV mode isn't available, since it needs network sockets a WebView can't open.
 Every push to `main` builds a new APK with GitHub Actions.
 Open the **Releases** page on your phone and install `CuttleTube.apk` from the newest build.
 
-Every build is also run on an Android emulator; screenshots and logs land on the `ci-shots` branch.
+`CuttleTube.apk` installs on anything. The others are much smaller and hold only one processor type: `CuttleTube-arm64-v8a.apk`
+suits nearly every phone from the last few years, `CuttleTube-armeabi-v7a.apk` older ones, and `CuttleTube-x86_64.apk` most
+computers running Android, such as with Waydroid.
+
+A build is only released once it has been run on an Android emulator; screenshots and logs land on the `ci-shots` branch.
 
 ## Staying up to date
 
