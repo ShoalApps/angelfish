@@ -16,7 +16,9 @@ import org.junit.Test
 /** Swiping moves to the next Short, whether or not this one plays. */
 class ShortsSwipeTest : TubeTest() {
     private val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
-    private val shorts = listOf("aqz-KE-bpKQ", "jNQXAC9IVRw", "dQw4w9WgXcQ", "9bZkp7q19f0", "kJQP7kiw5Fk").mapIndexed { i, id ->
+    /** Made-up ids, new for each test, so nothing fetched while there was a connection can be reused. */
+    private val shorts = List(5) { i ->
+        val id = "t%05dxxxx%d".format(System.nanoTime() % 100_000, i)
         VideoItem(url = "https://www.youtube.com/watch?v=$id", id = id, title = "Test Short ${i + 1}", channelName = "Test", isShort = true)
     }
 
