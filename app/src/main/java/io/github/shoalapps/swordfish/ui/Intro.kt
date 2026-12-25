@@ -57,13 +57,7 @@ fun IntroOverlay() {
     val time = remember { Animatable(0f) }
     // The same size as on the launch screen (72 units across its 288dp icon), so one becomes the other.
     val unit = with(LocalDensity.current) { 4.dp.toPx() }
-    val fish = remember(unit) {
-        val began = android.os.SystemClock.uptimeMillis()
-        android.util.Log.i("StartTrial", "intro ${began - android.os.Process.getStartUptimeMillis()}")
-        (if (StartupState.trial == "nofish") null else Cuttlefish(unit)).also {
-            android.util.Log.i("StartTrial", "fish took ${android.os.SystemClock.uptimeMillis() - began}")
-        }
-    }
+    val fish = remember(unit) { Cuttlefish(unit) }
     val surface = MaterialTheme.colorScheme.surface
     val primary = MaterialTheme.colorScheme.primary
     val launchScreen = colorResource(R.color.splash_cuttle)
@@ -75,7 +69,7 @@ fun IntroOverlay() {
     }
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
-        if (fish == null) drawRect(surface) else drawOpening(t, fish, surface, lerp(launchScreen, primary, part(t, 0f, 0.3f)))
+        drawOpening(t, fish, surface, lerp(launchScreen, primary, part(t, 0f, 0.3f)))
     }
 }
 

@@ -28,9 +28,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-class TrialActivity : MainActivity()
-
-open class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity() {
     override fun attachBaseContext(base: android.content.Context) { super.attachBaseContext(io.github.shoalapps.swordfish.AppLanguage.wrap(base)) }
     private val playerVm: PlayerViewModel get() = io.github.shoalapps.swordfish.player.PlayerHolder.viewModel
     private val inPip = mutableStateOf(false)
@@ -40,9 +38,6 @@ open class MainActivity : ComponentActivity() {
     private var controller: ListenableFuture<MediaController>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        io.github.shoalapps.swordfish.ui.StartupState.trial = intent.getStringExtra("trial").orEmpty()
-        val began = android.os.SystemClock.uptimeMillis()
-        android.util.Log.i("StartTrial", "activity ${began - android.os.Process.getStartUptimeMillis()}")
         super.onCreate(savedInstanceState)
         // One question at a time: a new install is asked about notifications first, and this next time.
         val ask = WhatsNew.openedBefore(this)

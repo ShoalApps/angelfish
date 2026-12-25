@@ -54,7 +54,6 @@
         android:banner="@drawable/tv_banner">
 
         <!-- TV mode: YouTube's TV app with VacuumTube's modules. Android TV's launcher opens it directly. -->
-        <activity android:name=".TrialActivity" android:exported="true" android:theme="@style/Theme.Trial" />
         <activity
             android:name=".tv.TvActivity"
             android:exported="true"

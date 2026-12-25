@@ -56,11 +56,16 @@ object NetworkInfo {
             msg.contains("age", true) && msg.contains("restrict", true) -> "This video is age-restricted."
             msg.contains("private", true) && msg.contains("video", true) -> "This video is private."
             isUnavailableVideo(e) -> "This video is unavailable. Try opening it on YouTube."
-            msg.contains("unavailable", true) || msg.contains("removed", true) -> "This video isn't available."
+            msg.contains("unavailable", true) || msg.contains("removed", true) || notAvailable.containsMatchIn(msg) -> "This video isn't available."
             msg.contains("members", true) && msg.contains("only", true) -> "This video is for channel members only."
             cause.any { it is IOException } -> "Couldn't reach YouTube. Try again."
             msg.isBlank() -> "Something went wrong. Try again."
-            else -> msg
+            // YouTube's own reason, without the code the extractor wraps it in.
+            else -> wrapped.find(msg)?.groupValues?.get(1) ?: msg
         }
     }
+
+    // With "try again later" YouTube means this connection has asked too often, so its own words are kept.
+    private val notAvailable = Regex("(isn['’]t|is not) available(?!.*try again)", RegexOption.IGNORE_CASE)
+    private val wrapped = Regex("^Got error \\w+: \"(.+)\"$")
 }
