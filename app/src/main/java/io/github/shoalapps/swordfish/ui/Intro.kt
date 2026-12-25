@@ -100,11 +100,12 @@ private fun DrawScope.drawOpening(t: Float, fish: Cuttlefish, surface: Color, co
 
     // The app's background, with a growing scalloped hole that shows Home.
     val open = speedUp(part(t, 0.5f, 1f))
-    fish.background.apply {
-        rewind()
-        fillType = PathFillType.EvenOdd
-        addRect(Rect(Offset.Zero, size))
-        if (open > 0f) {
+    // Until it opens, a plain rectangle: a shape this big is slow to draw in the app's very first frame.
+    if (open == 0f) drawRect(surface) else {
+        fish.background.apply {
+            rewind()
+            fillType = PathFillType.EvenOdd
+            addRect(Rect(Offset.Zero, size))
             val radius = open * hypot(size.width, size.height) * 0.62f
             for (i in 0 until 96) {
                 val a = (i / 96f * 2 * PI).toFloat()
@@ -115,8 +116,8 @@ private fun DrawScope.drawOpening(t: Float, fish: Cuttlefish, surface: Color, co
             }
             close()
         }
+        drawPath(fish.background, surface)
     }
-    drawPath(fish.background, surface)
 
     val ink = part(t, 0.38f, 0.8f)
     if (ink > 0f && ink < 1f) puffs.forEach { (x, y, r) ->

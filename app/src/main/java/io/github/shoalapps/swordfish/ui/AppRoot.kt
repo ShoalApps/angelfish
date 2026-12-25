@@ -183,6 +183,8 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.popExit(): ExitTra
 
 @Composable
 fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, onRouteHandled: () -> Unit = {}) {
+    // Tells Android (and the launch comparison in ci/) when there is something to watch on screen.
+    androidx.activity.compose.ReportDrawnWhen { StartupState.homeReady }
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
