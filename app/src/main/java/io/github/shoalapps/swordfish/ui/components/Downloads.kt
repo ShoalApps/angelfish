@@ -7,13 +7,19 @@ import androidx.compose.material3.*
 import io.github.shoalapps.common.ui.LocalisedText as Text
 import io.github.shoalapps.common.ui.LocalisedIcon as Icon
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DeleteOutline
+import android.text.format.Formatter
+import io.github.shoalapps.swordfish.AppLanguage
+import io.github.shoalapps.swordfish.data.OfflineVideo
+import io.github.shoalapps.swordfish.data.RemovedVideo
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.background
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import coil3.compose.AsyncImage
 import io.github.shoalapps.swordfish.data.DownloadErrors
 import androidx.compose.ui.unit.dp
 import io.github.shoalapps.swordfish.AppGraph
@@ -43,39 +49,113 @@ fun SaveAudioButton(video: VideoItem) {
     if (!video.isLive && entry?.audioOnly != true && entry?.kept != true) OutlinedButton(onClick = { AppGraph.offline.keep(video, audioOnly = true) }) { Text("Save audio") }
 }
 
+/** How many downloads show before "Show all". */
+private const val SHORT_LIST = 5
+
+/** Saved videos, newest first, on the You tab. */
 @Composable
 fun Downloads(onVideo: (VideoItem) -> Unit) {
-    val downloads by AppGraph.offline.videos.collectAsState()
-    val progress by AppGraph.offline.progress.collectAsState()
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        Text("Downloads", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(vertical = 12.dp))
-        Text("Saved videos stay until you remove them. Automatic copies come from your subscriptions and change as they post.", style = MaterialTheme.typography.bodySmall)
-        if (downloads.isEmpty()) Text("Tap Download on a video to keep it offline.", Modifier.padding(vertical = 12.dp))
-        downloads.forEach { entry ->
-            Column(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    AsyncImage(
-                        model = entry.video.thumbnail ?: "https://i.ytimg.com/vi/${entry.video.id}/hqdefault.jpg",
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.width(120.dp).aspectRatio(16f / 9).clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainerHigh).clickable(enabled = entry.complete) { onVideo(entry.video) },
-                    )
-                    Text(entry.video.title.ifBlank { entry.video.id }, localise = false, style = MaterialTheme.typography.titleSmall, maxLines = 3, modifier = Modifier.weight(1f))
+    val offline = AppGraph.offline
+    val downloads by offline.videos.collectAsState()
+    val removed by offline.removed.collectAsState()
+    val progress by offline.progress.collectAsState()
+    var all by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    val sizes = remember(downloads) { downloads.filter { it.complete }.associate { it.video.id to offline.size(it.video.id) } }
+    // A video just removed keeps its place in the list, with a way back.
+    val rows = remember(downloads, removed) {
+        val list: MutableList<Any> = downloads.toMutableList()
+        removed.sortedBy { it.index }.forEach { list.add(it.index.coerceAtMost(list.size), it) }
+        list.asReversed().toList()
+    }
+
+    Column(Modifier.fillMaxWidth()) {
+        Text("Downloads", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp))
+        Text(
+            if (rows.isEmpty()) "Tap Download on a video to keep it offline."
+            else if (sizes.isEmpty()) "Saved videos stay until you remove them. Automatic copies come from your subscriptions and change as they post."
+            else "Using ${Formatter.formatShortFileSize(context, sizes.values.sum())} on this phone",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
+        )
+        (if (all) rows else rows.take(SHORT_LIST)).forEach { row ->
+            when (row) {
+                is OfflineVideo -> key(row.video.id) {
+                    DownloadRow(row, sizes[row.video.id], progress[row.video.id], onPlay = { onVideo(row.video) })
                 }
-                Text(when {
-                    entry.error != null -> DownloadErrors.message(entry.error)
-                    entry.complete -> if (entry.audioOnly) "Audio only - ready offline" else if (entry.kept) "Saved - ready offline" else "Automatic - ready offline"
-                    progress.containsKey(entry.video.id) -> "Downloading ${progress[entry.video.id]}%"
-                    else -> "Queued - waiting for an allowed connection"
-                }, style = MaterialTheme.typography.bodySmall)
-                progress[entry.video.id]?.let { percent -> androidx.compose.material3.LinearWavyProgressIndicator(progress = { percent / 100f }, modifier = Modifier.fillMaxWidth()) }
-                Row {
-                    if (entry.complete) TextButton(onClick = { onVideo(entry.video) }) { Text("Play") }
-                    if (!entry.kept || entry.error != null) TextButton(onClick = { AppGraph.offline.keep(entry.video, entry.audioOnly) }) { Text(if (entry.error != null) "Retry" else "Keep") }
-                    TextButton(onClick = { AppGraph.offline.remove(entry.video.id) }) { Text(if (entry.complete) "Remove" else "Cancel") }
+                is RemovedVideo -> key("removed-" + row.entry.video.id) {
+                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Removed", style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            row.entry.video.title.ifBlank { row.entry.video.id },
+                            localise = false,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                        )
+                        TextButton(onClick = { offline.undoRemove(row) }) { Text("Undo") }
+                    }
                 }
             }
         }
+        if (rows.size > SHORT_LIST) TextButton(onClick = { all = !all }, modifier = Modifier.padding(horizontal = 4.dp)) {
+            Text(if (all) "Show less" else "Show all ${rows.size}")
+        }
+    }
+}
+
+@Composable
+private fun DownloadRow(entry: OfflineVideo, size: Long?, percent: Int?, onPlay: () -> Unit) {
+    val video = entry.video
+    val context = LocalContext.current
+    Column(
+        Modifier.fillMaxWidth().clickable(enabled = entry.complete, onClickLabel = AppLanguage.text("Play"), onClick = onPlay)
+            .padding(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+    ) {
+        Row {
+            Thumbnail(
+                video.copy(thumbnail = video.thumbnail ?: "https://i.ytimg.com/vi/${video.id}/hqdefault.jpg"),
+                null,
+                Modifier.width(132.dp),
+                corner = 8.dp,
+            )
+            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                Text(video.title.ifBlank { video.id }, localise = false, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                val status = when {
+                    entry.error != null -> AppLanguage.text(DownloadErrors.message(entry.error))
+                    entry.complete -> listOfNotNull(
+                        video.channelName.takeIf { it.isNotBlank() },
+                        size?.takeIf { it > 0 }?.let { Formatter.formatShortFileSize(context, it) },
+                        if (entry.audioOnly) AppLanguage.text("Audio only") else null,
+                        if (!entry.kept) AppLanguage.text("Automatic") else null,
+                    ).joinToString(" · ")
+                    percent != null -> AppLanguage.text("Downloading $percent%")
+                    else -> AppLanguage.text("Queued - waiting for an allowed connection")
+                }
+                Text(
+                    status,
+                    localise = false,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (entry.error != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+                if (entry.error != null || !entry.kept) TextButton(
+                    onClick = { AppGraph.offline.keep(video, entry.audioOnly) },
+                    contentPadding = PaddingValues(horizontal = 0.dp),
+                ) { Text(if (entry.error != null) "Retry" else "Keep") }
+            }
+            IconButton(onClick = { AppGraph.offline.remove(video.id) }) {
+                if (entry.complete) Icon(Icons.Rounded.DeleteOutline, "Remove") else Icon(Icons.Rounded.Close, "Cancel")
+            }
+        }
+        if (percent != null && !entry.complete) LinearWavyProgressIndicator(
+            progress = { percent / 100f },
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp, end = 12.dp),
+        )
     }
 }

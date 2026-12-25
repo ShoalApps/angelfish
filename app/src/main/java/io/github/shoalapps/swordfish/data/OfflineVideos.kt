@@ -36,6 +36,9 @@ data class OfflineVideo(
     val audioOnly: Boolean = false,
 )
 
+/** A video just taken off the list, with what it takes to put it back where it was. */
+data class RemovedVideo(val entry: OfflineVideo, val index: Int, val automatic: Boolean)
+
 /** Pure retention rules shared by scheduling and completion, including late worker results. */
 object OfflinePolicy {
     fun recommendations(feed: List<VideoItem>, count: Int, current: String?): List<VideoItem> =
@@ -72,6 +75,9 @@ class OfflineVideos(private val context: Context) {
     private var lastPlan: Set<String> = emptySet()
     private val dismissed = mutableSetOf<String>()
     private val deferredDeletes = mutableSetOf<String>()
+    private val _removed = MutableStateFlow<List<RemovedVideo>>(emptyList())
+    /** Removed in the last few seconds: [undoRemove] can still bring these back. */
+    val removed: StateFlow<List<RemovedVideo>> = _removed
     private var wifiOnly = AppGraph.store.settings.value.downloadWifiOnly
     /** A video is open right now, as opposed to [current], which outlives the app for offline use. */
     @Volatile var isWatching = false
@@ -85,6 +91,16 @@ class OfflineVideos(private val context: Context) {
     private fun audioFile(id: String) = File(root, "$id.m4a")
     private fun found(id: String) = listOf(file(id), audioFile(id)).firstOrNull { it.isFile && it.length() > 0 }
     private fun deleteFiles(id: String) { file(id).delete(); audioFile(id).delete() }
+    /** Where a removed copy waits until it's too late to undo. */
+    private fun binned(id: String) = File(root, "$id$BIN")
+
+    init {
+        // Closed before the time was up: nobody is coming back for these.
+        root.listFiles { f -> f.name.endsWith(BIN) }?.forEach { it.delete() }
+    }
+
+    /** How much room a saved copy takes, or 0 while there isn't one. */
+    fun size(id: String): Long = found(id)?.length() ?: 0
 
     @Synchronized
     fun local(id: String): File? = found(id)?.takeIf { _videos.value.any { it.video.id == id && it.complete } }
@@ -136,15 +152,55 @@ class OfflineVideos(private val context: Context) {
         enqueue(video, automatic = false, audioOnly = audioOnly)
     }
 
-    /** Remove a saved copy or cancel a pending download; current playback stays protected. */
+    /**
+     * Remove a saved copy or cancel a pending download; current playback stays protected. A finished
+     * copy can be brought back with [undoRemove] for a few seconds.
+     */
     @Synchronized
     fun remove(id: String) {
         work.cancelUniqueWork(workName(id))
+        val index = _videos.value.indexOfFirst { it.video.id == id }
+        val undo = _videos.value.getOrNull(index)?.takeIf { it.complete }
+            ?.let { RemovedVideo(it, index, automatic = feed.any { v -> v.id == id }) }
         feed = feed.filterNot { it.id == id }
         prefs.edit().putString("subscription-feed", json.encodeToString(feed)).apply()
         dismissed += id
-        if (current?.id == id) deferredDeletes += id else deleteFiles(id)
+        if (current?.id == id) deferredDeletes += id else {
+            if (undo != null) found(id)?.renameTo(binned(id))
+            deleteFiles(id)
+        }
         save(_videos.value.filterNot { it.video.id == id })
+        if (undo != null) {
+            _removed.value = _removed.value.filterNot { it.entry.video.id == id } + undo
+            AppGraph.scope.launch { delay(UNDO_MS); forget(undo) }
+        }
+    }
+
+    /** Too late to undo: the copy really goes. */
+    @Synchronized
+    internal fun forget(gone: RemovedVideo) {
+        if (_removed.value.none { it === gone }) return
+        _removed.value = _removed.value.filterNot { it === gone }
+        binned(gone.entry.video.id).delete()
+    }
+
+    @Synchronized
+    fun undoRemove(gone: RemovedVideo) {
+        if (_removed.value.none { it === gone }) return
+        val id = gone.entry.video.id
+        // Saved again in the meantime: that copy wins.
+        if (_videos.value.any { it.video.id == id }) return forget(gone)
+        _removed.value = _removed.value.filterNot { it === gone }
+        dismissed.remove(id)
+        deferredDeletes.remove(id)
+        binned(id).takeIf { it.isFile }?.renameTo(if (gone.entry.audioOnly) audioFile(id) else file(id))
+        if (gone.automatic) {
+            feed = listOf(gone.entry.video) + feed
+            prefs.edit().putString("subscription-feed", json.encodeToString(feed)).apply()
+        }
+        save(_videos.value.toMutableList().apply {
+            add(gone.index.coerceIn(0, size), gone.entry.copy(complete = found(id) != null))
+        })
     }
 
     @Synchronized
@@ -231,6 +287,9 @@ class OfflineVideos(private val context: Context) {
 
     companion object {
         const val AUTO_TAG = "automatic-video"
+        /** How long a removed video can be brought back. */
+        const val UNDO_MS = 8_000L
+        private const val BIN = ".removed"
         fun workName(id: String) = "video-$id"
         fun validId(id: String) = id.matches(Regex("[A-Za-z0-9_-]{11}"))
         fun wifi(): Boolean {
