@@ -60,6 +60,11 @@ def app_crashes(logcat):
     return [r for r in reports if f"Process: {PKG}," in r]
 
 
+def app_freezes(logcat):
+    """Android's own record of this app not responding. The emulator's launcher does it too, now and then."""
+    return [l for l in logcat.splitlines() if re.search(rf"ANR in {re.escape(PKG)}\b", l)]
+
+
 def size():
     m = re.search(r"(\d+)x(\d+)", adb("shell wm size"))
     return (int(m.group(1)), int(m.group(2))) if m else (1080, 2400)
@@ -188,6 +193,9 @@ def main():
     adb(f"shell pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     adb("shell settings put system screen_off_timeout 1800000")
     adb("shell svc power stayon true")
+    # The launcher's "isn't responding" box covers this app and takes its taps. Freezes of this app
+    # are read from the log instead.
+    adb("shell settings put global hide_error_dialogs 1")
     adb("logcat -c")
     W, H = size()
     note(f"screen {W}x{H}")
@@ -334,27 +342,27 @@ def main():
         shot("chip_music")
         tap("All", exact=True, wait=8)
 
-    # 10. Search
-    if tap("Search", exact=True, wait=3):
-        adb("shell input text android")
-        adb("shell input keyevent 66")
-        time.sleep(10)
-        shot("search_results")
-        plain = search_lengths()
-        if tap("Filters", exact=True, wait=2):
-            tap("This week", exact=True, wait=1)
-            tap("Over 20 minutes", exact=True, wait=1)
-            shot("search_filters")
-            tap("Show results", exact=True, wait=8)
-            shot("search_filtered")
-            require(alive(), "The app closed while filtering a search")
-            filtered = search_lengths()
-            note(f"[search] lengths before {plain}, over 20 minutes {filtered}")
-            # Only when YouTube answered the plain search: then the filtered one has to work too.
-            if plain:
-                require(filtered and all(s >= 1200 for s in filtered), "Search filters gave the wrong videos")
-        back()
-        back()
+    # 10. Search, opened by its shortcut so that it runs whatever is on screen
+    adb(f"shell am start -a android.intent.action.VIEW -d materialtube://search -n {PKG}/.MainActivity")
+    time.sleep(3)
+    adb("shell input text android")
+    adb("shell input keyevent 66")
+    time.sleep(10)
+    shot("search_results")
+    plain = search_lengths()
+    require(tap("Filters", exact=True, wait=2), "Search results had no Filters button")
+    tap("This week", exact=True, wait=1)
+    tap("Over 20 minutes", exact=True, wait=1)
+    shot("search_filters")
+    tap("Show results", exact=True, wait=10)
+    shot("search_filtered")
+    filtered = search_lengths()
+    note(f"[search] lengths before {plain}, over 20 minutes {filtered}")
+    # Only when YouTube answered the plain search: then the filtered one has to work too.
+    if plain:
+        require(filtered and all(s >= 1200 for s in filtered), "Search filters gave the wrong videos")
+    back()
+    back()
 
     # 11. Dark theme
     adb("shell cmd uimode night yes")
@@ -422,6 +430,8 @@ def main():
     require(not any("E/WM-WorkerWrapper" in l for l in workers), "Saving a video broke instead of failing politely")
     require(alive(), "The app was not running at the end")
     require(not crashes, f"The app crashed {len(crashes)} times")
+    freezes = app_freezes(logcat)
+    require(not freezes, f"The app stopped responding: {freezes[:3]}")
     for crash in crashes:
         note(crash)
 
@@ -437,8 +447,10 @@ def main():
         dismiss_welcome()
         shot("updated_" + os.path.basename(other).removesuffix(".apk"))
         require(alive(), f"{other} was not running after 25 seconds")
-        for crash in app_crashes(adb("logcat -d -v time", timeout=120)):
+        logcat = adb("logcat -d -v time", timeout=120)
+        for crash in app_crashes(logcat):
             require(False, f"{other} crashed\n{crash}")
+        require(not app_freezes(logcat), f"{other} stopped responding")
 
     with open(f"{OUT}/summary.txt", "w") as f:
         f.write("\n".join(log_lines))
