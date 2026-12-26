@@ -124,6 +124,7 @@ fun SettingsScreen(
     var choice by remember { mutableStateOf<Choice?>(null) }
     var clearPositions by remember { mutableStateOf(false) }
     val update: ((Settings) -> Settings) -> Unit = { store.updateSettings(it) }
+    val backup = io.github.shoalapps.swordfish.ui.components.rememberBackup()
     val subscriptionTransfer = io.github.shoalapps.swordfish.ui.components.rememberSubscriptionTransfer()
 
     SettingsScaffold("Settings", onBack) {
@@ -318,6 +319,16 @@ fun SettingsScreen(
         }
 
         group("Data") {
+            row { sh ->
+                Link("Back up to a file", "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads", sh) {
+                    if (!backup.busy) backup.save()
+                }
+            }
+            row { sh ->
+                Link("Restore from a file", "Bring back a CuttleTube backup, here or on a new phone", sh) {
+                    if (!backup.busy) backup.restore()
+                }
+            }
             row { sh -> Link("Clear watch positions", "Remove all saved playback positions on this device", sh) { clearPositions = true } }
         }
 

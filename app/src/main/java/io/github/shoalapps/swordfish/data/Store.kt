@@ -286,7 +286,7 @@ class Store(context: Context) {
     fun addSearch(q: String) {
         val t = q.trim()
         if (t.isEmpty()) return
-        _searches.update { (listOf(t) + it.filterNot { s -> s.equals(t, true) }).take(20) }
+        _searches.update { (listOf(t) + it.filterNot { s -> s.equals(t, true) }).take(Backup.MAX_SEARCHES) }
         save("searches", _searches.value)
     }
 
@@ -392,7 +392,7 @@ class Store(context: Context) {
 
     fun addHistory(item: VideoItem) {
         if (settings.value.pauseHistory) return
-        _history.update { list -> (listOf(item) + list.filterNot { it.id == item.id }).take(300) }
+        _history.update { list -> (listOf(item) + list.filterNot { it.id == item.id }).take(Backup.MAX_HISTORY) }
         save("history", _history.value)
     }
 
@@ -414,6 +414,25 @@ class Store(context: Context) {
     fun setAccount(account: Account?) {
         _account.value = account
         if (account == null) prefs.edit().remove("account").apply() else save("account", account)
+    }
+
+    /** Everything a backup keeps. Not the sign-in, nor the queue, which is only for now. */
+    fun snapshot() = Backup(
+        settings = settings.value, subs = subs.value, groups = subGroups.value, hidden = hiddenChannels.value,
+        playlists = playlists.value, history = history.value, positions = watchPositions.value, searches = searches.value,
+    )
+
+    fun restore(backup: Backup) {
+        val all = backup.addedTo(snapshot()) { java.util.UUID.randomUUID().toString() }
+        all.settings?.let { restored -> updateSettings { restored } }
+        // Signed in, the list is YouTube's, and following someone there is not for a file to do.
+        if (!signedIn) { _subs.value = all.subs; save("subs", all.subs) }
+        _subGroups.value = all.groups; save("subGroups", all.groups)
+        _hiddenChannels.value = all.hidden; save("hiddenChannels", all.hidden)
+        changePlaylists { LocalPlaylists(all.playlists) }
+        _history.value = all.history; save("history", all.history)
+        changeWatchPositions { WatchPositions(all.positions) }
+        _searches.value = all.searches; save("searches", all.searches)
     }
 
     private inline fun <reified T> load(key: String): T? =
