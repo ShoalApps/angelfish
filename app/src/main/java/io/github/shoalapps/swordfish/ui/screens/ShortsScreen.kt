@@ -149,6 +149,19 @@ import org.schabi.newpipe.extractor.stream.StreamInfo
 /** A Short tapped elsewhere (e.g. the Home shelf) that the Shorts tab should open on. */
 object ShortsLaunch {
     @Volatile var start: VideoItem? = null
+    /** What to swipe on to after [start], such as the rest of a channel's Shorts. */
+    @Volatile var then: List<VideoItem> = emptyList()
+
+    /** The feed with [start] and [then] put after the current Short, and where [start] ended up. */
+    internal fun place(feed: List<VideoItem>, currentId: String?, start: VideoItem, then: List<VideoItem>): Pair<List<VideoItem>, Int> {
+        val existing = feed.indexOfFirst { it.id == start.id }
+        if (then.isEmpty() && existing >= 0) return feed to existing
+        val run = (listOf(start) + then).distinctBy { it.id }
+        val ids = run.mapTo(HashSet()) { it.id }
+        val split = feed.indexOfFirst { it.id == currentId }.coerceAtLeast(0) + 1
+        val before = feed.take(split).filter { it.id !in ids }
+        return before + run + feed.drop(split).filter { it.id !in ids } to before.size
+    }
 }
 
 /**
@@ -296,7 +309,7 @@ class ShortsViewModel : ViewModel() {
                 var all = FeedFilter.apply(list)
                 ShortsLaunch.start?.let { launch ->
                     ShortsLaunch.start = null
-                    all = listOf(launch) + all.filter { it.id != launch.id }
+                    all = (listOf(launch) + ShortsLaunch.then + all).distinctBy { it.id }
                 }
                 items = all
                 if (items.isEmpty()) error = "Couldn't find any Shorts right now"
@@ -443,12 +456,8 @@ class ShortsViewModel : ViewModel() {
         val start = ShortsLaunch.start ?: return
         if (items.isEmpty()) return
         ShortsLaunch.start = null
-        val existing = items.indexOfFirst { it.id == start.id }
-        val cur = items.indexOfFirst { it.id == currentId }.coerceAtLeast(0)
-        val target = if (existing >= 0) existing else {
-            items = items.take(cur + 1) + start + items.drop(cur + 1)
-            cur + 1
-        }
+        val (placed, target) = ShortsLaunch.place(items, currentId, start, ShortsLaunch.then)
+        items = placed
         jumpTo = target
     }
 

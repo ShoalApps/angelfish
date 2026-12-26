@@ -2,6 +2,7 @@ package io.github.shoalapps.swordfish.ui
 
 import android.content.Context
 import java.net.URI
+import io.github.shoalapps.swordfish.data.playlistIdOf
 import io.github.shoalapps.swordfish.ui.components.openExternal
 
 /** Keeps YouTube links inside Tube; everything else goes to the browser. */
@@ -28,6 +29,15 @@ object Links {
     }
 
     fun isVideo(url: String) = videoId(url) != null
+
+    fun isChannel(url: String): Boolean {
+        val path = youtubeUri(url)?.path.orEmpty()
+        return path.startsWith("/@") || listOf("/channel/", "/c/", "/user/").any(path::startsWith)
+    }
+
+    /** The id in a link to a playlist's own page. A video playing from a playlist is still a video link. */
+    fun playlistId(url: String): String? =
+        if (youtubeUri(url)?.path?.trimEnd('/') == "/playlist") playlistIdOf(url) else null
 
     private val timeParam = Regex("""[?&#](?:t|start)=([0-9hms]+)""")
 
@@ -57,6 +67,7 @@ object Links {
         seekToMs: (Long) -> Unit,
         openVideo: (url: String, startSec: Long) -> Unit,
         openChannel: (String) -> Unit,
+        openPlaylist: (String) -> Unit,
     ) {
         val full = if (url.startsWith("/")) "https://www.youtube.com$url" else url
         val id = videoId(full)
@@ -65,11 +76,8 @@ object Links {
             if (id == currentVideoId) seekToMs(start * 1000) else openVideo(full, start)
             return
         }
-        val path = youtubeUri(full)?.path.orEmpty()
-        if (path.startsWith("/@") || listOf("/channel/", "/c/", "/user/").any(path::startsWith)) {
-            openChannel(full)
-            return
-        }
+        if (isChannel(full)) return openChannel(full)
+        playlistId(full)?.let { return openPlaylist(it) }
         openExternal(context, full)
     }
 }

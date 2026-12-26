@@ -618,5 +618,13 @@
   "You stay subscribed to its channels.": "Deine Abos dieser Kanäle bleiben bestehen.",
   "Search channels": "Kanäle suchen",
   "Name": "Name",
-  "Delete": "Löschen"
+  "Delete": "Löschen",
+  "Play all": "Alle abspielen",
+  "Shuffle": "Zufallswiedergabe",
+  "Save to this phone": "Auf diesem Handy speichern",
+  "Saved to your playlists": "In deinen Playlists gespeichert",
+  "Add to group": "Zu Gruppe hinzufügen",
+  "Replace queue?": "Warteschlange ersetzen?",
+  "Your queued videos will be replaced by this playlist.": "Diese Playlist ersetzt die Videos in deiner Warteschlange.",
+  "Replace": "Ersetzen"
 }

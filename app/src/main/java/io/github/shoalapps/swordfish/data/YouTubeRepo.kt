@@ -7,6 +7,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
+import org.schabi.newpipe.extractor.InfoItem
 import org.schabi.newpipe.extractor.Page
 import org.schabi.newpipe.extractor.ServiceList
 import org.schabi.newpipe.extractor.channel.ChannelInfo
@@ -14,7 +15,8 @@ import org.schabi.newpipe.extractor.channel.tabs.ChannelTabInfo
 import org.schabi.newpipe.extractor.channel.tabs.ChannelTabs
 import org.schabi.newpipe.extractor.comments.CommentsInfo
 import org.schabi.newpipe.extractor.comments.CommentsInfoItem
-import org.schabi.newpipe.extractor.linkhandler.ListLinkHandler
+import org.schabi.newpipe.extractor.playlist.PlaylistInfo
+import org.schabi.newpipe.extractor.playlist.PlaylistInfoItem
 import org.schabi.newpipe.extractor.search.SearchInfo
 import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
@@ -24,17 +26,7 @@ data class Paged<T>(val items: List<T>, val next: Page?, val total: Int? = null)
 /** The extractor cannot distinguish disabled comments from Restricted Mode. */
 class CommentsUnavailableException : Exception("Comments may be turned off or hidden by Restricted Mode.")
 
-data class ChannelDetails(
-    val url: String,
-    val name: String,
-    val avatar: String?,
-    val banner: String?,
-    val subscribers: Long,
-    val description: String?,
-    val videosTab: ListLinkHandler?,
-)
-
-class YouTubeRepo {
+class YouTubeRepo : ChannelSource {
     private val yt = ServiceList.YouTube
 
     private fun Page?.orNull(): Page? = if (Page.isValid(this)) this else null
@@ -143,7 +135,7 @@ class YouTubeRepo {
         }
     }
 
-    suspend fun channel(url: String): ChannelDetails = withContext(Dispatchers.IO) {
+    override suspend fun channel(url: String): ChannelDetails = withContext(Dispatchers.IO) {
         val info = ChannelInfo.getInfo(yt, url)
         ChannelDetails(
             url = info.url,
@@ -152,26 +144,50 @@ class YouTubeRepo {
             banner = info.banners.bestUrl(),
             subscribers = info.subscriberCount,
             description = info.description,
-            videosTab = info.tabs.firstOrNull { ChannelTabs.VIDEOS in it.contentFilters },
+            tabs = ChannelTab.of(info.tabs),
         )
     }
 
-    suspend fun channelVideos(tab: ListLinkHandler, page: Page? = null): Paged<VideoItem> =
-        withContext(Dispatchers.IO) {
-            if (page == null) {
-                val info = ChannelTabInfo.getInfo(yt, tab)
-                Paged(
-                    info.relatedItems.filterIsInstance<StreamInfoItem>().map { it.toVideo() },
-                    info.nextPage.orNull(),
-                )
-            } else {
-                val more = ChannelTabInfo.getMoreItems(yt, tab, page)
-                Paged(
-                    more.items.filterIsInstance<StreamInfoItem>().map { it.toVideo() },
-                    more.nextPage.orNull(),
-                )
-            }
+    override suspend fun channelTab(channel: ChannelDetails, tab: ChannelTab, page: Page?): ChannelPage = withContext(Dispatchers.IO) {
+        val handler = channel.tabs[tab] ?: return@withContext ChannelPage()
+        val items: List<InfoItem>
+        val next: Page?
+        if (page == null) {
+            val info = ChannelTabInfo.getInfo(yt, handler)
+            items = info.relatedItems
+            next = info.nextPage
+        } else {
+            val more = ChannelTabInfo.getMoreItems(yt, handler, page)
+            items = more.items
+            next = more.nextPage
         }
+        ChannelPage(
+            videos = items.filterIsInstance<StreamInfoItem>().map {
+                if (tab == ChannelTab.SHORTS) it.toShort(channel.name, channel.url, channel.avatar) else it.toVideo()
+            },
+            playlists = items.filterIsInstance<PlaylistInfoItem>().mapNotNull { it.toPlaylist() },
+            next = next.orNull(),
+        )
+    }
+
+    override suspend fun publicPlaylist(id: String, page: Page?): PlaylistPage = withContext(Dispatchers.IO) {
+        val url = "https://www.youtube.com/playlist?list=$id"
+        if (page == null) {
+            val info = PlaylistInfo.getInfo(yt, url)
+            PlaylistPage(info.name.orEmpty(), info.uploaderName.orEmpty(), info.streamCount, info.relatedItems.map { it.toVideo() }, info.nextPage.orNull())
+        } else {
+            val more = PlaylistInfo.getMoreItems(yt, url, page)
+            PlaylistPage("", "", -1, more.items.map { it.toVideo() }, more.nextPage.orNull())
+        }
+    }
+
+    private fun StreamInfoItem.toShort(channelName: String, channelUrl: String, avatar: String?) = toVideo().copy(
+        isShort = true,
+        url = "https://www.youtube.com/shorts/${videoIdOf(url)}",
+        channelName = uploaderName?.takeIf { it.isNotBlank() } ?: channelName,
+        channelUrl = channelUrl,
+        channelAvatar = avatar,
+    )
 
     /** Latest uploads from every subscription, using YouTube's lightweight RSS feeds. */
     suspend fun feed(subs: List<Sub>): List<VideoItem> = coroutineScope {
@@ -272,15 +288,8 @@ class YouTubeRepo {
     suspend fun channelShorts(url: String): List<VideoItem> = withContext(Dispatchers.IO) {
         val info = ChannelInfo.getInfo(yt, url)
         val tab = info.tabs.firstOrNull { ChannelTabs.SHORTS in it.contentFilters } ?: return@withContext emptyList()
-        ChannelTabInfo.getInfo(yt, tab).relatedItems.filterIsInstance<StreamInfoItem>().map {
-            it.toVideo().copy(
-                isShort = true,
-                url = "https://www.youtube.com/shorts/${videoIdOf(it.url)}",
-                channelName = it.uploaderName?.takeIf { n -> n.isNotBlank() } ?: info.name.orEmpty(),
-                channelUrl = info.url,
-                channelAvatar = info.avatars.smallUrl(),
-            )
-        }
+        ChannelTabInfo.getInfo(yt, tab).relatedItems.filterIsInstance<StreamInfoItem>()
+            .map { it.toShort(info.name.orEmpty(), info.url, info.avatars.smallUrl()) }
     }
 
     /**

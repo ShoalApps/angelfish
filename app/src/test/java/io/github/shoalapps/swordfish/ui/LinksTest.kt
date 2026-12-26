@@ -36,4 +36,14 @@ class LinksTest {
         assertFalse(Links.isVideo("https://youtube.com/watch?v=dQw4w9WgXcQextra"))
         assertTrue(Links.isVideo("https://youtu.be/dQw4w9WgXcQ?t=30"))
     }
+
+    @Test fun recognisesChannelAndPlaylistLinks() {
+        assertTrue(Links.isChannel("https://www.youtube.com/@MrBeast?si=abc"))
+        assertTrue(Links.isChannel("https://m.youtube.com/channel/UCX6OQ3DkcsbYNE6H8uQQuVA/videos"))
+        assertFalse(Links.isChannel("https://example.com/@MrBeast"))
+        assertFalse(Links.isChannel("https://www.youtube.com/playlist?list=PLbpi6ZahtOH6Ar"))
+        assertEquals("PLbpi6ZahtOH6Ar", Links.playlistId("https://youtube.com/playlist?list=PLbpi6ZahtOH6Ar&si=x"))
+        assertEquals(null, Links.playlistId("https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLbpi6ZahtOH6Ar"))
+        assertEquals(null, Links.playlistId("https://example.com/playlist?list=PLbpi6ZahtOH6Ar"))
+    }
 }

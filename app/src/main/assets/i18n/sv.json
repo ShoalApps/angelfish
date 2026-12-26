@@ -597,5 +597,13 @@
   "You stay subscribed to its channels.": "Du fortsätter prenumerera på kanalerna.",
   "Search channels": "Sök kanaler",
   "Name": "Namn",
-  "Delete": "Ta bort"
+  "Delete": "Ta bort",
+  "Play all": "Spela alla",
+  "Shuffle": "Blanda",
+  "Save to this phone": "Spara på den här telefonen",
+  "Saved to your playlists": "Sparad bland dina spellistor",
+  "Add to group": "Lägg till i grupp",
+  "Replace queue?": "Ersätta kön?",
+  "Your queued videos will be replaced by this playlist.": "Spellistan ersätter videorna i din kö.",
+  "Replace": "Ersätt"
 }

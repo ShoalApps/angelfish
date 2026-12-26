@@ -86,5 +86,13 @@
   "You stay subscribed to its channels.": "Subskrypcje jej kanałów pozostaną.",
   "Search channels": "Szukaj kanałów",
   "Name": "Nazwa",
-  "Delete": "Usuń"
+  "Delete": "Usuń",
+  "Play all": "Odtwórz wszystko",
+  "Shuffle": "Losowo",
+  "Save to this phone": "Zapisz na tym telefonie",
+  "Saved to your playlists": "Zapisano w Twoich playlistach",
+  "Add to group": "Dodaj do grupy",
+  "Replace queue?": "Zastąpić kolejkę?",
+  "Your queued videos will be replaced by this playlist.": "Ta playlista zastąpi filmy w Twojej kolejce.",
+  "Replace": "Zastąp"
 }

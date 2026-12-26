@@ -205,6 +205,11 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
         when (pendingRoute) {
             "search" -> nav.navigate("search")
             "subs", "shorts", "you", "home" -> goTab(pendingRoute)
+            // Channel and playlist links from other apps.
+            else -> pendingRoute?.takeIf { it.startsWith("channel/") || it.startsWith("public-playlist/") }?.let {
+                if (vm.sheetVisible) vm.collapse()
+                nav.navigate(it)
+            }
         }
         if (pendingRoute != null) onRouteHandled()
     }
@@ -231,10 +236,20 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
         nav.navigate("channel/${Uri.encode(url)}")
     }
     val onHiddenChannels: () -> Unit = { nav.navigate("hidden-channels") }
-    val openShort: (VideoItem) -> Unit = { short ->
+    val openPlaylist: (String) -> Unit = { id ->
+        if (vm.sheetVisible) vm.collapse()
+        nav.navigate("public-playlist/$id")
+    }
+    val openShorts: (VideoItem, List<VideoItem>) -> Unit = { short, then ->
+        io.github.shoalapps.swordfish.ui.screens.ShortsLaunch.then = then
         io.github.shoalapps.swordfish.ui.screens.ShortsLaunch.start = short
         vm.collapse()
         goTab("shorts")
+    }
+    val openShort: (VideoItem) -> Unit = { openShorts(it, emptyList()) }
+    val playList: (List<VideoItem>) -> Unit = { items ->
+        AppGraph.store.replaceQueue(items)
+        items.firstOrNull()?.let { vm.jumpToQueue(it); vm.showSheet(1f) }
     }
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
@@ -326,16 +341,20 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                     }
                     composable("channel/{url}") { e ->
                         val url = Uri.decode(e.arguments?.getString("url").orEmpty())
-                        ChannelScreen(url = url, onBack = { nav.popBackStack() }, onVideo = openVideo)
+                        ChannelScreen(url = url, onBack = { nav.popBackStack() }, onVideo = openVideo, onShorts = openShorts, onPlaylist = openPlaylist)
+                    }
+                    composable("public-playlist/{id}") { e ->
+                        io.github.shoalapps.swordfish.ui.screens.PublicPlaylistScreen(
+                            id = e.arguments?.getString("id").orEmpty(),
+                            onBack = { nav.popBackStack() },
+                            onPlay = playList,
+                        )
                     }
                     composable("local-playlist/{id}") { e ->
                         io.github.shoalapps.swordfish.ui.screens.LocalPlaylistScreen(
                             id = e.arguments?.getString("id").orEmpty(),
                             onBack = { nav.popBackStack() },
-                            onPlay = { items ->
-                                AppGraph.store.replaceQueue(items)
-                                items.firstOrNull()?.let { vm.jumpToQueue(it); vm.showSheet(1f) }
-                            },
+                            onPlay = playList,
                         )
                     }
                     composable("playlist/{id}") { e ->
@@ -376,7 +395,7 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
       }
 
         if (vm.sheetVisible && !inPip && !miniHidden) {
-            PlayerSheet(vm, bottomBarVisible = showBar && !useRail, onChannel = openChannel, startInset = if (useRail) 96.dp else 0.dp)
+            PlayerSheet(vm, bottomBarVisible = showBar && !useRail, onChannel = openChannel, onPlaylist = openPlaylist, startInset = if (useRail) 96.dp else 0.dp)
         }
 
         UpdatePrompt(Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(bottom = if (showBar && !useRail) 80.dp + navInset else navInset + 16.dp))

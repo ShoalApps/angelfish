@@ -611,5 +611,13 @@
   "You stay subscribed to its channels.": "Le iscrizioni ai suoi canali restano.",
   "Search channels": "Cerca canali",
   "Name": "Nome",
-  "Delete": "Elimina"
+  "Delete": "Elimina",
+  "Play all": "Riproduci tutto",
+  "Shuffle": "Casuale",
+  "Save to this phone": "Salva su questo telefono",
+  "Saved to your playlists": "Salvata nelle tue playlist",
+  "Add to group": "Aggiungi a un gruppo",
+  "Replace queue?": "Sostituire la coda?",
+  "Your queued videos will be replaced by this playlist.": "Questa playlist sostituirà i video in coda.",
+  "Replace": "Sostituisci"
 }

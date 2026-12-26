@@ -585,5 +585,13 @@
   "You stay subscribed to its channels.": "Kanallarına aboneliğin devam eder.",
   "Search channels": "Kanal ara",
   "Name": "Ad",
-  "Delete": "Sil"
+  "Delete": "Sil",
+  "Play all": "Tümünü oynat",
+  "Shuffle": "Karıştır",
+  "Save to this phone": "Bu telefona kaydet",
+  "Saved to your playlists": "Oynatma listelerine kaydedildi",
+  "Add to group": "Gruba ekle",
+  "Replace queue?": "Sıra değiştirilsin mi?",
+  "Your queued videos will be replaced by this playlist.": "Bu oynatma listesi, sıradaki videolarının yerini alacak.",
+  "Replace": "Değiştir"
 }

@@ -586,5 +586,13 @@
   "You stay subscribed to its channels.": "Подписки на её каналы сохранятся.",
   "Search channels": "Поиск каналов",
   "Name": "Название",
-  "Delete": "Удалить"
+  "Delete": "Удалить",
+  "Play all": "Воспроизвести все",
+  "Shuffle": "Перемешать",
+  "Save to this phone": "Сохранить на этом телефоне",
+  "Saved to your playlists": "Сохранено в ваших плейлистах",
+  "Add to group": "Добавить в группу",
+  "Replace queue?": "Заменить очередь?",
+  "Your queued videos will be replaced by this playlist.": "Этот плейлист заменит видео в вашей очереди.",
+  "Replace": "Заменить"
 }

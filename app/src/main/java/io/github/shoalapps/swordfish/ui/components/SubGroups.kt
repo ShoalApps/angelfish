@@ -3,6 +3,7 @@
 package io.github.shoalapps.swordfish.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +32,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,9 +45,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.shoalapps.common.ui.LocalisedIcon as Icon
 import io.github.shoalapps.common.ui.LocalisedText as Text
+import io.github.shoalapps.swordfish.AppGraph
 import io.github.shoalapps.swordfish.data.Sub
 import io.github.shoalapps.swordfish.data.SubGroup
 import io.github.shoalapps.swordfish.data.channelKey
+import io.github.shoalapps.swordfish.data.has
 
 /** All, then each group, then what can be done: change the one that's open, or start another. */
 @Composable
@@ -71,14 +77,22 @@ fun SubGroupChips(groups: List<SubGroup>, selected: SubGroup?, onSelect: (SubGro
 
 /** Names a group and chooses its channels. [group] is null for a new one. */
 @Composable
-fun SubGroupEditor(group: SubGroup?, subs: List<Sub>, onDismiss: () -> Unit, onSave: (String, Set<String>) -> Unit, onDelete: () -> Unit) {
+fun SubGroupEditor(
+    group: SubGroup?,
+    subs: List<Sub>,
+    onDismiss: () -> Unit,
+    onSave: (String, Set<String>) -> Unit,
+    onDelete: () -> Unit,
+    /** Channels already ticked in a new group. */
+    startWith: Set<String> = emptySet(),
+) {
     var name by remember { mutableStateOf(group?.name.orEmpty()) }
-    var channels by remember { mutableStateOf(group?.channels.orEmpty()) }
+    var channels by remember { mutableStateOf(group?.channels ?: startWith) }
     var query by remember { mutableStateOf("") }
     var deleting by remember { mutableStateOf(false) }
     // Members first when the sheet opens; they stay put while you tick others.
     val ordered = remember(subs) {
-        val inside = group?.channels.orEmpty()
+        val inside = group?.channels ?: startWith
         subs.sortedWith(compareBy({ channelKey(it.url) !in inside }, { it.name.lowercase() }))
     }
     if (deleting) AlertDialog(
@@ -116,6 +130,46 @@ fun SubGroupEditor(group: SubGroup?, subs: List<Sub>, onDismiss: () -> Unit, onS
                 if (group != null) TextButton(onClick = { deleting = true }) { Text("Delete") }
                 Button(onClick = { onSave(name.trim(), channels) }, enabled = name.isNotBlank() && channels.isNotEmpty()) { Text("Save") }
             }
+        }
+    }
+}
+
+/** Puts one channel in groups, or takes it out. Only for channels you're subscribed to, as groups are made of those. */
+@Composable
+fun ChannelGroups(channel: Sub) {
+    val subs by AppGraph.store.subs.collectAsState()
+    val groups by AppGraph.store.subGroups.collectAsState()
+    val key = channelKey(channel.url) ?: return
+    if (subs.none { it.url == channel.url }) return
+    var open by remember { mutableStateOf(false) }
+    var creating by remember { mutableStateOf(false) }
+    if (creating) SubGroupEditor(
+        null,
+        subs,
+        onDismiss = { creating = false },
+        onSave = { name, channels ->
+            AppGraph.store.saveSubGroup(SubGroup(java.util.UUID.randomUUID().toString(), name, channels))
+            creating = false
+        },
+        onDelete = {},
+        startWith = setOf(key),
+    )
+    Box(Modifier.padding(start = 8.dp)) {
+        AssistChip({ if (groups.isEmpty()) creating = true else open = true }, { Text("Add to group") }, leadingIcon = { Icon(Icons.Rounded.Add, null, Modifier.size(18.dp)) })
+        DropdownMenu(open, { open = false }) {
+            groups.forEach { g ->
+                val inside = g.has(channel.url)
+                DropdownMenuItem(
+                    text = { Text(g.name, localise = false) },
+                    leadingIcon = { Checkbox(inside, onCheckedChange = null) },
+                    onClick = { AppGraph.store.saveSubGroup(g.copy(channels = if (inside) g.channels - key else g.channels + key)) },
+                )
+            }
+            DropdownMenuItem(
+                text = { Text("New group") },
+                leadingIcon = { Icon(Icons.Rounded.Add, null) },
+                onClick = { open = false; creating = true },
+            )
         }
     }
 }
