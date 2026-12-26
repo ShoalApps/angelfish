@@ -220,6 +220,8 @@ import io.github.shoalapps.swordfish.ui.components.staggeredReveal
 import io.github.shoalapps.swordfish.ui.components.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -242,7 +244,8 @@ private fun CarryOnWhenOnline(vm: PlayerViewModel) {
                     // Android can announce a connection a moment before it can be used.
                     var tries = 0
                     while (NetworkInfo.offline() && tries++ < 10) delay(300)
-                    vm.connectionBack(watching)
+                    // The news arrives on Android's own thread; the player belongs to the main one.
+                    withContext(Dispatchers.Main) { vm.connectionBack(watching) }
                 }
                 watching = true
             }
