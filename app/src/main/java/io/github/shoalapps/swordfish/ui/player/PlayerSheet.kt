@@ -263,6 +263,7 @@ fun PlayerSheet(
     startInset: androidx.compose.ui.unit.Dp = 0.dp,
 ) {
     CarryOnWhenOnline(vm)
+    BreakReminder(vm)
     ResumeSnackbar(vm)
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()

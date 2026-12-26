@@ -27,6 +27,7 @@ import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.HourglassBottom
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -883,6 +884,7 @@ fun YouScreen(
     onAbout: () -> Unit,
     onLocalPlaylist: (String) -> Unit = {},
     onMoments: () -> Unit = {},
+    onWatchTime: () -> Unit = {},
     onHistory: () -> Unit = {},
     vm: YouViewModel = viewModel(),
 ) {
@@ -980,6 +982,13 @@ fun YouScreen(
                     leadingContent = { Icon(Icons.Rounded.BookmarkBorder, null) },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.padding(top = 12.dp).clickable(onClick = onMoments),
+                )
+                ListItem(
+                    headlineContent = { Text("Time watched") },
+                    supportingContent = { Text("Your week, and reminders to take a break") },
+                    leadingContent = { Icon(Icons.Rounded.HourglassBottom, null) },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.clickable(onClick = onWatchTime),
                 )
             }
             item(key = "local-pl-head") { SectionHeader("Playlists", "New playlist") { newPlaylist = true } }

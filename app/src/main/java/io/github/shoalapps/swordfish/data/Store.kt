@@ -76,6 +76,8 @@ data class Settings(
     val doubleTapSeconds: Int = 10,
     /** Brightness and volume by swiping in full screen. Off, a swipe down leaves full screen. */
     val swipeGestures: Boolean = false,
+    /** Suggests a break after this many minutes in a row; 0 never does. */
+    val breakMinutes: Int = 0,
     /** Plays past the pauses in speech. */
     val skipSilence: Boolean = false,
     /** A place in [io.github.shoalapps.swordfish.player.Sound.BOOSTS]. */
@@ -192,6 +194,19 @@ class Store(context: Context) {
     private val watchPrefs = context.getSharedPreferences("watch-positions", Context.MODE_PRIVATE)
     private val _watchPositions = MutableStateFlow(WatchPositions.decode(watchPrefs.getString("positions", null)).entries)
     val watchPositions: StateFlow<List<WatchPosition>> = _watchPositions
+
+    private val _watchTime = MutableStateFlow<WatchTime>(
+        watchPrefs.getString("time", null)?.let { runCatching { json.decodeFromString<Map<String, Long>>(it) }.getOrNull() } ?: emptyMap(),
+    )
+    val watchTime: StateFlow<WatchTime> = _watchTime
+
+    fun addWatchTime(ms: Long) = changeWatchTime { it.adding(ms, java.time.LocalDate.now()) }
+    fun clearWatchTime() = changeWatchTime { emptyMap() }
+
+    private fun changeWatchTime(change: (WatchTime) -> WatchTime) {
+        _watchTime.update(change)
+        watchPrefs.edit().putString("time", json.encodeToString(_watchTime.value)).apply()
+    }
 
     // One writer preserves ordering (in particular clear/remove after a periodic save).
     // Encoding and synchronous durability both happen on IO, never the player/UI thread.
@@ -412,6 +427,7 @@ class Store(context: Context) {
         val today = java.time.LocalDate.now().toString()
         val base = shortsMsToday()
         prefs.edit().putString("shortsDay", today).putLong("shortsMs", base + ms).apply()
+        addWatchTime(ms)
     }
 
     /** When the app last asked GitHub for a newer release (epoch millis). */

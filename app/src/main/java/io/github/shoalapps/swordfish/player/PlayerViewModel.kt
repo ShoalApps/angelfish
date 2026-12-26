@@ -348,9 +348,42 @@ class PlayerViewModel : ViewModel() {
             while (true) {
                 // Nothing to track while no video is open (but keep skipping while it plays in the background).
                 if (sheetVisible || player.playWhenReady) tick()
+                countTime(player.isPlaying)
                 delay(200)
             }
         }
+    }
+
+    /** Minutes in a row that you asked to be stopped after, once you've watched them. */
+    var breakAfter by mutableStateOf<Int?>(null)
+        private set
+    private val sitting = io.github.shoalapps.swordfish.data.Sitting()
+    private var countedAtMs = 0L
+    private var uncountedMs = 0L
+
+    /** Real time spent watching, whatever the speed. Saved every ten seconds, and when the video stops. */
+    private fun countTime(playing: Boolean) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        // A longer gap means the phone slept or the app was stuck, not that you watched.
+        val passed = (now - countedAtMs).coerceIn(0, 1_000)
+        countedAtMs = now
+        if (playing) {
+            uncountedMs += passed
+            val limit = store.settings.value.breakMinutes
+            if (sitting.watched(passed, now, limit)) remindOfBreak(limit)
+        }
+        if (uncountedMs >= 10_000 || (!playing && uncountedMs > 0)) {
+            store.addWatchTime(uncountedMs)
+            uncountedMs = 0
+        }
+    }
+
+    internal fun remindOfBreak(minutes: Int) { breakAfter = minutes }
+
+    fun endBreakReminder(keepWatching: Boolean) {
+        breakAfter = null
+        sitting.restart()
+        if (keepWatching) player.play()
     }
 
     private fun tick() {
@@ -1100,6 +1133,7 @@ class PlayerViewModel : ViewModel() {
         current = null
         waitingSinceMs = 0
         repeat = SectionRepeat()
+        breakAfter = null
         store.queueCurrent(null)
         AppGraph.offline.watching(null)
         info = null

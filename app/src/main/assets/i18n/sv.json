@@ -652,5 +652,13 @@
   "Plays past the pauses. Good for talks and podcasts, less so for music.": "Hoppar över pauser. Bra för föredrag och poddar, mindre bra för musik.",
   "Boost quiet videos": "Förstärk tysta videor",
   "Louder": "Högre",
-  "Much louder": "Mycket högre"
+  "Much louder": "Mycket högre",
+  "Time watched": "Tittartid",
+  "Your week, and reminders to take a break": "Din vecka och påminnelser om paus",
+  "Daily average, last 7 days": "Snitt per dag, senaste 7 dagarna",
+  "Only these totals are kept, and only on this phone.": "Bara de här summorna sparas, och bara på den här telefonen.",
+  "Remind me to take a break after": "Påminn mig om en paus efter",
+  "Take a break": "Ta en paus",
+  "Keep watching": "Fortsätt titta",
+  "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "Du har tittat i {0} minuter i sträck. Sträck på dig, drick lite vatten eller titta ut genom fönstret."
 }

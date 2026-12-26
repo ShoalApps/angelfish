@@ -294,5 +294,13 @@
   "Plays past the pauses. Good for talks and podcasts, less so for music.": "Pomija przerwy. Dobre do wykładów i podcastów, gorsze do muzyki.",
   "Boost quiet videos": "Wzmocnij ciche filmy",
   "Louder": "Głośniej",
-  "Much louder": "Dużo głośniej"
+  "Much louder": "Dużo głośniej",
+  "Time watched": "Czas oglądania",
+  "Your week, and reminders to take a break": "Twój tydzień i przypomnienia o przerwie",
+  "Daily average, last 7 days": "Średnia dzienna, ostatnie 7 dni",
+  "Only these totals are kept, and only on this phone.": "Zapisywane są tylko te sumy i tylko na tym telefonie.",
+  "Remind me to take a break after": "Przypomnij o przerwie po",
+  "Take a break": "Zrób przerwę",
+  "Keep watching": "Oglądaj dalej",
+  "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "Oglądasz bez przerwy od {0} minut. Rozciągnij się, napij się wody albo wyjrzyj przez okno."
 }
