@@ -620,5 +620,11 @@
   "Always for {0}": "Всегда для {0}",
   "Zoom to fill screen": "Увеличить на весь экран",
   "Zoomed to fill": "Увеличено на весь экран",
-  "Original size": "Исходный размер"
+  "Original size": "Исходный размер",
+  "Show captions whenever a video has them": "Показывать субтитры, если они есть у видео",
+  "Caption size": "Размер субтитров",
+  "Text size": "Размер текста",
+  "Small": "Мелкий",
+  "Large": "Крупный",
+  "Very large": "Очень крупный"
 }

@@ -702,12 +702,15 @@ fun VideoSurface(vm: PlayerViewModel, modifier: Modifier = Modifier, zoom: () ->
         } }
         // Captions, YouTube style: white text on a dark box near the bottom.
         val caption = vm.captionText
-        if (caption != null && vm.captionTrack != null) {
-            Text(
+        if (caption != null && vm.captionTrack != null) BoxWithConstraints(Modifier.fillMaxSize()) {
+            val chosen = AppGraph.store.settings.collectAsState().value.captionSize
+            val size = io.github.shoalapps.swordfish.player.Captions.textSize(maxWidth.value, chosen)
+            if (size != null) Text(
                 caption,
+                localise = false,
                 color = Color.White,
-                fontSize = 15.sp,
-                lineHeight = 20.sp,
+                fontSize = size.sp,
+                lineHeight = (size * 1.33f).sp,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -944,7 +947,7 @@ fun PlayerControls(
                             modifier = Modifier.weight(1f),
                         )
                         IconButton(onClick = {
-                            vm.selectCaptions(if (vm.captionTrack == null) vm.captionTracks.firstOrNull() else null)
+                            vm.toggleCaptions()
                             poke++
                         }, enabled = vm.captionTracks.isNotEmpty()) {
                             Icon(
@@ -1272,6 +1275,23 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
                         PickRow("Off", vm.captionTrack == null) { vm.selectCaptions(null); onDismiss() }
                         vm.captionTracks.forEach { t ->
                             PickRow(t.label, vm.captionTrack == t) { vm.selectCaptions(t); onDismiss() }
+                        }
+                        Text(
+                            "Text size",
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.padding(start = 16.dp, top = 12.dp),
+                        )
+                        androidx.compose.foundation.layout.FlowRow(
+                            Modifier.padding(horizontal = 16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            io.github.shoalapps.swordfish.player.Captions.SIZES.forEachIndexed { i, (name, _) ->
+                                androidx.compose.material3.FilterChip(
+                                    selected = settings.captionSize == i,
+                                    onClick = { AppGraph.store.updateSettings { it.copy(captionSize = i) } },
+                                    label = { Text(name) },
+                                )
+                            }
                         }
                     }
                     "sleep" -> {

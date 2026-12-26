@@ -596,5 +596,11 @@
   "Always for {0}": "{0} では常にこの速度",
   "Zoom to fill screen": "画面全体に拡大",
   "Zoomed to fill": "画面全体に拡大しました",
-  "Original size": "元のサイズ"
+  "Original size": "元のサイズ",
+  "Show captions whenever a video has them": "動画に字幕があれば表示する",
+  "Caption size": "字幕のサイズ",
+  "Text size": "文字サイズ",
+  "Small": "小",
+  "Large": "大",
+  "Very large": "特大"
 }

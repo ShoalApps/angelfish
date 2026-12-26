@@ -587,5 +587,11 @@
   "Always for {0}": "{0}에 항상 적용",
   "Zoom to fill screen": "화면에 꽉 차게 확대",
   "Zoomed to fill": "화면에 꽉 차게 확대됨",
-  "Original size": "원본 크기"
+  "Original size": "원본 크기",
+  "Show captions whenever a video has them": "동영상에 자막이 있으면 표시",
+  "Caption size": "자막 크기",
+  "Text size": "글자 크기",
+  "Small": "작게",
+  "Large": "크게",
+  "Very large": "아주 크게"
 }

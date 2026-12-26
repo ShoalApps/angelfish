@@ -599,5 +599,11 @@
   "Always for {0}": "Sempre para {0}",
   "Zoom to fill screen": "Ampliar para preencher a tela",
   "Zoomed to fill": "Ampliado para preencher",
-  "Original size": "Tamanho original"
+  "Original size": "Tamanho original",
+  "Show captions whenever a video has them": "Mostrar legendas sempre que um vídeo tiver",
+  "Caption size": "Tamanho das legendas",
+  "Text size": "Tamanho do texto",
+  "Small": "Pequeno",
+  "Large": "Grande",
+  "Very large": "Muito grande"
 }

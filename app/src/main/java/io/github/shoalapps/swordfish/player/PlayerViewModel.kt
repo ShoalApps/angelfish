@@ -776,7 +776,7 @@ class PlayerViewModel : ViewModel() {
                 else play(i, startMs)
                 skipFailed = queuedPlayback && error != null
                 pendingStartMs = 0
-                captionTracks = Captions.tracks(i)
+                offerCaptions(Captions.tracks(i))
                 chapters = Chapters.of(i)
                 seekFrames = if (video.isLive) null else SeekFrames.of(i, io.github.shoalapps.swordfish.data.NetworkPolicy.metered())
             } catch (e: CancellationException) {
@@ -969,12 +969,30 @@ class PlayerViewModel : ViewModel() {
         player.playWhenReady = keepPlaying
     }
 
+    /** The captions a new video has. They show straight away if you had them on. */
+    internal fun offerCaptions(tracks: List<CaptionTrack>) {
+        captionTracks = tracks
+        if (store.settings.value.captionsOn) showCaptions(Captions.choose(tracks, store.settings.value.captionLanguage))
+    }
+
+    fun toggleCaptions() =
+        selectCaptions(if (captionTrack == null) Captions.choose(captionTracks, store.settings.value.captionLanguage) else null)
+
+    /** Your choice, which the next videos follow too. */
     fun selectCaptions(track: CaptionTrack?) {
+        store.updateSettings { it.copy(captionsOn = track != null, captionLanguage = track?.language ?: it.captionLanguage) }
+        showCaptions(track)
+    }
+
+    private fun showCaptions(track: CaptionTrack?) {
         captionTrack = track
         cues = emptyList()
         captionText = null
         if (track == null) return
-        viewModelScope.launch { cues = runCatching { Captions.load(track) }.getOrDefault(emptyList()) }
+        viewModelScope.launch {
+            val loaded = runCatching { Captions.load(track) }.getOrDefault(emptyList())
+            if (captionTrack == track) cues = loaded
+        }
     }
 
     fun setSleepTimer(minutes: Int) {

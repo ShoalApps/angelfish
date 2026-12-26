@@ -410,6 +410,15 @@ fun DeveloperSettingsScreen(onBack: () -> Unit) {
                     }
                 }
             }
+            row { sh -> Toggle("Captions", "Show captions whenever a video has them", s.captionsOn, sh) { v -> update { it.copy(captionsOn = v) } } }
+            row { sh ->
+                val sizes = io.github.shoalapps.swordfish.player.Captions.SIZES.map { it.first }
+                Link("Caption size", sizes.getOrElse(s.captionSize) { sizes[1] }, sh) {
+                    choice = Choice("Caption size", sizes.mapIndexed { i, name -> name to i.toString() }, s.captionSize.toString()) { v ->
+                        update { it.copy(captionSize = v.toInt()) }
+                    }
+                }
+            }
             row { sh -> Toggle("Swipe controls", "Swipe up/down in full screen: left for brightness, right for volume", s.swipeGestures, sh) { v -> update { it.copy(swipeGestures = v) } } }
             row { sh -> Toggle("Loop videos", "Replay instead of ending", s.loopVideo, sh) { v -> update { it.copy(loopVideo = v) } } }
         }

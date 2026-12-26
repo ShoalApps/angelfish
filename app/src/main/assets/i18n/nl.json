@@ -654,5 +654,11 @@
   "Always for {0}": "Altijd voor {0}",
   "Zoom to fill screen": "Inzoomen tot schermvullend",
   "Zoomed to fill": "Schermvullend ingezoomd",
-  "Original size": "Oorspronkelijke grootte"
+  "Original size": "Oorspronkelijke grootte",
+  "Show captions whenever a video has them": "Ondertiteling tonen als een video die heeft",
+  "Caption size": "Grootte van ondertiteling",
+  "Text size": "Tekstgrootte",
+  "Small": "Klein",
+  "Large": "Groot",
+  "Very large": "Zeer groot"
 }

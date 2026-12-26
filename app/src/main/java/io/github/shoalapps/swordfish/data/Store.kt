@@ -76,6 +76,11 @@ data class Settings(
     val doubleTapSeconds: Int = 10,
     /** Brightness and volume by swiping in full screen. Off, a swipe down leaves full screen. */
     val swipeGestures: Boolean = false,
+    /** Captions stay on from one video to the next, in this language when a video has it. */
+    val captionsOn: Boolean = false,
+    val captionLanguage: String = "",
+    /** A place in [io.github.shoalapps.swordfish.player.Captions.SIZES]. */
+    val captionSize: Int = 1,
     val loopVideo: Boolean = false,
     /** In full screen, crop the video a little instead of showing black bars. Pinching changes it. */
     val fillScreen: Boolean = false,
