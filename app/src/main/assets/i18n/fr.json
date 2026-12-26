@@ -691,5 +691,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Choisissez Ajouter à la file d'attente dans le menu d'une vidéo : elle sera lue après celle-ci.",
   "Move up": "Monter",
   "Move down": "Descendre",
-  "Drag to reorder": "Faire glisser pour réorganiser"
+  "Drag to reorder": "Faire glisser pour réorganiser",
+  "Remove from playlist": "Retirer de la playlist",
+  "Removed from playlist": "Retirée de la playlist"
 }

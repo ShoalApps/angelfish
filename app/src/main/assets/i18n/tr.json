@@ -673,5 +673,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Bir videonun menüsünden Sıraya ekle'yi seç, bundan sonra oynatılsın.",
   "Move up": "Yukarı taşı",
   "Move down": "Aşağı taşı",
-  "Drag to reorder": "Sıralamak için sürükle"
+  "Drag to reorder": "Sıralamak için sürükle",
+  "Remove from playlist": "Oynatma listesinden kaldır",
+  "Removed from playlist": "Oynatma listesinden kaldırıldı"
 }

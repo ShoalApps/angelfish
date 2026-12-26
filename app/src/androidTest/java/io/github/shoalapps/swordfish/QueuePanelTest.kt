@@ -10,11 +10,13 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.shoalapps.swordfish.data.VideoItem
 import io.github.shoalapps.swordfish.ui.player.QueuePanel
+import io.github.shoalapps.swordfish.ui.screens.LocalPlaylistScreen
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -44,7 +46,7 @@ class QueuePanelTest {
 
     private fun drag(row: Int, downBy: Int) {
         val step = with(compose.density) { 76.dp.toPx() } * downBy / 10
-        compose.onAllNodesWithTag("queueHandle", useUnmergedTree = true)[row].performTouchInput {
+        compose.onAllNodesWithTag("dragHandle", useUnmergedTree = true)[row].performTouchInput {
             down(center)
             // The first bit only tells the app that this is a drag.
             moveBy(Offset(0f, viewConfiguration.touchSlop * if (downBy > 0) 1 else -1))
@@ -70,6 +72,23 @@ class QueuePanelTest {
         assertEquals(listOf("0", "2"), ids)
         compose.onNodeWithText("Undo").performClick()
         assertEquals(listOf("0", "1", "2"), ids)
+    }
+
+    @Test fun playlistsAreOrderedTheSameWay() {
+        val id = store.createPlaylist("Rivers")!!
+        repeat(3) { store.addToPlaylist(id, video("$it")) }
+        fun listed() = store.playlists.value.single().items.map { it.id }
+        compose.setContent { MaterialTheme { LocalPlaylistScreen(id, {}, {}) } }
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Video 0").fetchSemanticsNodes().isNotEmpty() }
+        drag(row = 0, downBy = 1)
+        assertEquals(listOf("1", "0", "2"), listed())
+        compose.onAllNodesWithContentDescription("More")[0].performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Remove from playlist").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Remove from playlist").performScrollTo().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Undo").fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(listOf("0", "2"), listed())
+        compose.onNodeWithText("Undo").performClick()
+        compose.waitUntil(10_000) { listed() == listOf("1", "0", "2") }
     }
 
     @Test fun theQueueCanBecomeAPlaylist() {

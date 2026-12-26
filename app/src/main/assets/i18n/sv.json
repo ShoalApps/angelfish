@@ -684,5 +684,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Välj Lägg till i kön i en videos meny, så spelas den efter den här.",
   "Move up": "Flytta upp",
   "Move down": "Flytta ner",
-  "Drag to reorder": "Dra för att ändra ordning"
+  "Drag to reorder": "Dra för att ändra ordning",
+  "Remove from playlist": "Ta bort från spellistan",
+  "Removed from playlist": "Borttagen från spellistan"
 }

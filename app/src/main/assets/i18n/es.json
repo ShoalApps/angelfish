@@ -700,5 +700,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Elige Añadir a la cola en el menú de un vídeo y se reproducirá después de este.",
   "Move up": "Subir",
   "Move down": "Bajar",
-  "Drag to reorder": "Arrastra para reordenar"
+  "Drag to reorder": "Arrastra para reordenar",
+  "Remove from playlist": "Quitar de la lista",
+  "Removed from playlist": "Quitado de la lista"
 }

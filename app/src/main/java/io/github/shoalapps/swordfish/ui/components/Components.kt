@@ -331,9 +331,9 @@ fun rememberChannelAvatar(channelUrl: String?): String? {
     return url
 }
 
-/** The ⋮ menu on every video. [onRemove] adds "Remove from history" on the history screen, [onNotInterested] is for suggestions. */
+/** The ⋮ menu on every video. [onRemove] adds [removeLabel], [onNotInterested] is for suggestions. */
 @Composable
-fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> Unit)? = null, tint: Color = Color.Unspecified, onNotInterested: (() -> Unit)? = null) {
+fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> Unit)? = null, tint: Color = Color.Unspecified, onNotInterested: (() -> Unit)? = null, removeLabel: String = "Remove from history") {
     var showPlaylist by remember { mutableStateOf(false) }
     if (showPlaylist) AddToPlaylistDialog(item) { showPlaylist = false }
     val context = LocalContext.current
@@ -393,7 +393,7 @@ fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> 
             }
             if (onRemove != null) {
                 DropdownMenuItem(
-                    text = { Text("Remove from history") },
+                    text = { Text(removeLabel) },
                     leadingIcon = { Icon(Icons.Rounded.Close, null) },
                     onClick = { open = false; onRemove() },
                 )

@@ -5,23 +5,22 @@ package io.github.shoalapps.swordfish.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import io.github.shoalapps.swordfish.AppGraph
+import io.github.shoalapps.swordfish.AppLanguage
 import io.github.shoalapps.common.ui.LocalisedIcon as Icon
 import io.github.shoalapps.common.ui.LocalisedText as Text
 import io.github.shoalapps.swordfish.data.VideoItem
 import io.github.shoalapps.swordfish.ui.components.*
+import kotlinx.coroutines.launch
 
 @Composable
 fun LocalPlaylistScreen(id: String, onBack: () -> Unit, onPlay: (List<VideoItem>) -> Unit) {
@@ -30,6 +29,12 @@ fun LocalPlaylistScreen(id: String, onBack: () -> Unit, onPlay: (List<VideoItem>
     val playlist = playlists.firstOrNull { it.id == id }
     val context = LocalContext.current
     val transfer = rememberPlaylistTransfer()
+    val list = rememberLazyListState()
+    val order = rememberDragOrder(list, playlist?.items.orEmpty()) { AppGraph.store.reorderPlaylist(id, it) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val removedText = AppLanguage.text("Removed from playlist")
+    val undoText = AppLanguage.text("Undo")
     var rename by remember { mutableStateOf(false) }
     var delete by remember { mutableStateOf(false) }
     var pending by remember { mutableStateOf<List<VideoItem>?>(null) }
@@ -59,6 +64,7 @@ fun LocalPlaylistScreen(id: String, onBack: () -> Unit, onPlay: (List<VideoItem>
     }
     Scaffold(
         contentWindowInsets = WindowInsets(0),
+        snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = LocalBottomPadding.current)) },
         topBar = {
             TopAppBar(
                 title = { Text(playlist?.name ?: "Playlist", localise = playlist == null) },
@@ -66,7 +72,7 @@ fun LocalPlaylistScreen(id: String, onBack: () -> Unit, onPlay: (List<VideoItem>
             )
         },
     ) { pad ->
-        LazyColumn(Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()),
+        LazyColumn(Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()), state = list,
             contentPadding = listPadding(LocalBottomPadding.current)) {
             if (playlist == null) item { Text("Playlist not found", modifier = Modifier.padding(16.dp)) }
             else {
@@ -88,21 +94,20 @@ fun LocalPlaylistScreen(id: String, onBack: () -> Unit, onPlay: (List<VideoItem>
                 if (playlist.items.isEmpty()) item {
                     Text("Use Add to playlist on a video to save it here.", modifier = Modifier.padding(16.dp))
                 }
-                itemsIndexed(playlist.items, key = { _, video -> video.id }) { index, video ->
-                    Column(Modifier.animateItem()) {
-                        VideoRow(video, { play(playlist.items.drop(index)) })
-                        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End,
-                            verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = { AppGraph.store.moveInPlaylist(id, video.id, -1) }, enabled = index > 0) {
-                                Icon(Icons.Rounded.ArrowUpward, "Move up")
+                items(order.items, key = { it.id }) { video ->
+                    DragRow(
+                        order, video,
+                        onClick = { play(playlist.items.dropWhile { it.id != video.id }) },
+                        onMove = { AppGraph.store.moveInPlaylist(id, video.id, it) },
+                    ) {
+                        VideoMenu(video, null, removeLabel = "Remove from playlist", onRemove = {
+                            val index = playlist.items.indexOfFirst { it.id == video.id }
+                            AppGraph.store.removeFromPlaylist(id, video.id)
+                            scope.launch {
+                                val answer = snackbar.showSnackbar(removedText, undoText, duration = SnackbarDuration.Short)
+                                if (answer == SnackbarResult.ActionPerformed) AppGraph.store.putBackInPlaylist(id, video, index)
                             }
-                            IconButton(onClick = { AppGraph.store.moveInPlaylist(id, video.id, 1) }, enabled = index < playlist.items.lastIndex) {
-                                Icon(Icons.Rounded.ArrowDownward, "Move down")
-                            }
-                            IconButton(onClick = { AppGraph.store.removeFromPlaylist(id, video.id) }) {
-                                Icon(Icons.Rounded.Close, "Remove from playlist")
-                            }
-                        }
+                        })
                     }
                 }
             }

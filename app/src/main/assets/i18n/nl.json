@@ -698,5 +698,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Kies Aan wachtrij toevoegen in het menu van een video, dan wordt die hierna afgespeeld.",
   "Move up": "Omhoog",
   "Move down": "Omlaag",
-  "Drag to reorder": "Sleep om de volgorde te wijzigen"
+  "Drag to reorder": "Sleep om de volgorde te wijzigen",
+  "Remove from playlist": "Uit playlist verwijderen",
+  "Removed from playlist": "Uit playlist verwijderd"
 }

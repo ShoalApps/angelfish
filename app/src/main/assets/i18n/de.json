@@ -702,5 +702,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Wähle im Menü eines Videos „Zur Warteschlange hinzufügen“, dann läuft es nach diesem.",
   "Move up": "Nach oben",
   "Move down": "Nach unten",
-  "Drag to reorder": "Zum Sortieren ziehen"
+  "Drag to reorder": "Zum Sortieren ziehen",
+  "Remove from playlist": "Aus der Playlist entfernen",
+  "Removed from playlist": "Aus der Playlist entfernt"
 }

@@ -640,5 +640,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "動画のメニューで「キューに追加」を選ぶと、この動画の後に再生されます。",
   "Move up": "上へ移動",
   "Move down": "下へ移動",
-  "Drag to reorder": "ドラッグして並べ替え"
+  "Drag to reorder": "ドラッグして並べ替え",
+  "Remove from playlist": "再生リストから削除",
+  "Removed from playlist": "再生リストから削除しました"
 }
