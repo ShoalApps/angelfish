@@ -1,5 +1,9 @@
 [
   {
+    "title": "The player follows your finger",
+    "body": "A short swipe now shrinks or opens the player even if your finger slows before it lifts. Thank you to the person who tested it again."
+  },
+  {
     "title": "A speed for each channel",
     "body": "In Playback speed, turn on Always for a channel, and all its videos start at that speed. Talks fast, music as it was meant."
   },
