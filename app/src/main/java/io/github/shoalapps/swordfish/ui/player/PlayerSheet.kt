@@ -71,6 +71,10 @@ import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.Subject
 import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import io.github.shoalapps.swordfish.player.NetworkInfo
 import io.github.shoalapps.swordfish.data.of
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -216,6 +220,8 @@ import io.github.shoalapps.swordfish.ui.components.staggeredReveal
 import io.github.shoalapps.swordfish.ui.components.toast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -226,6 +232,27 @@ private val MiniHeight = 64.dp
 /** Height of Material 3 Expressive's short navigation bar. */
 private val NavBarHeight = 64.dp
 
+/** Plays a video that was waiting for a connection, while the app is on screen. */
+@Composable
+private fun CarryOnWhenOnline(vm: PlayerViewModel) {
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(vm, owner) {
+        owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            var watching = false
+            AppGraph.online.collect { online ->
+                if (online) {
+                    // Android can announce a connection a moment before it can be used.
+                    var tries = 0
+                    while (NetworkInfo.offline() && tries++ < 10) delay(300)
+                    // The news arrives on Android's own thread; the player belongs to the main one.
+                    withContext(Dispatchers.Main) { vm.connectionBack(watching) }
+                }
+                watching = true
+            }
+        }
+    }
+}
+
 @Composable
 fun PlayerSheet(
     vm: PlayerViewModel,
@@ -235,6 +262,7 @@ fun PlayerSheet(
     /** Width of a navigation rail on the left, which the mini player keeps clear of. */
     startInset: androidx.compose.ui.unit.Dp = 0.dp,
 ) {
+    CarryOnWhenOnline(vm)
     ResumeSnackbar(vm)
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()

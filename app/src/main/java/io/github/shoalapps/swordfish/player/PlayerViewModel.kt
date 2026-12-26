@@ -39,6 +39,14 @@ enum class Rating { NONE, LIKE, DISLIKE }
 /** How long loading may take after a seek or a new source before it counts as a stall. */
 private const val SETTLE_MS = 8000L
 
+/** How long a video still starts by itself after the app was left while waiting for a connection. */
+private const val WAIT_AWAY_MS = 30 * 60_000L
+
+private val CONNECTION_ERRORS = setOf(
+    PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
+    PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
+)
+
 class PlayerViewModel : ViewModel() {
     val player = PlayerHolder.player
     private val store = AppGraph.store
@@ -538,6 +546,30 @@ class PlayerViewModel : ViewModel() {
 
     fun retry() { current?.let { load(it.url) } }
 
+    /** When the connection went while this video was wanted, or 0 if it isn't waiting for one. */
+    private var waitingSinceMs = 0L
+
+    private fun waitForConnection() {
+        waitingSinceMs = android.os.SystemClock.elapsedRealtime()
+        // Offline mode is a choice, so there is no connection to wait for.
+        error = if (store.settings.value.offlineMode) "This video isn't saved for offline playback."
+            else "You're offline. This video will play by itself once you're back online."
+    }
+
+    /**
+     * There is a connection again: carry on with the video that was waiting for one, from the same spot.
+     * [watching] is false when the app has only just come back to the front, where a video
+     * from long ago shouldn't suddenly start to play.
+     */
+    fun connectionBack(watching: Boolean) {
+        val since = waitingSinceMs
+        if (since == 0L || error == null || loading) return
+        if (!watching && android.os.SystemClock.elapsedRealtime() - since > WAIT_AWAY_MS) return
+        val url = current?.url ?: return
+        recovered = false
+        load(url, keepRecovered = true)
+    }
+
     /** Whether the current video has already had its one silent reload after a playback error. */
     private var recovered = false
 
@@ -559,6 +591,13 @@ class PlayerViewModel : ViewModel() {
             next()
             return
         }
+        if (NetworkInfo.offline() && e.errorCode in CONNECTION_ERRORS) {
+            // Fetching fresh links can't help until there's a connection.
+            pendingStartMs = player.currentPosition.coerceAtLeast(0)
+            if (player.playWhenReady) waitForConnection()
+            else error = "You're offline. Check your connection and try again."
+            return
+        }
         val url = current?.url
         val http = e.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS ||
             e.errorCode == PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ||
@@ -577,8 +616,7 @@ class PlayerViewModel : ViewModel() {
         error = when (e.errorCode) {
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
-                if (NetworkInfo.offline()) "You're offline. Check your connection and try again."
-                else "The connection dropped while playing. Try again."
+                "The connection dropped while playing. Try again."
             PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> "YouTube stopped sending this video. Try again."
             PlaybackException.ERROR_CODE_DECODING_FAILED,
             PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
@@ -656,6 +694,7 @@ class PlayerViewModel : ViewModel() {
 
     private fun load(url: String, keepRecovered: Boolean = false) {
         loadJob?.cancel()
+        waitingSinceMs = 0
         endHandled = false
         if (!keepRecovered) recovered = false
         info = null; error = null; onlyYouTubeCanPlay = false; segments = emptyList(); votes = null; rating = Rating.NONE
@@ -695,7 +734,7 @@ class PlayerViewModel : ViewModel() {
         }
         if (NetworkInfo.offline()) {
             loading = false
-            error = "This video isn't saved for offline playback."
+            waitForConnection()
             if (queuedPlayback) {
                 queueNotice("Skipped ${current?.title.orEmpty().ifBlank { "video" }}: not saved for offline playback.")
                 next()
@@ -741,7 +780,8 @@ class PlayerViewModel : ViewModel() {
             } catch (e: Exception) {
                 // A video that YouTube explicitly marks unavailable is a playback outcome.
                 if (!NetworkInfo.isUnavailableVideo(e)) io.github.shoalapps.swordfish.Telemetry.report(e)
-                error = NetworkInfo.friendlyError(e)
+                if (NetworkInfo.offline() && !NetworkInfo.isBotCheck(e)) waitForConnection()
+                else error = NetworkInfo.friendlyError(e)
                 onlyYouTubeCanPlay = io.github.shoalapps.swordfish.data.KidsClient.shouldTry(e) || NetworkInfo.isBotCheck(e)
                 // There is still something to watch next, even if this one won't play.
                 launch(kotlinx.coroutines.Dispatchers.IO) {
@@ -1024,6 +1064,7 @@ class PlayerViewModel : ViewModel() {
         sheetVisible = false
         fullscreen = false
         current = null
+        waitingSinceMs = 0
         repeat = SectionRepeat()
         store.queueCurrent(null)
         AppGraph.offline.watching(null)
