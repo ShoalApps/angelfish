@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
@@ -146,6 +147,37 @@ class ChannelScreenTest {
         waitForText("Animals")
         compose.onNodeWithText("Animals").performClick()
         compose.waitUntil(10_000) { !AppGraph.store.subGroups.value.single().has(url) }
+    }
+
+    @Test fun aWholePlaylistCanBeDownloadedAndStopped() {
+        val ids = List(4) { "dlTest0000$it" }
+        val long = object : ChannelSource by source {
+            override suspend fun publicPlaylist(id: String, page: Page?) =
+                if (page == null) PlaylistPage("Best otters", "Otter Channel", 4, ids.take(2).map { video(it) }, Page("next"))
+                else PlaylistPage("", "", -1, ids.drop(2).map { video(it) }, null)
+        }
+        val ours = { AppGraph.offline.videos.value.filter { it.video.id in ids } }
+        // Nothing is fetched: in offline mode the downloads only wait.
+        AppGraph.store.updateSettings { it.copy(offlineMode = true) }
+        try {
+            val vm = PublicPlaylistViewModel("PLotters123", long)
+            compose.setContent { MaterialTheme { PublicPlaylistScreen("PLotters123", {}, {}, vm) } }
+            waitForText("Download all")
+            compose.onNodeWithText("Download all").performScrollTo().performClick()
+            waitForText("Download this playlist?")
+            compose.onNodeWithText("Only the sound, which takes far less room").performClick()
+            compose.onNodeWithText("Download").performClick()
+            compose.waitUntil(10_000) { ours().size == 4 }
+            assertEquals(ids, ours().map { it.video.id })
+            assertTrue(ours().all { it.kept && it.audioOnly })
+
+            waitForText("Stop downloading")
+            compose.onNodeWithText("Stop downloading").performScrollTo().performClick()
+            compose.waitUntil(10_000) { ours().isEmpty() }
+            waitForText("Download all")
+        } finally {
+            AppGraph.offline.stopAll(ids)
+        }
     }
 
     @Test fun playingAPlaylistTakesAllOfItAndACopyCanBeKept() {

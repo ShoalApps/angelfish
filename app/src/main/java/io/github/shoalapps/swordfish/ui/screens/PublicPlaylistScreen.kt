@@ -50,6 +50,7 @@ import io.github.shoalapps.swordfish.ui.components.CenterLoading
 import io.github.shoalapps.swordfish.ui.components.EmptyState
 import io.github.shoalapps.swordfish.ui.components.ErrorState
 import io.github.shoalapps.swordfish.ui.components.LocalBottomPadding
+import io.github.shoalapps.swordfish.ui.components.PlaylistDownloadButton
 import io.github.shoalapps.swordfish.ui.components.SkeletonCards
 import io.github.shoalapps.swordfish.ui.components.VideoRow
 import io.github.shoalapps.swordfish.ui.components.listPadding
@@ -202,6 +203,7 @@ fun PublicPlaylistScreen(
                             LazyRow(Modifier.padding(top = 8.dp), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 item { Button(onClick = { withEverything { play(it) } }, enabled = !working) { Text("Play all") } }
                                 item { OutlinedButton(onClick = { withEverything { play(it.shuffled()) } }, enabled = !working) { Text("Shuffle") } }
+                                item { PlaylistDownloadButton(vm.videos, enabled = !working, everything = withEverything) }
                                 item {
                                     OutlinedButton(onClick = {
                                         withEverything {

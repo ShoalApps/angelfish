@@ -1,5 +1,9 @@
 [
   {
+    "title": "Take a playlist with you",
+    "body": "Download all saves a whole playlist for offline, as videos or only the sound. You can stop it halfway."
+  },
+  {
     "title": "Carries on after a tunnel",
     "body": "If your connection drops, the player says so, then plays on from the same spot once you're back online."
   },

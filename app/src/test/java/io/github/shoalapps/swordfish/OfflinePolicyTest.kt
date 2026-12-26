@@ -71,4 +71,20 @@ class OfflinePolicyTest {
             assertEquals(index.toByte(), decoded[29])
         }
     }
+
+    @Test fun aPlaylistSkipsWhatIsSavedAndWhatCannotBe() {
+        fun v(id: String, live: Boolean = false) = VideoItem("https://www.youtube.com/watch?v=$id", id, id, "Channel", isLive = live)
+        val saved = v("aaaaaaaaaaa"); val failed = v("bbbbbbbbbbb"); val automatic = v("ccccccccccc"); val fresh = v("ddddddddddd")
+        val have = listOf(
+            OfflineVideo(saved, kept = true, complete = true),
+            OfflineVideo(failed, kept = true, error = "No"),
+            OfflineVideo(automatic, complete = true),
+        )
+        assertEquals(
+            listOf(failed, automatic, fresh),
+            OfflinePolicy.toKeep(listOf(saved, failed, automatic, fresh, fresh, v("eeeeeeeeeee", live = true), v("not an id")), have),
+        )
+        val many = List(300) { v("x%010d".format(it)) }
+        assertEquals(many.take(OfflinePolicy.MOST_AT_ONCE), OfflinePolicy.toKeep(many, emptyList()))
+    }
 }

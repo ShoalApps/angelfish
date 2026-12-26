@@ -476,7 +476,7 @@
   "X-YouTube-Client-Version": "X-YouTube-Client-Version",
   "X-Youtube-Client-Name": "X-Youtube-Client-Name",
   "X-Youtube-Client-Version": "X-Youtube-Client-Version",
-  "You": "Tú.",
+  "You": "Tú",
   "You're offline. Check your connection and try again.": "Estás fuera de línea, revisa tu conexión e intenta de nuevo.",
   "You're on the latest version": "Estás en la última versión.",
   "You've reached today's {0}-minute Shorts limit.": "Has llegado al límite de hoy {0}-minuto.",
@@ -649,5 +649,14 @@
   "Points in videos you marked, with notes": "Puntos de vídeos que marcaste, con notas",
   "Search this channel": "Buscar en este canal",
   "Try other words.": "Prueba con otras palabras.",
-  "You're offline. This video will play by itself once you're back online.": "No tienes conexión. El vídeo se reproducirá solo cuando vuelvas a tenerla."
+  "You're offline. This video will play by itself once you're back online.": "No tienes conexión. El vídeo se reproducirá solo cuando vuelvas a tenerla.",
+  "Download all": "Descargar todo",
+  "Stop downloading": "Detener descargas",
+  "Download this playlist?": "¿Descargar esta lista?",
+  "{0} videos to download, and {1} free on this phone.": "{0} vídeos por descargar y {1} libres en este teléfono.",
+  "Long playlists are downloaded in parts. Come back for the next one.": "Las listas largas se descargan por partes. Vuelve para la siguiente.",
+  "Downloads wait for Wi-Fi.": "Las descargas esperan a tener Wi-Fi.",
+  "Only the sound, which takes far less room": "Solo el sonido, que ocupa mucho menos",
+  "Downloads are in the You tab": "Las descargas están en la pestaña «Tú»",
+  "Everything here is already downloaded": "Ya está todo descargado"
 }

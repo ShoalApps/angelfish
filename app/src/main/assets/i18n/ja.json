@@ -474,7 +474,7 @@
   "X-YouTube-Client-Version": "X-YouTube クライアントバージョン",
   "X-Youtube-Client-Name": "X-Youtube-Client-Name - X-Youtube-Client-Name - X-Youtube-Client-Name - X-Youtube - X-Youtube - Client-Name - X-Youtube - X-Youtube - X-Youtube - X-Youtube - X-Youtube - クライアント - X-Youtube - X-Youtube - X-Youtube - X-Youtube - X-Youtube - X-Youtube - X-Youtube - X-Youtube - X - X-Youtube - X-Youtube - X-Youtube - X-Youtube - X - X-Youtube - X - X-Youtube - X - X-Youtube - X - X-Youtube - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X-Youtube - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X - X",
   "X-Youtube-Client-Version": "X-Youtube-Client-Version(X-Youtube-Client-Version) - X-Youtube-Client-Version(X-Youtube-Client-Version) - X-Youtube-Client-Version(X-Youtube-Client-Version) - X-Youtube-Client-バージョン",
-  "You": "お問い合わせ",
+  "You": "マイページ",
   "You're offline. Check your connection and try again.": "オフラインです。接続を確認してもう一度お試しください。",
   "You're on the latest version": "最新版の最新バージョン",
   "You've reached today's {0}-minute Shorts limit.": "本日の{0}-minute Shorts limit に辿り着きました。",
@@ -630,5 +630,14 @@
   "Points in videos you marked, with notes": "動画の中で印を付けた場面とメモ",
   "Search this channel": "このチャンネル内を検索",
   "Try other words.": "別の言葉でお試しください。",
-  "You're offline. This video will play by itself once you're back online.": "オフラインです。接続が戻ると、動画は自動的に再生されます。"
+  "You're offline. This video will play by itself once you're back online.": "オフラインです。接続が戻ると、動画は自動的に再生されます。",
+  "Download all": "すべてダウンロード",
+  "Stop downloading": "ダウンロードを停止",
+  "Download this playlist?": "この再生リストをダウンロードしますか？",
+  "{0} videos to download, and {1} free on this phone.": "ダウンロードする動画は{0}本、この端末の空き容量は{1}です。",
+  "Long playlists are downloaded in parts. Come back for the next one.": "長い再生リストは分けてダウンロードします。続きはもう一度お試しください。",
+  "Downloads wait for Wi-Fi.": "ダウンロードはWi-Fi接続を待ちます。",
+  "Only the sound, which takes far less room": "音声のみ（容量がずっと少なくなります）",
+  "Downloads are in the You tab": "ダウンロードは「マイページ」タブにあります",
+  "Everything here is already downloaded": "すべてダウンロード済みです"
 }

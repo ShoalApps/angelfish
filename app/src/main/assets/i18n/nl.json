@@ -661,5 +661,14 @@
   "Points in videos you marked, with notes": "Punten in video's die je hebt gemarkeerd, met notities",
   "Search this channel": "Zoeken in dit kanaal",
   "Try other words.": "Probeer andere woorden.",
-  "You're offline. This video will play by itself once you're back online.": "Je bent offline. De video speelt vanzelf af zodra je weer online bent."
+  "You're offline. This video will play by itself once you're back online.": "Je bent offline. De video speelt vanzelf af zodra je weer online bent.",
+  "Download all": "Alles downloaden",
+  "Stop downloading": "Stoppen met downloaden",
+  "Download this playlist?": "Deze playlist downloaden?",
+  "{0} videos to download, and {1} free on this phone.": "{0} video's te downloaden en {1} vrij op deze telefoon.",
+  "Long playlists are downloaded in parts. Come back for the next one.": "Lange playlists worden in delen gedownload. Kom terug voor het volgende deel.",
+  "Downloads wait for Wi-Fi.": "Downloads wachten op wifi.",
+  "Only the sound, which takes far less room": "Alleen het geluid, dat veel minder ruimte kost",
+  "Downloads are in the You tab": "Downloads staan op het tabblad 'Jij'",
+  "Everything here is already downloaded": "Alles hier is al gedownload"
 }

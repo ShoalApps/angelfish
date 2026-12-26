@@ -129,5 +129,15 @@
   "Points in videos you marked, with notes": "Oznaczone miejsca w filmach, z notatkami",
   "Search this channel": "Szukaj na tym kanale",
   "Try other words.": "Spróbuj innych słów.",
-  "You're offline. This video will play by itself once you're back online.": "Jesteś offline. Film odtworzy się sam, gdy wróci połączenie."
+  "You're offline. This video will play by itself once you're back online.": "Jesteś offline. Film odtworzy się sam, gdy wróci połączenie.",
+  "Download all": "Pobierz wszystko",
+  "Stop downloading": "Zatrzymaj pobieranie",
+  "Download this playlist?": "Pobrać tę playlistę?",
+  "{0} videos to download, and {1} free on this phone.": "Filmy do pobrania: {0}. Wolne miejsce na telefonie: {1}.",
+  "Long playlists are downloaded in parts. Come back for the next one.": "Długie playlisty są pobierane w częściach. Wróć po następną.",
+  "Downloads wait for Wi-Fi.": "Pobieranie czeka na Wi-Fi.",
+  "Only the sound, which takes far less room": "Sam dźwięk, który zajmuje znacznie mniej miejsca",
+  "Downloads are in the You tab": "Pobrane filmy są w karcie „Ty”",
+  "Everything here is already downloaded": "Wszystko tutaj jest już pobrane",
+  "You": "Ty"
 }

@@ -690,5 +690,14 @@
   "Points in videos you marked, with notes": "Points in videos you marked, with notes",
   "Search this channel": "Search this channel",
   "Try other words.": "Try other words.",
-  "You're offline. This video will play by itself once you're back online.": "You're offline. This video will play by itself once you're back online."
+  "You're offline. This video will play by itself once you're back online.": "You're offline. This video will play by itself once you're back online.",
+  "Download all": "Download all",
+  "Stop downloading": "Stop downloading",
+  "Download this playlist?": "Download this playlist?",
+  "{0} videos to download, and {1} free on this phone.": "{0} videos to download, and {1} free on this phone.",
+  "Long playlists are downloaded in parts. Come back for the next one.": "Long playlists are downloaded in parts. Come back for the next one.",
+  "Downloads wait for Wi-Fi.": "Downloads wait for Wi-Fi.",
+  "Only the sound, which takes far less room": "Only the sound, which takes far less room",
+  "Downloads are in the You tab": "Downloads are in the You tab",
+  "Everything here is already downloaded": "Everything here is already downloaded"
 }

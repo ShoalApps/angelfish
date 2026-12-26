@@ -79,6 +79,7 @@ fun LocalPlaylistScreen(id: String, onBack: () -> Unit, onPlay: (List<VideoItem>
                             AppGraph.store.addAllToQueue(playlist.items)
                             toast(context, "Added to queue")
                         }, enabled = playlist.items.isNotEmpty()) { Text("Add all to queue") } }
+                        item { PlaylistDownloadButton(playlist.items) }
                         item { OutlinedButton(onClick = { transfer.export(listOf(id)) }, enabled = !transfer.busy) { Text("Export playlist") } }
                         item { TextButton(onClick = { rename = true }) { Text("Rename") } }
                         item { TextButton(onClick = { delete = true }) { Text("Delete") } }
