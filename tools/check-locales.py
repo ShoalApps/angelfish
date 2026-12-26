@@ -29,7 +29,7 @@ for _,phrase in templates:
 
 # Words on screen that no catalogue knows would show in English for everyone, so look for them in the code.
 word=r'"((?:[^"\\]|\\.)*)"'
-calls=r'Text|Icon|Toggle|Link|SwitchRow|PanelHeader|SectionHeader|EmptyState|ActionChip|QueueChip|group|Choice|Slider\\w*|toast|translate|Findable|PlaylistEntry|CircleAction|OverlayPill|Chips?|Pick\\w*|Action\\w*|AppLanguage\\.text'
+calls=r'Text|Icon|Toggle|Link|SwitchRow|PanelHeader|SectionHeader|EmptyState|ActionChip|QueueChip|group|Choice|Slider\w*|toast|translate|Findable|PlaylistEntry|CircleAction|OverlayPill|Chips?|Pick\w*|Action\w*|AppLanguage\.text'
 places=[re.compile(p) for p in (
     r'\bText\(\s*(?:if \([^"\n]*\) )?'+word+r'(?:\s*else\s*'+word+')?',
     r'\b(?:'+calls+r')\((?:[^"()\n]|\([^()\n]*\))*'+word+r'(?:,\s*'+word+r')?(?:,\s*'+word+')?',
