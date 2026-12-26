@@ -20,6 +20,7 @@ import io.github.shoalapps.swordfish.data.Comment
 import io.github.shoalapps.swordfish.data.RydVotes
 import io.github.shoalapps.swordfish.data.SbSegment
 import io.github.shoalapps.swordfish.data.WatchPositions
+import io.github.shoalapps.swordfish.data.has
 import io.github.shoalapps.swordfish.data.hides
 import io.github.shoalapps.swordfish.data.VideoItem
 import io.github.shoalapps.swordfish.data.toVideo
@@ -488,7 +489,7 @@ class PlayerViewModel : ViewModel() {
      */
     private fun autoplayNext(manual: Boolean = false) {
         if (NetworkInfo.offline() || io.github.shoalapps.swordfish.data.NetworkPolicy.savingData()) return
-        val candidates = related.take(5)
+        val candidates = related.filterNot { store.turnedDown.value.has(it) }.take(5)
         nextJob?.cancel()
         nextJob = viewModelScope.launch {
             for (c in candidates) {
@@ -721,7 +722,7 @@ class PlayerViewModel : ViewModel() {
         if (nextReadyFor == id || isLive || durationMs <= 0 || durationMs - positionMs > 30_000) return
         nextReadyFor = id
         val next = store.queue.value.firstOrNull()
-            ?: related.firstOrNull()?.takeIf { store.settings.value.autoplayNext && sheetVisible } ?: return
+            ?: related.firstOrNull { !store.turnedDown.value.has(it) }?.takeIf { store.settings.value.autoplayNext && sheetVisible } ?: return
         if (AppGraph.offline.local(next.id) == null) AppGraph.scope.launch { AppGraph.repo.prefetch(listOf(next.id)) }
     }
 

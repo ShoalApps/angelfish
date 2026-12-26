@@ -118,6 +118,7 @@ import io.github.shoalapps.swordfish.data.HomeCache
 import io.github.shoalapps.swordfish.data.LearningTopics
 import io.github.shoalapps.swordfish.data.Recommender
 import io.github.shoalapps.swordfish.data.SubGroup
+import io.github.shoalapps.swordfish.data.has
 import io.github.shoalapps.swordfish.data.hides
 import io.github.shoalapps.swordfish.data.members
 import io.github.shoalapps.swordfish.data.videos
@@ -373,7 +374,10 @@ class HomeViewModel : ViewModel() {
     private suspend fun recommended(): List<VideoItem> = coroutineScope {
         val subs = AppGraph.store.subs.value
         val history = if (io.github.shoalapps.swordfish.data.NetworkPolicy.savingData()) emptyList() else AppGraph.store.history.value
-        val seeds = Recommender.seeds(history, seed)
+        val turnedDown = AppGraph.store.turnedDown.value
+        // Something watched and then turned down isn't what to go looking for more of.
+        val liked = history.filterNot { turnedDown.has(it) }
+        val seeds = Recommender.seeds(liked, seed)
         if (seeds.isEmpty()) return@coroutineScope AppGraph.repo.discoverFeed(subs).ifEmpty { search("popular videos") }
         val suggested = async { AppGraph.repo.suggestedFrom(seeds) }
         val following = async { if (subs.isEmpty()) emptyList() else runCatching { AppGraph.repo.feed(subs).take(30) }.getOrDefault(emptyList()) }
@@ -382,14 +386,14 @@ class HomeViewModel : ViewModel() {
         // Refreshing leads with videos you weren't just shown.
         val shown = previous.map { it.id }.toSet()
         val charts = popular.await()
-        val first = Recommender.mix(suggested.await(), following.await(), charts.take(12), watched, shown)
+        val first = Recommender.mix(suggested.await(), following.await(), charts.take(12), watched, shown, turnedDown)
         inOrder = true
         val used = seeds.map { it.id }.toMutableSet()
         var page = 1
         next = {
-            val extra = Recommender.seeds(history, seed + page, used)
+            val extra = Recommender.seeds(liked, seed + page, used)
             used += extra.map { it.id }
-            Recommender.mix(AppGraph.repo.suggestedFrom(extra), emptyList(), charts.drop(12 * page++).take(12), watched, shown)
+            Recommender.mix(AppGraph.repo.suggestedFrom(extra), emptyList(), charts.drop(12 * page++).take(12), watched, shown, AppGraph.store.turnedDown.value)
         }
         first.ifEmpty { charts }
     }
@@ -501,8 +505,8 @@ fun HomeScreen(
                                 }
                             },
                         ) { v, _, mod ->
-                            if (settings.compactFeed) VideoRow(v, { onVideo(v) }, mod)
-                            else VideoCard(v, onClick = { onVideo(v) }, onChannel = onChannel, modifier = mod, inGrid = cols > 1)
+                            if (settings.compactFeed) VideoRow(v, { onVideo(v) }, mod, suggested = true)
+                            else VideoCard(v, onClick = { onVideo(v) }, onChannel = onChannel, modifier = mod, inGrid = cols > 1, suggested = true)
                         }
                         if (vm.hasMore) item(key = "more") {
                             LaunchedEffect(vm.items.size, vm.refreshing) { vm.loadMore() }

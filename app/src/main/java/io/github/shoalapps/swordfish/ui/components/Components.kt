@@ -44,8 +44,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
+import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
+import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.DoNotDisturbOn
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Notifications
@@ -63,6 +67,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
 import io.github.shoalapps.common.ui.LocalisedText as Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -72,6 +77,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -232,7 +238,7 @@ fun openExternal(context: Context, url: String) {
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
 }
 
-fun toast(context: Context, text: String) = Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
+fun toast(context: Context, text: String) = Toast.makeText(context, io.github.shoalapps.swordfish.AppLanguage.translate(text), Toast.LENGTH_SHORT).show()
 
 @Composable
 fun Thumbnail(
@@ -325,9 +331,9 @@ fun rememberChannelAvatar(channelUrl: String?): String? {
     return url
 }
 
-/** The ⋮ menu on every video. [onRemove] adds "Remove from history" on the history screen. */
+/** The ⋮ menu on every video. [onRemove] adds "Remove from history" on the history screen, [onNotInterested] is for suggestions. */
 @Composable
-fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> Unit)? = null, tint: Color = Color.Unspecified) {
+fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> Unit)? = null, tint: Color = Color.Unspecified, onNotInterested: (() -> Unit)? = null) {
     var showPlaylist by remember { mutableStateOf(false) }
     if (showPlaylist) AddToPlaylistDialog(item) { showPlaylist = false }
     val context = LocalContext.current
@@ -357,14 +363,25 @@ fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> 
             )
             DropdownMenuItem(
                 text = { Text("Play next") },
+                leadingIcon = { Icon(Icons.AutoMirrored.Rounded.PlaylistPlay, null) },
                 onClick = { open = false; toast(context, if (AppGraph.store.playNext(item)) "Playing next" else "Already playing or next") },
             )
             DropdownMenuItem(
                 text = { Text("Add to queue") },
+                leadingIcon = { Icon(Icons.AutoMirrored.Rounded.QueueMusic, null) },
                 onClick = { open = false; toast(context, if (AppGraph.store.addToQueue(item)) "Added to queue" else "Already playing or queued") },
             )
+            val saved by AppGraph.offline.videos.collectAsState()
+            if (!item.isLive && saved.none { it.video.id == item.id && it.kept }) {
+                DropdownMenuItem(
+                    text = { Text("Download") },
+                    leadingIcon = { Icon(Icons.Rounded.Download, null) },
+                    onClick = { open = false; AppGraph.offline.keep(item); toast(context, "Download queued") },
+                )
+            }
             DropdownMenuItem(
                 text = { Text("Add to playlist") },
+                leadingIcon = { Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, null) },
                 onClick = { open = false; showPlaylist = true },
             )
             if (onChannel != null && item.channelUrl != null) {
@@ -379,6 +396,13 @@ fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> 
                     text = { Text("Remove from history") },
                     leadingIcon = { Icon(Icons.Rounded.Close, null) },
                     onClick = { open = false; onRemove() },
+                )
+            }
+            if (onNotInterested != null) {
+                DropdownMenuItem(
+                    text = { Text("Not interested") },
+                    leadingIcon = { Icon(Icons.Rounded.DoNotDisturbOn, null) },
+                    onClick = { open = false; onNotInterested() },
                 )
             }
             if (item.channelUrl != null) {
@@ -396,7 +420,27 @@ fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> 
     }
 }
 
-/** Full-width card, laid out like the official app's home feed. */
+/** Takes a turned down suggestion's place, with a way back, until the list next loads. */
+@Composable
+private fun TurnedDownCard(item: VideoItem, modifier: Modifier, onUndo: () -> Unit) {
+    Surface(
+        modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    ) {
+        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 14.dp, bottom = 4.dp)) {
+            Text("Got it. You'll see less like this.", style = MaterialTheme.typography.bodyMedium)
+            Row {
+                TextButton(onClick = onUndo) { Text("Undo") }
+                if (item.channelUrl != null) {
+                    TextButton(onClick = { AppGraph.store.hideChannel(item.channelUrl, item.channelName) }) { Text("Hide this channel") }
+                }
+            }
+        }
+    }
+}
+
+/** Full-width card, laid out like the official app's home feed. [suggested] is for videos nobody asked for, which can be turned down. */
 @Composable
 fun VideoCard(
     item: VideoItem,
@@ -404,7 +448,14 @@ fun VideoCard(
     onChannel: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier,
     inGrid: Boolean = false,
+    suggested: Boolean = false,
 ) {
+    var turnedDown by rememberSaveable(item.id) { mutableStateOf(false) }
+    if (turnedDown) {
+        TurnedDownCard(item, modifier) { AppGraph.store.interestedAgain(item.id); turnedDown = false }
+        return
+    }
+    val notInterested = if (suggested) ({ AppGraph.store.notInterested(item); turnedDown = true }) else null
     val branding = rememberBranding(item)
     val source = remember { MutableInteractionSource() }
     var bounds by remember { mutableStateOf<Rect?>(null) }
@@ -455,7 +506,7 @@ fun VideoCard(
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
-            VideoMenu(item, onChannel)
+            VideoMenu(item, onChannel, onNotInterested = notInterested)
         }
     }
 }
@@ -468,7 +519,14 @@ fun VideoRow(
     modifier: Modifier = Modifier,
     large: Boolean = false,
     onRemove: (() -> Unit)? = null,
+    suggested: Boolean = false,
 ) {
+    var turnedDown by rememberSaveable(item.id) { mutableStateOf(false) }
+    if (turnedDown) {
+        TurnedDownCard(item, modifier) { AppGraph.store.interestedAgain(item.id); turnedDown = false }
+        return
+    }
+    val notInterested = if (suggested) ({ AppGraph.store.notInterested(item); turnedDown = true }) else null
     val branding = rememberBranding(item)
     val source = remember { MutableInteractionSource() }
     var bounds by remember { mutableStateOf<Rect?>(null) }
@@ -504,7 +562,7 @@ fun VideoRow(
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
-        VideoMenu(item, null, onRemove)
+        VideoMenu(item, null, onRemove, onNotInterested = notInterested)
     }
 }
 

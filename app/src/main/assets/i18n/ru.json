@@ -641,5 +641,18 @@
   "Take a break": "Сделать перерыв",
   "Keep watching": "Смотреть дальше",
   "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "Вы смотрите уже {0} минут подряд. Разомнитесь, выпейте воды или посмотрите в окно.",
-  "Search settings": "Поиск в настройках"
+  "Search settings": "Поиск в настройках",
+  "Not interested": "Не интересует",
+  "Got it. You'll see less like this.": "Понятно. Таких видео будет меньше.",
+  "Videos you're not interested in": "Видео, которые вам не интересны",
+  "Clear them to let them be suggested again.": "Очистите список, чтобы их снова можно было рекомендовать.",
+  "Play next": "Воспроизвести следующим",
+  "Add to queue": "Добавить в очередь",
+  "Add to playlist": "Добавить в плейлист",
+  "Playing next": "Будет следующим",
+  "Already playing or next": "Уже идёт или следующее",
+  "Added to queue": "Добавлено в очередь",
+  "Already playing or queued": "Уже идёт или в очереди",
+  "Added to playlist": "Добавлено в плейлист",
+  "Already in playlist": "Уже в плейлисте"
 }

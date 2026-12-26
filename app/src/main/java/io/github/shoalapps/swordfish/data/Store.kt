@@ -187,6 +187,9 @@ class Store(context: Context) {
     private val _hiddenChannels = MutableStateFlow(load<List<HiddenChannel>>("hiddenChannels") ?: emptyList())
     val hiddenChannels: StateFlow<List<HiddenChannel>> = _hiddenChannels
 
+    private val _turnedDown = MutableStateFlow(load<List<TurnedDown>>("turnedDown") ?: emptyList())
+    val turnedDown: StateFlow<List<TurnedDown>> = _turnedDown
+
     private val _history = MutableStateFlow(load<List<VideoItem>>("history") ?: emptyList())
     val history: StateFlow<List<VideoItem>> = _history
 
@@ -412,6 +415,24 @@ class Store(context: Context) {
         save("hiddenChannels", _hiddenChannels.value)
     }
 
+    /** Newest first. Kept on this phone; YouTube isn't told. */
+    fun notInterested(video: VideoItem) {
+        _turnedDown.update { list ->
+            (listOf(TurnedDown(video.id, video.channelUrl, video.channelName)) + list.filterNot { it.id == video.id }).take(TurnedDown.MAX)
+        }
+        save("turnedDown", _turnedDown.value)
+    }
+
+    fun interestedAgain(id: String) {
+        _turnedDown.update { list -> list.filterNot { it.id == id } }
+        save("turnedDown", _turnedDown.value)
+    }
+
+    fun clearTurnedDown() {
+        _turnedDown.value = emptyList()
+        save("turnedDown", _turnedDown.value)
+    }
+
     fun setPageId(id: String?) {
         _pageId.value = id
         prefs.edit().putString("pageId", id).apply()
@@ -465,7 +486,7 @@ class Store(context: Context) {
     fun snapshot() = Backup(
         settings = settings.value, subs = subs.value, groups = subGroups.value, hidden = hiddenChannels.value,
         playlists = playlists.value, history = history.value, positions = watchPositions.value, searches = searches.value,
-        moments = moments.value,
+        moments = moments.value, turnedDown = turnedDown.value,
     )
 
     fun restore(backup: Backup) {
@@ -480,6 +501,7 @@ class Store(context: Context) {
         changeWatchPositions { WatchPositions(all.positions) }
         _searches.value = all.searches; save("searches", all.searches)
         _moments.value = all.moments; save("moments", all.moments)
+        _turnedDown.value = all.turnedDown; save("turnedDown", all.turnedDown)
     }
 
     private inline fun <reified T> load(key: String): T? =

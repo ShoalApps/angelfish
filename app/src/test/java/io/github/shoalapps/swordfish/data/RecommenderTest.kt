@@ -45,4 +45,22 @@ class RecommenderTest {
         assertEquals(3, mixed.count { it.channelName == "Same" })
         assertTrue(mixed.any { it.id == "other" })
     }
+
+    @Test fun turningVideosDownQuietensTheirChannel() {
+        val same = (1..9).map { video("v$it", "Same") }
+        fun left(times: Int, following: List<VideoItem> = emptyList()) = Recommender.mix(
+            listOf(same), following, emptyList(), emptySet(), turnedDown = same.take(times).map { TurnedDown(it.id, null, "Same") },
+        ).map { it.id }
+        assertEquals(listOf("v2", "v3"), left(1))
+        assertEquals(listOf("v3"), left(2))
+        assertEquals(emptyList<String>(), left(3))
+        // Someone you follow is never silenced this way.
+        assertEquals(1, left(5, listOf(video("new", "Same"))).size)
+    }
+
+    @Test fun aVideoWithNoChannelTurnsNothingElseDown() {
+        val mixed = Recommender.mix(listOf(listOf(video("a", ""), video("b", ""))), emptyList(), emptyList(), emptySet(),
+            turnedDown = listOf(TurnedDown("a"), TurnedDown("x"), TurnedDown("y"), TurnedDown("z")))
+        assertEquals(listOf("b"), mixed.map { it.id })
+    }
 }

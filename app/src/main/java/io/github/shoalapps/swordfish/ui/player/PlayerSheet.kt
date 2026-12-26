@@ -624,7 +624,7 @@ private fun RelatedPane(vm: PlayerViewModel, modifier: Modifier) {
     val navPad = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     LazyColumn(modifier, contentPadding = PaddingValues(end = 8.dp, bottom = 24.dp + navPad)) {
         itemsIndexed(vm.related, key = { _, v -> "r" + v.id }) { i, v ->
-            io.github.shoalapps.swordfish.ui.components.VideoRow(v, { vm.open(v) }, Modifier.animateItem().staggeredReveal(i))
+            io.github.shoalapps.swordfish.ui.components.VideoRow(v, { vm.open(v) }, Modifier.animateItem().staggeredReveal(i), suggested = true)
         }
     }
 }
@@ -1626,6 +1626,7 @@ private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, onPla
                 onClick = { vm.open(v) },
                 onChannel = onChannel,
                 modifier = Modifier.animateItem().staggeredReveal(i),
+                suggested = true,
             )
         }
     }

@@ -724,5 +724,18 @@
   "Take a break": "Take a break",
   "Keep watching": "Keep watching",
   "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.",
-  "Search settings": "Search settings"
+  "Search settings": "Search settings",
+  "Not interested": "Not interested",
+  "Got it. You'll see less like this.": "Got it. You'll see less like this.",
+  "Videos you're not interested in": "Videos you're not interested in",
+  "Clear them to let them be suggested again.": "Clear them to let them be suggested again.",
+  "Play next": "Play next",
+  "Add to queue": "Add to queue",
+  "Add to playlist": "Add to playlist",
+  "Playing next": "Playing next",
+  "Already playing or next": "Already playing or next",
+  "Added to queue": "Added to queue",
+  "Already playing or queued": "Already playing or queued",
+  "Added to playlist": "Added to playlist",
+  "Already in playlist": "Already in playlist"
 }

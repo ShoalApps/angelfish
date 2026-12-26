@@ -675,5 +675,18 @@
   "Take a break": "Pauze nemen",
   "Keep watching": "Verder kijken",
   "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "Je kijkt al {0} minuten achter elkaar. Rek je uit, drink wat water of kijk uit het raam.",
-  "Search settings": "Instellingen doorzoeken"
+  "Search settings": "Instellingen doorzoeken",
+  "Not interested": "Geen interesse",
+  "Got it. You'll see less like this.": "Begrepen. Je ziet minder van dit soort video's.",
+  "Videos you're not interested in": "Video's die je niet interesseren",
+  "Clear them to let them be suggested again.": "Wis ze zodat ze weer voorgesteld kunnen worden.",
+  "Play next": "Hierna afspelen",
+  "Add to queue": "Aan wachtrij toevoegen",
+  "Add to playlist": "Aan playlist toevoegen",
+  "Playing next": "Wordt hierna afgespeeld",
+  "Already playing or next": "Wordt al afgespeeld of is de volgende",
+  "Added to queue": "Aan wachtrij toegevoegd",
+  "Already playing or queued": "Wordt al afgespeeld of staat in de wachtrij",
+  "Added to playlist": "Toegevoegd aan playlist",
+  "Already in playlist": "Staat al in de playlist"
 }
