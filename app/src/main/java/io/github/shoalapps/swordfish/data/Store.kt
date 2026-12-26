@@ -150,6 +150,9 @@ class Store(context: Context) {
     private val _subs = MutableStateFlow(load<List<Sub>>("subs") ?: emptyList())
     val subs: StateFlow<List<Sub>> = _subs
 
+    private val _subGroups = MutableStateFlow(load<List<SubGroup>>("subGroups") ?: emptyList())
+    val subGroups: StateFlow<List<SubGroup>> = _subGroups
+
     private val _hiddenChannels = MutableStateFlow(load<List<HiddenChannel>>("hiddenChannels") ?: emptyList())
     val hiddenChannels: StateFlow<List<HiddenChannel>> = _hiddenChannels
 
@@ -333,6 +336,17 @@ class Store(context: Context) {
             list.map { it.copy(notifications = bells[it.url] ?: it.notifications) }
         }
         save("subs", _subs.value)
+    }
+
+    /** Adds a group, or changes the one with this id. */
+    fun saveSubGroup(group: SubGroup) {
+        _subGroups.update { it.with(group) }
+        save("subGroups", _subGroups.value)
+    }
+
+    fun deleteSubGroup(id: String) {
+        _subGroups.update { list -> list.filterNot { it.id == id } }
+        save("subGroups", _subGroups.value)
     }
 
     /** Newest first; hiding a channel again just moves it to the top. */

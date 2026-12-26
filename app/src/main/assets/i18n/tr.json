@@ -578,5 +578,12 @@
   "Transcript": "Transkript",
   "Search the transcript": "Transkriptte ara",
   "Couldn't load the transcript": "Transkript yüklenemedi",
-  "Follow the video": "Videoyu takip et"
+  "Follow the video": "Videoyu takip et",
+  "New group": "Yeni grup",
+  "Edit group": "Grubu düzenle",
+  "Delete this group?": "Bu grup silinsin mi?",
+  "You stay subscribed to its channels.": "Kanallarına aboneliğin devam eder.",
+  "Search channels": "Kanal ara",
+  "Name": "Ad",
+  "Delete": "Sil"
 }

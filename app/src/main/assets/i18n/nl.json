@@ -611,5 +611,12 @@
   "Transcript": "Transcript",
   "Search the transcript": "Zoeken in het transcript",
   "Couldn't load the transcript": "Kan het transcript niet laden",
-  "Follow the video": "De video volgen"
+  "Follow the video": "De video volgen",
+  "New group": "Nieuwe groep",
+  "Edit group": "Groep bewerken",
+  "Delete this group?": "Deze groep verwijderen?",
+  "You stay subscribed to its channels.": "Je blijft geabonneerd op de kanalen.",
+  "Search channels": "Kanalen zoeken",
+  "Name": "Naam",
+  "Delete": "Verwijderen"
 }

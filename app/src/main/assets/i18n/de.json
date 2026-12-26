@@ -611,5 +611,12 @@
   "Transcript": "Transkript",
   "Search the transcript": "Transkript durchsuchen",
   "Couldn't load the transcript": "Transkript konnte nicht geladen werden",
-  "Follow the video": "Dem Video folgen"
+  "Follow the video": "Dem Video folgen",
+  "New group": "Neue Gruppe",
+  "Edit group": "Gruppe bearbeiten",
+  "Delete this group?": "Diese Gruppe löschen?",
+  "You stay subscribed to its channels.": "Deine Abos dieser Kanäle bleiben bestehen.",
+  "Search channels": "Kanäle suchen",
+  "Name": "Name",
+  "Delete": "Löschen"
 }

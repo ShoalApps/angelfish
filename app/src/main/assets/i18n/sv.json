@@ -590,5 +590,12 @@
   "Transcript": "Transkription",
   "Search the transcript": "Sök i transkriptionen",
   "Couldn't load the transcript": "Det gick inte att läsa in transkriptionen",
-  "Follow the video": "Följ videon"
+  "Follow the video": "Följ videon",
+  "New group": "Ny grupp",
+  "Edit group": "Redigera grupp",
+  "Delete this group?": "Ta bort den här gruppen?",
+  "You stay subscribed to its channels.": "Du fortsätter prenumerera på kanalerna.",
+  "Search channels": "Sök kanaler",
+  "Name": "Namn",
+  "Delete": "Ta bort"
 }
