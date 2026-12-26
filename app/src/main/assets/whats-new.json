@@ -1,5 +1,9 @@
 [
   {
+    "title": "New videos, at a glance",
+    "body": "A notification about a new video now shows its picture and the channel's, with buttons to add it to your queue or download it without opening the app. Videos you filter out of your feeds, such as Shorts when they're off, no longer notify you."
+  },
+  {
     "title": "Not interested",
     "body": "Tap the three dots on a suggested video or Short and choose Not interested. It makes way at once, with an Undo, and its channel is suggested less each time you do it. This stays on your phone. The same menu can now download a video, too."
   },

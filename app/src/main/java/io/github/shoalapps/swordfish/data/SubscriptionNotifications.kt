@@ -3,18 +3,13 @@ package io.github.shoalapps.swordfish.data
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
-import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.work.*
 import io.github.shoalapps.swordfish.AppGraph
-import io.github.shoalapps.swordfish.MainActivity
 import kotlinx.coroutines.CancellationException
 import java.time.LocalDate
 import java.util.concurrent.TimeUnit
@@ -54,7 +49,7 @@ class SubscriptionWorker(context: Context, params: WorkerParameters) : Coroutine
         val subs = AppGraph.store.subs.value.filter { it.notifications != NotificationMode.NONE }
         if (subs.isEmpty()) return Result.success()
         applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel("subscriptions", io.github.shoalapps.swordfish.AppLanguage.translate("New videos"), NotificationManager.IMPORTANCE_DEFAULT))
+            NotificationChannel(UploadNotification.CHANNEL, io.github.shoalapps.swordfish.AppLanguage.translate("New videos"), NotificationManager.IMPORTANCE_DEFAULT))
         try {
             val videos = AppGraph.repo.feed(subs)
             for (sub in subs) {
@@ -66,18 +61,15 @@ class SubscriptionWorker(context: Context, params: WorkerParameters) : Coroutine
                 val key = "seen:${sub.url}"
                 val seen = prefs.getStringSet(key, null)
                 // First check establishes a baseline, so enabling a bell never floods old uploads.
-                val fresh = if (seen == null) emptyList() else uploads.filter { it.id !in seen }
+                val fresh = if (seen == null) emptyList() else {
+                    // What you've filtered out of your feeds, such as Shorts, isn't worth a buzz either.
+                    FeedFilter.apply(uploads.filter { it.id !in seen }, hideChannels = false)
+                }
                 val selected = if (mode == NotificationMode.PERSONALISED) fresh.take(1) else fresh
                 for (video in selected.take((limit - count).coerceAtLeast(0))) {
-                    val intent = Intent(applicationContext, MainActivity::class.java).setAction(Intent.ACTION_VIEW)
-                        .setData(Uri.parse(video.url)).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                    val pending = PendingIntent.getActivity(applicationContext, video.id.hashCode(), intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-                    nm.notify(video.id.hashCode(), NotificationCompat.Builder(applicationContext, "subscriptions")
-                        .setSmallIcon(io.github.shoalapps.swordfish.R.drawable.ic_stat_cuttle)
-                        .setContentTitle(sub.name).setContentText(video.title)
-                        .setStyle(NotificationCompat.BigTextStyle().bigText(video.title))
-                        .setContentIntent(pending).setAutoCancel(true).build())
+                    val picture = UploadNotification.picture(applicationContext, video.thumbnail)
+                    val avatar = UploadNotification.picture(applicationContext, sub.avatar, round = true)
+                    nm.notify(UploadNotification.id(video), UploadNotification.build(applicationContext, sub.name, video, picture, avatar))
                     count++
                 }
                 prefs.edit().putStringSet(key, uploads.map { it.id }.toSet() + seen.orEmpty().take(100))
