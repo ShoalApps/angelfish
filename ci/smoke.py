@@ -192,9 +192,22 @@ def check_text(label, *needles):
     return found
 
 
+def wait_for_android():
+    """The emulator's Android sometimes restarts itself. Until it is back, nothing can be installed or opened."""
+    for tried in range(60):
+        if "package:android" in adb("shell pm list packages android", timeout=20):
+            if tried:
+                note(f"[android] ready after {tried} more tries. Why it restarted, if it says:")
+                note(adb("logcat -b crash,system -d -t 4000 | grep -E 'FATAL EXCEPTION IN SYSTEM|WATCHDOG|system_server.*(died|exit)|Fatal signal' | tail -8"))
+            return
+        time.sleep(3)
+    note("[android] did not come back within three minutes")
+
+
 def main():
     global W, H
     apk = sys.argv[1]
+    wait_for_android()
     installed = adb(f"install -r -g {apk}", timeout=180).strip()
     note(installed)
     require("Success" in installed, "The APK did not install")
