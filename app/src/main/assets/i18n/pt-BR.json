@@ -595,5 +595,6 @@
   "{0} videos": "{0} vídeos",
   "{0} views": "{0} visualizações",
   "{0} subscribers": "{0} inscritos",
-  "Skipped {0}": "Pulado: {0}"
+  "Skipped {0}": "Pulado: {0}",
+  "Always for {0}": "Sempre para {0}"
 }

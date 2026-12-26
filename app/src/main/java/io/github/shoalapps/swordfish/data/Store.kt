@@ -71,6 +71,8 @@ data class Settings(
     // Player
     val rememberSpeed: Boolean = false,
     val defaultSpeed: Float = 1f,
+    /** Channels with a speed of their own, by [channelKey]. */
+    val channelSpeeds: Map<String, Float> = emptyMap(),
     val doubleTapSeconds: Int = 10,
     /** Brightness and volume by swiping in full screen. Off, a swipe down leaves full screen. */
     val swipeGestures: Boolean = false,
@@ -89,7 +91,10 @@ data class Settings(
     // Updates
     /** Check GitHub once a day for a newer release. */
     val autoUpdate: Boolean = true,
-)
+) {
+    /** How fast a channel's videos start: at its own speed if it has one. */
+    fun speedFor(channelUrl: String?): Float = channelKey(channelUrl)?.let { channelSpeeds[it] } ?: defaultSpeed
+}
 
 /** Topics for the Learning feed: key, label, search phrases. */
 object LearningTopics {

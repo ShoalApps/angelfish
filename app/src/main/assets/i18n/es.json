@@ -652,5 +652,6 @@
   "Only the sound, which takes far less room": "Solo el sonido, que ocupa mucho menos",
   "Downloads are in the You tab": "Las descargas están en la pestaña «Tú»",
   "Everything here is already downloaded": "Ya está todo descargado",
-  "Skipped {0}": "Omitido: {0}"
+  "Skipped {0}": "Omitido: {0}",
+  "Always for {0}": "Siempre para {0}"
 }

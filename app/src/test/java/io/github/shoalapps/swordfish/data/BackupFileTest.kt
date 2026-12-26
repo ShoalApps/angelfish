@@ -15,7 +15,7 @@ class BackupFileTest {
     private fun Backup.on(now: Backup) = addedTo(now) { "new${ids++}" }
 
     private val full = Backup(
-        settings = Settings(theme = 2, pitchBlack = true), subs = listOf(otters), groups = listOf(group("1", "Animals", otters)),
+        settings = Settings(theme = 2, pitchBlack = true, channelSpeeds = mapOf("UCaaaaaaaaaaaaaaaaaaaaaa" to 1.5f)), subs = listOf(otters), groups = listOf(group("1", "Animals", otters)),
         hidden = listOf(HiddenChannel(bread.url, "Bread")), playlists = listOf(LocalPlaylist("p", "Best", listOf(a, b))),
         history = listOf(a), positions = listOf(WatchPosition(a, 60_000, 600_000, 5)), searches = listOf("otters"),
         moments = listOf(Moment("m", a, 42_000, "Here", 7)),
@@ -38,6 +38,11 @@ class BackupFileTest {
         assertEquals("the later position wins", 90_000L, once.positions.single().positionMs)
         assertEquals(listOf("Otters", "bread"), once.searches)
         assertEquals(once, full.on(once))
+    }
+
+    @Test fun speedsThatCannotBePlayedAreLeftOut() {
+        val read = Backup.decode("""{"app":"CuttleTube","version":1,"settings":{"channelSpeeds":{"@otters":1.5,"@bread":0,"@cats":900}}}""")
+        assertEquals(mapOf("@otters" to 1.5f), read.settings?.channelSpeeds)
     }
 
     @Test fun otherFilesAreRefused() {

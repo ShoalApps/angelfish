@@ -583,5 +583,6 @@
   "Downloads wait for Wi-Fi.": "다운로드는 Wi-Fi를 기다립니다.",
   "Only the sound, which takes far less room": "소리만 저장(공간을 훨씬 적게 차지함)",
   "Downloads are in the You tab": "다운로드는 '내 페이지' 탭에 있습니다",
-  "Everything here is already downloaded": "여기 있는 것은 모두 다운로드되었습니다"
+  "Everything here is already downloaded": "여기 있는 것은 모두 다운로드되었습니다",
+  "Always for {0}": "{0}에 항상 적용"
 }

@@ -1264,6 +1264,11 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
                             valueRange = MIN_SPEED..MAX_SPEED,
                             modifier = Modifier.padding(horizontal = 24.dp),
                         )
+                        val whose = vm.current?.takeIf { it.channelUrl != null }?.channelName.orEmpty()
+                        if (whose.isNotBlank()) {
+                            val kept = vm.keepsChannelSpeed(AppGraph.store.settings.collectAsState().value)
+                            SwitchRow(Icons.Rounded.Speed, "Always for $whose", kept) { vm.keepChannelSpeed(!kept) }
+                        }
                         listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 3f).forEach { sp ->
                             PickRow(if (sp == 1f) "Normal" else formatSpeed(sp), abs(sp - vm.speed) < 0.01f) { vm.changeSpeed(sp); onDismiss() }
                         }

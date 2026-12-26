@@ -710,7 +710,9 @@ class PlayerViewModel : ViewModel() {
         quality = preferredQuality().also { policyQuality = it }
         audioTracks = emptyList()
         audioTrackId = null
-        speed = store.settings.value.defaultSpeed
+        // A silent reload of the same video keeps the speed you picked.
+        if (!keepRecovered) speed = store.settings.value.speedFor(current?.channelUrl)
+        val startingSpeed = speed
         loading = true
         player.stop()
         player.clearMediaItems()
@@ -761,6 +763,8 @@ class PlayerViewModel : ViewModel() {
                     v.copy(channelAvatar = v.channelAvatar ?: prev?.channelAvatar, isShort = prev?.isShort == true || prev?.url?.contains("/shorts/") == true)
                 }
                 current = video
+                // A video opened from a link only now says whose it is. A speed picked meanwhile stays.
+                if (!keepRecovered && speed == startingSpeed) speed = store.settings.value.speedFor(video.channelUrl)
                 AppGraph.offline.watching(video)
                 related = io.github.shoalapps.swordfish.data.FeedFilter.apply(
                     i.relatedItems.filterIsInstance<StreamInfoItem>().map { it.toVideo() }
@@ -1008,7 +1012,19 @@ class PlayerViewModel : ViewModel() {
     fun changeSpeed(s: Float) {
         speed = s
         player.setPlaybackSpeed(s)
-        if (store.settings.value.rememberSpeed) store.updateSettings { it.copy(defaultSpeed = s) }
+        // On a channel with its own speed, that's the one you're changing.
+        if (keepsChannelSpeed(store.settings.value)) keepChannelSpeed(true)
+        else if (store.settings.value.rememberSpeed) store.updateSettings { it.copy(defaultSpeed = s) }
+    }
+
+    fun keepsChannelSpeed(settings: io.github.shoalapps.swordfish.data.Settings): Boolean =
+        io.github.shoalapps.swordfish.data.channelKey(current?.channelUrl) in settings.channelSpeeds
+
+    /** Starts all of this channel's videos at the speed this one plays at, or stops doing that. */
+    fun keepChannelSpeed(on: Boolean) {
+        val key = io.github.shoalapps.swordfish.data.channelKey(current?.channelUrl) ?: return
+        val now = speed
+        store.updateSettings { it.copy(channelSpeeds = if (on) it.channelSpeeds + (key to now) else it.channelSpeeds - key) }
     }
 
     /** Double speed while a finger is held on the video, then back to your own speed. Returns whether it's on. */
