@@ -640,5 +640,11 @@
   "Always for {0}": "Alltid för {0}",
   "Zoom to fill screen": "Zooma så att skärmen fylls",
   "Zoomed to fill": "Zoomad till hela skärmen",
-  "Original size": "Originalstorlek"
+  "Original size": "Originalstorlek",
+  "Show captions whenever a video has them": "Visa undertexter när en video har dem",
+  "Caption size": "Undertexternas storlek",
+  "Text size": "Textstorlek",
+  "Small": "Liten",
+  "Large": "Stor",
+  "Very large": "Mycket stor"
 }

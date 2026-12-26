@@ -629,5 +629,11 @@
   "Always for {0}": "{0} için her zaman",
   "Zoom to fill screen": "Ekranı dolduracak şekilde yakınlaştır",
   "Zoomed to fill": "Ekranı dolduruyor",
-  "Original size": "Orijinal boyut"
+  "Original size": "Orijinal boyut",
+  "Show captions whenever a video has them": "Videoda varsa altyazıları göster",
+  "Caption size": "Altyazı boyutu",
+  "Text size": "Metin boyutu",
+  "Small": "Küçük",
+  "Large": "Büyük",
+  "Very large": "Çok büyük"
 }

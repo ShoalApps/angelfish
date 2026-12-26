@@ -656,5 +656,11 @@
   "Always for {0}": "Siempre para {0}",
   "Zoom to fill screen": "Ampliar para llenar la pantalla",
   "Zoomed to fill": "Ampliado a toda la pantalla",
-  "Original size": "Tamaño original"
+  "Original size": "Tamaño original",
+  "Show captions whenever a video has them": "Mostrar subtítulos siempre que un vídeo los tenga",
+  "Caption size": "Tamaño de los subtítulos",
+  "Text size": "Tamaño del texto",
+  "Small": "Pequeño",
+  "Large": "Grande",
+  "Very large": "Muy grande"
 }
