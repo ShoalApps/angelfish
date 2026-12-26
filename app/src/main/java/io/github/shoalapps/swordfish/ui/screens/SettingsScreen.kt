@@ -61,8 +61,11 @@ import io.github.shoalapps.common.ui.LocalisedText as Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -72,10 +75,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -96,7 +101,9 @@ import io.github.shoalapps.swordfish.ui.components.openExternal
 import io.github.shoalapps.swordfish.ui.components.toast
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Search
 import io.github.shoalapps.common.ui.SupportCard
 import io.github.shoalapps.swordfish.AppLanguage
 
@@ -127,8 +134,8 @@ fun SettingsScreen(
     val backup = io.github.shoalapps.swordfish.ui.components.rememberBackup()
     val subscriptionTransfer = io.github.shoalapps.swordfish.ui.components.rememberSubscriptionTransfer()
 
-    SettingsScaffold("Settings", onBack) {
-        item(key = "support") {
+    SettingsScaffold("Settings", onBack, searchable = true) { search ->
+        if (search == null) item(key = "support") {
             val ctx = androidx.compose.ui.platform.LocalContext.current
             SupportCard(
                 title = AppLanguage.text("Support Cuttle Apps"),
@@ -138,7 +145,7 @@ fun SettingsScreen(
                 heartIcon = Icons.Rounded.Favorite,
             ) { openExternal(ctx, "https://liberapay.com/ShoalApps") }
         }
-        group("Account") {
+        group("Account", search = search) {
             if (signedIn) {
                 row { sh -> Row2(account?.name ?: "Signed in", account?.handle ?: "YouTube account", sh) {
                     TextButton(onClick = { AppGraph.signOut() }) { Text("Sign out") }
@@ -150,7 +157,7 @@ fun SettingsScreen(
             }
         }
 
-        group("Appearance") {
+        group("Appearance", search = search) {
             row { sh ->
                 val ctx = androidx.compose.ui.platform.LocalContext.current
                 val chosen = AppLanguage.chosen(ctx)
@@ -168,7 +175,7 @@ fun SettingsScreen(
             }
         }
 
-        group("Feed") {
+        group("Feed", search = search) {
             row { sh ->
                 Segmented("Home feed", listOf("Recommended", "Learning"), if (s.feedMode == "learning") 1 else 0, sh) { i ->
                     update { it.copy(feedMode = if (i == 1) "learning" else "recommended") }
@@ -176,7 +183,7 @@ fun SettingsScreen(
             }
             if (s.feedMode == "learning") {
                 row { sh ->
-                    Tile(sh) {
+                    Tile(sh, "Learning topics") {
                         Text("Learning topics", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(bottom = 8.dp))
                         TopicPicker(s.learningTopics) { t -> update { it.copy(learningTopics = t) } }
                     }
@@ -184,7 +191,7 @@ fun SettingsScreen(
             }
         }
 
-        group("Subscriptions") {
+        group("Subscriptions", search = search) {
             row { sh -> Link("Hidden channels", "Channels kept out of your feeds, search and suggestions", sh, onClick = onHiddenChannels) }
             row { sh ->
                 Link("Import subscriptions from a file", "A NewPipe file or subscriptions.csv from Google Takeout", sh) {
@@ -198,7 +205,7 @@ fun SettingsScreen(
             }
         }
 
-        group("Shorts") {
+        group("Shorts", search = search) {
             row { sh ->
                 Toggle("Turn off Shorts", "Hides the Shorts tab, shelves and Shorts in every feed", s.shortsDisabled, sh) { v ->
                     update { it.copy(shortsDisabled = v) }
@@ -231,7 +238,7 @@ fun SettingsScreen(
             }
         }
 
-        group("Video quality") {
+        group("Video quality", search = search) {
             row { sh ->
                 Link("On unmetered networks", "${s.qualityWifi}p", sh) {
                     choice = Choice("Quality on unmetered networks", qualityChoices(), s.qualityWifi.toString()) { v -> update { it.copy(qualityWifi = v.toInt()) } }
@@ -244,11 +251,11 @@ fun SettingsScreen(
             }
         }
 
-        group("Offline videos") {
+        group("Offline videos", search = search) {
             row { sh -> Toggle("Offline mode", "Show downloads and save account actions for later", s.offlineMode, sh) { v -> update { it.copy(offlineMode = v) } } }
             row { sh -> Toggle("Keep the current video offline", "Off by default. Downloads the whole video as you watch, when your connection has room, and removes it when you change videos", s.cacheCurrentVideo, sh) { v -> update { it.copy(cacheCurrentVideo = v) } } }
             row { sh ->
-                Tile(sh) {
+                Tile(sh, "Subscription videos to keep offline (0-50)") {
                     var count by remember(s.autoDownloadCount) { mutableStateOf(s.autoDownloadCount.toString()) }
                     OutlinedTextField(value = count, onValueChange = { value ->
                         if (value.isEmpty() || value.all { it.isDigit() } && value.length <= 2) {
@@ -264,7 +271,7 @@ fun SettingsScreen(
             row { sh -> Row2("Your downloads", "Open You to play, keep or remove offline videos", sh) {} }
         }
 
-        group("Notifications") {
+        group("Notifications", search = search) {
             row { sh -> Link("Default bell for new subscriptions", s.defaultNotifications.label, sh) {
                 choice = Choice("Default notification bell", io.github.shoalapps.swordfish.data.NotificationMode.entries.map { it.label to it.name }, s.defaultNotifications.name) { v -> update { it.copy(defaultNotifications = io.github.shoalapps.swordfish.data.NotificationMode.valueOf(v)) } }
             } }
@@ -274,18 +281,27 @@ fun SettingsScreen(
             row { sh -> Row2("Bell options", "All: new uploads. Personalised: the latest new upload per channel per check. None: no alerts. Checks run about every 30 minutes when Android allows; Data Saver pauses checks on metered networks.", sh) {} }
         }
 
-        group("Playback") {
+        group("Playback", search = search) {
             row { sh -> Toggle("Remember where I stopped", "Save watch positions on this device only", s.rememberWatchPositions, sh) { enabled ->
                 update { it.copy(rememberWatchPositions = enabled) }
                 if (!enabled) clearPositions = true
             } }
             row { sh -> Toggle("Autoplay", "Play the next video when one ends", s.autoplayNext, sh) { v -> update { it.copy(autoplayNext = v) } } }
             row { sh -> Toggle("Background play", "Keep audio playing with the screen off or app closed", s.backgroundPlay, sh) { v -> update { it.copy(backgroundPlay = v) } } }
+            row { sh -> Toggle("Captions", "Show captions whenever a video has them", s.captionsOn, sh) { v -> update { it.copy(captionsOn = v) } } }
+            row { sh ->
+                val sizes = io.github.shoalapps.swordfish.player.Captions.SIZES.map { it.first }
+                Link("Caption size", sizes.getOrElse(s.captionSize) { sizes[1] }, sh) {
+                    choice = Choice("Caption size", sizes.mapIndexed { i, name -> name to i.toString() }, s.captionSize.toString()) { v ->
+                        update { it.copy(captionSize = v.toInt()) }
+                    }
+                }
+            }
             row { sh -> Toggle("Picture-in-picture", "Shrink to a floating window when you leave the app", s.autoPip, sh) { v -> update { it.copy(autoPip = v) } } }
             row { sh -> Toggle("Ambient mode", "A soft glow of the video's colours around the player", s.ambientMode, sh) { v -> update { it.copy(ambientMode = v) } } }
         }
 
-        group("SponsorBlock") {
+        group("SponsorBlock", search = search) {
             row { sh -> Toggle("Skip segments", "Crowd-sourced skipping of sponsors and other filler", s.sponsorBlock, sh) { v -> update { it.copy(sponsorBlock = v) } } }
             if (s.sponsorBlock) {
                 SbCategories.all.forEach { cat ->
@@ -298,12 +314,12 @@ fun SettingsScreen(
             }
         }
 
-        group("Community") {
+        group("Community", search = search) {
             row { sh -> Toggle("DeArrow", "Replace clickbait titles and thumbnails", s.deArrow, sh) { v -> update { it.copy(deArrow = v) } } }
             row { sh -> Toggle("Return YouTube Dislike", "Show dislike counts", s.ryd, sh) { v -> update { it.copy(ryd = v) } } }
         }
 
-        group("Updates") {
+        group("Updates", search = search) {
             row { sh ->
                 val context = androidx.compose.ui.platform.LocalContext.current
                 if (io.github.shoalapps.swordfish.ShoalManager.installed(context)) {
@@ -318,7 +334,7 @@ fun SettingsScreen(
             }
         }
 
-        group("Data") {
+        group("Data", search = search) {
             row { sh ->
                 Link("Back up to a file", "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads", sh) {
                     if (!backup.busy) backup.save()
@@ -332,7 +348,7 @@ fun SettingsScreen(
             row { sh -> Link("Clear watch positions", "Remove all saved playback positions on this device", sh) { clearPositions = true } }
         }
 
-        group("More") {
+        group("More", search = search) {
             row { sh -> Link("What's new", "Changes in this version", sh) { io.github.shoalapps.swordfish.WhatsNew.open() } }
             row { sh ->
                 val context = androidx.compose.ui.platform.LocalContext.current
@@ -407,15 +423,6 @@ fun DeveloperSettingsScreen(onBack: () -> Unit) {
                 Link("Double-tap seek", "${s.doubleTapSeconds} seconds", sh) {
                     choice = Choice("Double-tap seek", listOf(5, 10, 15, 20, 30).map { "$it seconds" to it.toString() }, s.doubleTapSeconds.toString()) { v ->
                         update { it.copy(doubleTapSeconds = v.toInt()) }
-                    }
-                }
-            }
-            row { sh -> Toggle("Captions", "Show captions whenever a video has them", s.captionsOn, sh) { v -> update { it.copy(captionsOn = v) } } }
-            row { sh ->
-                val sizes = io.github.shoalapps.swordfish.player.Captions.SIZES.map { it.first }
-                Link("Caption size", sizes.getOrElse(s.captionSize) { sizes[1] }, sh) {
-                    choice = Choice("Caption size", sizes.mapIndexed { i, name -> name to i.toString() }, s.captionSize.toString()) { v ->
-                        update { it.copy(captionSize = v.toInt()) }
                     }
                 }
             }
@@ -664,13 +671,32 @@ fun MorphingAvatar(url: String, size: Dp) {
 // ---------------- Shared pieces ----------------
 
 @Composable
-private fun SettingsScaffold(title: String, onBack: () -> Unit, content: androidx.compose.foundation.lazy.LazyListScope.() -> Unit) {
+private fun SettingsScaffold(
+    title: String,
+    onBack: () -> Unit,
+    searchable: Boolean = false,
+    content: androidx.compose.foundation.lazy.LazyListScope.(SettingsSearch?) -> Unit,
+) {
+    // Null until you open the search box.
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    val found = remember { mutableIntStateOf(0) }
+    val search = query?.takeIf { it.isNotBlank() }?.let { SettingsSearch(it, found) }
+    androidx.activity.compose.BackHandler(query != null) { query = null }
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
             TopAppBar(
-                title = { Text(title) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
+                title = {
+                    val typed = query
+                    if (typed == null) Text(title) else SettingsSearchBox(typed) { query = it }
+                },
+                navigationIcon = {
+                    IconButton(onClick = { if (query != null) query = null else onBack() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") }
+                },
+                actions = {
+                    if (searchable && query == null) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Search, "Search settings") }
+                    else if (!query.isNullOrEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Rounded.Close, "Clear") }
+                },
             )
         },
     ) { pad ->
@@ -678,16 +704,70 @@ private fun SettingsScaffold(title: String, onBack: () -> Unit, content: android
         LazyColumn(
             Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()).wrapContentWidth().widthIn(max = 720.dp),
             contentPadding = listPadding(LocalBottomPadding.current),
-            content = content,
-        )
+        ) {
+            content(search)
+            if (search != null) item(key = "none") {
+                if (found.intValue == 0) Text("No matches", modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp))
+            }
+        }
     }
 }
 
 // The settings tiles come from the shared Cuttle Apps library (shoal-expressive), so every app looks the same.
-private typealias GroupBuilder = io.github.shoalapps.common.expressive.SettingsGroupBuilder
+private class Rows {
+    val all = mutableListOf<@Composable (ListItemShapes) -> Unit>()
+    fun row(content: @Composable (ListItemShapes) -> Unit) { all += content }
+}
 
-private fun androidx.compose.foundation.lazy.LazyListScope.group(title: String, showTitle: Boolean = true, build: GroupBuilder.() -> Unit) =
-    settingsGroup(title, showTitle, build)
+private fun androidx.compose.foundation.lazy.LazyListScope.group(
+    title: String,
+    showTitle: Boolean = true,
+    search: SettingsSearch? = null,
+    build: Rows.() -> Unit,
+) {
+    val rows = Rows().apply(build).all
+    if (search == null) return settingsGroup(title, showTitle) { rows.forEach { row(it) } }
+    item(key = "found-$title") {
+        CompositionLocalProvider(LocalSettingsSearch provides search.copy(group = title)) {
+            Column { rows.forEach { it(ListItemDefaults.segmentedShapes(0, 1)) } }
+        }
+    }
+}
+
+private val LocalSettingsSearch = compositionLocalOf<SettingsSearch?> { null }
+
+/** Shows a row as it is, or while searching only if it has the words you typed. */
+@Composable
+private fun Findable(vararg words: String?, content: @Composable () -> Unit) {
+    val search = LocalSettingsSearch.current
+    if (search == null) content()
+    else if (search.matches(words.filterNotNull(), AppLanguage::translate)) {
+        DisposableEffect(search.found) {
+            search.found.intValue++
+            onDispose { search.found.intValue-- }
+        }
+        Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { content() }
+    }
+}
+
+@Composable
+private fun SettingsSearchBox(typed: String, onType: (String) -> Unit) {
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    androidx.compose.material3.TextField(
+        value = typed,
+        onValueChange = onType,
+        singleLine = true,
+        placeholder = { Text("Search settings") },
+        colors = androidx.compose.material3.TextFieldDefaults.colors(
+            focusedContainerColor = Color.Transparent,
+            unfocusedContainerColor = Color.Transparent,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+        ),
+        modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("settingsSearch"),
+    )
+}
 
 @Composable
 private fun Section(title: String) = io.github.shoalapps.common.expressive.SettingsSection(title)
@@ -700,14 +780,14 @@ private fun Toggle(
     shapes: ListItemShapes,
     leading: (@Composable () -> Unit)? = null,
     onChange: (Boolean) -> Unit,
-) = io.github.shoalapps.common.expressive.SettingsToggle(title, body, checked, shapes, leading, onChange)
+) = Findable(title, body) { io.github.shoalapps.common.expressive.SettingsToggle(title, body, checked, shapes, leading, onChange) }
 
 @Composable
 private fun Link(title: String, body: String?, shapes: ListItemShapes, trailingArrow: Boolean = true, onClick: () -> Unit) =
-    io.github.shoalapps.common.expressive.SettingsLink(title, body, shapes, trailingArrow, onClick)
+    Findable(title, body) { io.github.shoalapps.common.expressive.SettingsLink(title, body, shapes, trailingArrow, onClick) }
 
 @Composable
-private fun Row2(title: String, body: String, shapes: ListItemShapes, trailing: @Composable () -> Unit) {
+private fun Row2(title: String, body: String, shapes: ListItemShapes, trailing: @Composable () -> Unit) = Findable(title, body) {
     SegmentedListItem(
         shapes = shapes,
         supportingContent = { Text(body) },
@@ -720,12 +800,12 @@ private fun Row2(title: String, body: String, shapes: ListItemShapes, trailing: 
 private fun tileColors() = io.github.shoalapps.common.expressive.settingsTileColors()
 
 @Composable
-private fun Tile(shapes: ListItemShapes, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) =
-    io.github.shoalapps.common.expressive.SettingsTile(shapes, content)
+private fun Tile(shapes: ListItemShapes, words: String? = null, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) =
+    Findable(words) { io.github.shoalapps.common.expressive.SettingsTile(shapes, content) }
 
 @Composable
 private fun Segmented(title: String, labels: List<String>, selected: Int, shapes: ListItemShapes, onSelect: (Int) -> Unit) {
-    Tile(shapes) {
+    Tile(shapes, (labels + title).joinToString("\n")) {
         Text(title, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(bottom = 8.dp))
         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
             labels.forEachIndexed { i, label ->
