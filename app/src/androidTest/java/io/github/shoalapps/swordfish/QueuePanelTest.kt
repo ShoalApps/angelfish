@@ -44,7 +44,7 @@ class QueuePanelTest {
 
     private fun drag(row: Int, downBy: Int) {
         val step = with(compose.density) { 76.dp.toPx() } * downBy / 10
-        compose.onAllNodesWithTag("queueHandle")[row].performTouchInput {
+        compose.onAllNodesWithTag("queueHandle", useUnmergedTree = true)[row].performTouchInput {
             down(center)
             // The first bit only tells the app that this is a drag.
             moveBy(Offset(0f, viewConfiguration.touchSlop * if (downBy > 0) 1 else -1))
