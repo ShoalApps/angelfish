@@ -687,5 +687,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Scegli Aggiungi alla coda nel menu di un video e verrà riprodotto dopo questo.",
   "Move up": "Sposta su",
   "Move down": "Sposta giù",
-  "Drag to reorder": "Trascina per riordinare"
+  "Drag to reorder": "Trascina per riordinare",
+  "Remove from playlist": "Rimuovi dalla playlist",
+  "Removed from playlist": "Rimosso dalla playlist"
 }

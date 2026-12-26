@@ -56,4 +56,13 @@ class LocalPlaylistsTest {
         assertNull(LocalPlaylists.read("broken", "{"))
         assertNull(LocalPlaylists.read("broken", """{"items":[]}"""))
     }
+
+    @Test fun anOrderOrARemovalCanBePutRight() {
+        val lists = LocalPlaylists(listOf(LocalPlaylist("one", "First", listOf(a, b, c))))
+        assertEquals(listOf(c, a, b), lists.reorder("one", listOf("c", "gone", "a")).playlists.single().items)
+        val without = lists.remove("one", b.id)
+        assertEquals(listOf(a, b, c), without.putBack("one", b, 1).playlists.single().items)
+        assertEquals(listOf(a, c, b), without.putBack("one", b, 9).playlists.single().items)
+        assertEquals("already back", listOf(a, b, c), lists.putBack("one", b, 0).playlists.single().items)
+    }
 }

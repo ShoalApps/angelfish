@@ -326,5 +326,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Wybierz Dodaj do kolejki w menu filmu, a zostanie odtworzony po tym.",
   "Move up": "Przesuń w górę",
   "Move down": "Przesuń w dół",
-  "Drag to reorder": "Przeciągnij, aby zmienić kolejność"
+  "Drag to reorder": "Przeciągnij, aby zmienić kolejność",
+  "Remove from playlist": "Usuń z playlisty",
+  "Removed from playlist": "Usunięto z playlisty"
 }

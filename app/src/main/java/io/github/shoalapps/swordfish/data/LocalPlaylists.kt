@@ -33,6 +33,16 @@ class LocalPlaylists(playlists: List<LocalPlaylist> = emptyList()) {
         if (from < 0 || to !in p.items.indices) p
         else p.copy(items = p.items.toMutableList().apply { add(to, removeAt(from)) })
     }
+    /** Puts the videos in the order of [ids]. Any it doesn't name, added in the meantime, stay at the end. */
+    fun reorder(id: String, ids: List<String>) = edit(id) { p ->
+        val place = ids.withIndex().associate { (i, v) -> v to i }
+        p.copy(items = p.items.sortedBy { place[it.id] ?: Int.MAX_VALUE })
+    }
+    /** Puts a removed video back at [index], or at the end if the list is now shorter. */
+    fun putBack(id: String, video: VideoItem, index: Int) = edit(id) { p ->
+        if (p.items.any { it.id == video.id }) p
+        else p.copy(items = p.items.toMutableList().apply { add(index.coerceIn(0, size), video) })
+    }
     private fun edit(id: String, change: (LocalPlaylist) -> LocalPlaylist) =
         LocalPlaylists(playlists.map { if (it.id == id) change(it) else it })
 

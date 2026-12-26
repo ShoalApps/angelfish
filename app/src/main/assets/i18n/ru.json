@@ -664,5 +664,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Выберите «Добавить в очередь» в меню видео, и оно включится после этого.",
   "Move up": "Переместить вверх",
   "Move down": "Переместить вниз",
-  "Drag to reorder": "Перетащите, чтобы изменить порядок"
+  "Drag to reorder": "Перетащите, чтобы изменить порядок",
+  "Remove from playlist": "Удалить из плейлиста",
+  "Removed from playlist": "Удалено из плейлиста"
 }

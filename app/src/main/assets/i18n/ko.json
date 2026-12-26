@@ -631,5 +631,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "동영상 메뉴에서 대기열에 추가를 선택하면 이 동영상 다음에 재생됩니다.",
   "Move up": "위로 이동",
   "Move down": "아래로 이동",
-  "Drag to reorder": "드래그하여 순서 변경"
+  "Drag to reorder": "드래그하여 순서 변경",
+  "Remove from playlist": "재생목록에서 삭제",
+  "Removed from playlist": "재생목록에서 삭제했습니다"
 }

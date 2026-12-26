@@ -302,6 +302,8 @@ class Store(context: Context) {
     fun deletePlaylist(id: String) = changePlaylists { it.delete(id) }
     fun addToPlaylist(id: String, item: VideoItem) = changePlaylists { it.add(id, item) }
     fun removeFromPlaylist(id: String, videoId: String) = changePlaylists { it.remove(id, videoId) }
+    fun reorderPlaylist(id: String, ids: List<String>) = changePlaylists { it.reorder(id, ids) }
+    fun putBackInPlaylist(id: String, video: VideoItem, index: Int) = changePlaylists { it.putBack(id, video, index) }
     fun moveInPlaylist(id: String, videoId: String, offset: Int) = changePlaylists { it.move(id, videoId, offset) }
 
     fun importPlaylists(incoming: LocalPlaylistCodec.Decoded): LocalPlaylistCodec.Imported {

@@ -690,5 +690,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Escolha Adicionar à fila no menu de um vídeo e ele será reproduzido a seguir a este.",
   "Move up": "Mover para cima",
   "Move down": "Mover para baixo",
-  "Drag to reorder": "Arraste para reordenar"
+  "Drag to reorder": "Arraste para reordenar",
+  "Remove from playlist": "Remover da playlist",
+  "Removed from playlist": "Removido da playlist"
 }

@@ -747,5 +747,7 @@
   "Choose Add to queue in a video's menu, and it plays after this one.": "Choose Add to queue in a video's menu, and it plays after this one.",
   "Move up": "Move up",
   "Move down": "Move down",
-  "Drag to reorder": "Drag to reorder"
+  "Drag to reorder": "Drag to reorder",
+  "Remove from playlist": "Remove from playlist",
+  "Removed from playlist": "Removed from playlist"
 }

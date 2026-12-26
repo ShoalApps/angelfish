@@ -1,5 +1,9 @@
 [
   {
+    "title": "Playlists, your way round",
+    "body": "Drag videos in your own playlists into any order by their handles, just like the queue. The three dots now remove a video, with an Undo, and can download it or play it next."
+  },
+  {
     "title": "Shorts without a connection",
     "body": "Opening Shorts just as your connection drops could close the app. It now stays open and tells you what's wrong."
   },
