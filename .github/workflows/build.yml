@@ -127,10 +127,8 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           # UI tests first (the ones that need YouTube itself are skipped here), then the screenshot tour.
-          # The emulator's own launcher sometimes freezes, and Android's box about it then takes the tests'
-          # swipes, so it is hidden. The tour reads this app's own freezes from the log.
           script: |
-            adb shell settings put global hide_error_dialogs 1
+            sh ci/hide_launcher_freezes.sh
             ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.notAnnotation=io.github.shoalapps.swordfish.NetworkTest
             python3 ci/smoke.py dist/CuttleTube-x86_64.apk dist/CuttleTube.apk dist/CuttleTube-arm64-v8a.apk
 

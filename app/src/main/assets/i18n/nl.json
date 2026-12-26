@@ -607,5 +607,9 @@
   "Length": "Lengte",
   "Order": "Volgorde",
   "Show results": "Resultaten tonen",
-  "Filters": "Filters"
+  "Filters": "Filters",
+  "Transcript": "Transcript",
+  "Search the transcript": "Zoeken in het transcript",
+  "Couldn't load the transcript": "Kan het transcript niet laden",
+  "Follow the video": "De video volgen"
 }

@@ -607,5 +607,9 @@
   "Length": "Länge",
   "Order": "Reihenfolge",
   "Show results": "Ergebnisse anzeigen",
-  "Filters": "Filter"
+  "Filters": "Filter",
+  "Transcript": "Transkript",
+  "Search the transcript": "Transkript durchsuchen",
+  "Couldn't load the transcript": "Transkript konnte nicht geladen werden",
+  "Follow the video": "Dem Video folgen"
 }

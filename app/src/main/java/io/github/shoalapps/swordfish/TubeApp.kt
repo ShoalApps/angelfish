@@ -214,6 +214,9 @@ object AppGraph {
         online.value = !io.github.shoalapps.swordfish.player.NetworkInfo.offline()
         runCatching {
             cm.registerDefaultNetworkCallback(object : android.net.ConnectivityManager.NetworkCallback() {
+                // Moving between Wi-Fi and mobile data: connections made on the old network would
+                // leave whatever uses them next waiting for an answer that can't come.
+                override fun onAvailable(network: android.net.Network) { scope.launch(Dispatchers.IO) { http.connectionPool.evictAll() } }
                 override fun onCapabilitiesChanged(network: android.net.Network, caps: android.net.NetworkCapabilities) {
                     online.value = caps.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) && !store.settings.value.offlineMode
                     io.github.shoalapps.swordfish.data.NetworkPolicy.changed()
@@ -222,7 +225,12 @@ object AppGraph {
                         if (online.value) { actions.reconnect(); actions.flush() }
                     }
                 }
-                override fun onLost(network: android.net.Network) { online.value = false; scope.launch { offline.reconcile() } }
+                override fun onLost(network: android.net.Network) {
+                    online.value = false
+                    // Say so now, instead of after each request has waited out its time limit.
+                    scope.launch(Dispatchers.IO) { http.dispatcher.cancelAll(); http.connectionPool.evictAll() }
+                    scope.launch { offline.reconcile() }
+                }
             })
         }
     }

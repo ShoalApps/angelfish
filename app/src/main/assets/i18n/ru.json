@@ -575,5 +575,9 @@
   "Length": "Длительность",
   "Order": "Порядок",
   "Show results": "Показать результаты",
-  "Filters": "Фильтры"
+  "Filters": "Фильтры",
+  "Transcript": "Расшифровка",
+  "Search the transcript": "Поиск по расшифровке",
+  "Couldn't load the transcript": "Не удалось загрузить расшифровку",
+  "Follow the video": "Следовать за видео"
 }

@@ -595,5 +595,9 @@
   "Length": "Duración",
   "Order": "Orden",
   "Show results": "Mostrar resultados",
-  "Filters": "Filtros"
+  "Filters": "Filtros",
+  "Transcript": "Transcripción",
+  "Search the transcript": "Buscar en la transcripción",
+  "Couldn't load the transcript": "No se pudo cargar la transcripción",
+  "Follow the video": "Seguir el vídeo"
 }

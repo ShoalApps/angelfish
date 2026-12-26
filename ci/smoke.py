@@ -193,9 +193,8 @@ def main():
     adb(f"shell pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     adb("shell settings put system screen_off_timeout 1800000")
     adb("shell svc power stayon true")
-    # The launcher's "isn't responding" box covers this app and takes its taps. Freezes of this app
-    # are read from the log instead.
-    adb("shell settings put global hide_error_dialogs 1")
+    # Freezes of this app are read from the log, since the boxes about them are hidden.
+    sh("sh ci/hide_launcher_freezes.sh")
     adb("logcat -c")
     W, H = size()
     note(f"screen {W}x{H}")

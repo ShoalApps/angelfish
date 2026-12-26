@@ -27,6 +27,7 @@ class FullScreenSwipeTest : TubeTest() {
         compose.mainClock.advanceTimeBy(1_000)
         Thread.sleep(1000)
         compose.mainClock.advanceTimeBy(500)
+        letOtherAppsWait(device)
     }
 
     private fun onScreen(): String = java.io.ByteArrayOutputStream().also { device.dumpWindowHierarchy(it) }.toString()

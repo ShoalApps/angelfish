@@ -75,5 +75,9 @@
   "Length": "Długość",
   "Order": "Kolejność",
   "Show results": "Pokaż wyniki",
-  "Filters": "Filtry"
+  "Filters": "Filtry",
+  "Transcript": "Transkrypcja",
+  "Search the transcript": "Szukaj w transkrypcji",
+  "Couldn't load the transcript": "Nie udało się wczytać transkrypcji",
+  "Follow the video": "Podążaj za filmem"
 }

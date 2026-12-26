@@ -636,5 +636,9 @@
   "Length": "Length",
   "Order": "Order",
   "Show results": "Show results",
-  "Filters": "Filters"
+  "Filters": "Filters",
+  "Transcript": "Transcript",
+  "Search the transcript": "Search the transcript",
+  "Couldn't load the transcript": "Couldn't load the transcript",
+  "Follow the video": "Follow the video"
 }

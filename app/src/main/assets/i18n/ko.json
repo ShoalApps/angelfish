@@ -583,5 +583,9 @@
   "Length": "길이",
   "Order": "정렬",
   "Show results": "결과 보기",
-  "Filters": "필터"
+  "Filters": "필터",
+  "Transcript": "스크립트",
+  "Search the transcript": "스크립트 검색",
+  "Couldn't load the transcript": "스크립트를 불러올 수 없습니다",
+  "Follow the video": "동영상 따라가기"
 }

@@ -586,5 +586,9 @@
   "Length": "Längd",
   "Order": "Ordning",
   "Show results": "Visa resultat",
-  "Filters": "Filter"
+  "Filters": "Filter",
+  "Transcript": "Transkription",
+  "Search the transcript": "Sök i transkriptionen",
+  "Couldn't load the transcript": "Det gick inte att läsa in transkriptionen",
+  "Follow the video": "Följ videon"
 }

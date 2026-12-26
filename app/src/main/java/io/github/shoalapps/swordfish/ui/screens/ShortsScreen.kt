@@ -381,8 +381,16 @@ class ShortsViewModel : ViewModel() {
             slotId[slot] = id
             ready.remove(id)
             slotJobs[slot] = viewModelScope.launch {
+                // Just after a connection goes, asking for an address can take half a minute to fail.
+                // The lookup carries on meanwhile, and clears the message if it gets through.
+                val waiting = launch {
+                    while (true) {
+                        delay(3_000)
+                        if (id == currentId && NetworkInfo.offline()) networkError = NetworkInfo.friendlyError(null as String?)
+                    }
+                }
                 try {
-                    val inf = info(id)
+                    val inf = try { info(id) } finally { waiting.cancel() }
                     val src = StreamPicker.buildSource(StreamPicker.pick(inf, io.github.shoalapps.swordfish.data.NetworkPolicy.quality()), inf)
                     if (src == null) { markFailed(id); return@launch }
                     if (slotId[slot] != id) return@launch

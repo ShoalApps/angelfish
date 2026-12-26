@@ -574,5 +574,9 @@
   "Length": "Uzunluk",
   "Order": "Sıralama",
   "Show results": "Sonuçları göster",
-  "Filters": "Filtreler"
+  "Filters": "Filtreler",
+  "Transcript": "Transkript",
+  "Search the transcript": "Transkriptte ara",
+  "Couldn't load the transcript": "Transkript yüklenemedi",
+  "Follow the video": "Videoyu takip et"
 }

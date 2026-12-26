@@ -600,5 +600,9 @@
   "Length": "Durata",
   "Order": "Ordine",
   "Show results": "Mostra risultati",
-  "Filters": "Filtri"
+  "Filters": "Filtri",
+  "Transcript": "Trascrizione",
+  "Search the transcript": "Cerca nella trascrizione",
+  "Couldn't load the transcript": "Impossibile caricare la trascrizione",
+  "Follow the video": "Segui il video"
 }
