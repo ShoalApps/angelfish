@@ -677,5 +677,15 @@
   "Added to queue": "Aggiunto alla coda",
   "Already playing or queued": "Già in riproduzione o in coda",
   "Added to playlist": "Aggiunto alla playlist",
-  "Already in playlist": "Già nella playlist"
+  "Already in playlist": "Già nella playlist",
+  "Queue": "Coda",
+  "Next": "Avanti",
+  "Save as playlist": "Salva come playlist",
+  "Saved as a playlist": "Salvata come playlist",
+  "Removed from the queue": "Rimosso dalla coda",
+  "Your queue is empty": "La tua coda è vuota",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Scegli Aggiungi alla coda nel menu di un video e verrà riprodotto dopo questo.",
+  "Move up": "Sposta su",
+  "Move down": "Sposta giù",
+  "Drag to reorder": "Trascina per riordinare"
 }

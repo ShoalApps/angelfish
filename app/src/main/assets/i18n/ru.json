@@ -654,5 +654,15 @@
   "Added to queue": "Добавлено в очередь",
   "Already playing or queued": "Уже идёт или в очереди",
   "Added to playlist": "Добавлено в плейлист",
-  "Already in playlist": "Уже в плейлисте"
+  "Already in playlist": "Уже в плейлисте",
+  "Queue": "Очередь",
+  "Next": "Далее",
+  "Save as playlist": "Сохранить как плейлист",
+  "Saved as a playlist": "Сохранено как плейлист",
+  "Removed from the queue": "Удалено из очереди",
+  "Your queue is empty": "Очередь пуста",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Выберите «Добавить в очередь» в меню видео, и оно включится после этого.",
+  "Move up": "Переместить вверх",
+  "Move down": "Переместить вниз",
+  "Drag to reorder": "Перетащите, чтобы изменить порядок"
 }

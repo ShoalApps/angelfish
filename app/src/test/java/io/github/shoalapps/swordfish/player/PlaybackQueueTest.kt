@@ -60,4 +60,17 @@ class PlaybackQueueTest {
         assertEquals(queue.items, PlaybackQueue(queue.items).items)
         assertTrue(PlaybackQueue().items.isEmpty())
     }
+
+    private fun named(vararg ids: String) = ids.map { VideoItem("https://youtu.be/$it", it, it, "") }
+
+    @Test fun reorderingKeepsLateArrivalsAtTheEnd() {
+        val queue = PlaybackQueue(named("a", "b", "c", "late"))
+        assertEquals(listOf("c", "a", "b", "late"), queue.reordered(listOf("c", "gone", "a", "b")).items.map { it.id })
+    }
+
+    @Test fun whatWasTakenAwayGoesBackInItsPlace() {
+        val queue = PlaybackQueue(named("a", "c", "new"))
+        assertEquals(listOf("a", "b", "c", "new"), queue.restored(named("a", "b", "c")).items.map { it.id })
+        assertEquals(listOf("b", "c", "new"), queue.restored(named("a", "b", "c"), "a").items.map { it.id })
+    }
 }

@@ -24,6 +24,16 @@ class PlaybackQueue(items: List<VideoItem> = emptyList()) {
         return PlaybackQueue(items.toMutableList().apply { add(to, removeAt(from)) })
     }
 
+    /** Puts the videos in the order of [ids]. Any it doesn't name, added in the meantime, stay at the end. */
+    fun reordered(ids: List<String>): PlaybackQueue {
+        val place = ids.withIndex().associate { (i, id) -> id to i }
+        return PlaybackQueue(items.sortedBy { place[it.id] ?: Int.MAX_VALUE })
+    }
+
+    /** Puts back what [before] had, in its order, keeping whatever was added since. */
+    fun restored(before: List<VideoItem>, currentId: String? = null) =
+        PlaybackQueue((before + items).filterNot { it.id == currentId })
+
     /** Ignore any stale copy of the current video before taking the next choice. */
     fun advance(currentId: String? = null): Pair<VideoItem?, PlaybackQueue> {
         val upcoming = items.filterNot { it.id == currentId }

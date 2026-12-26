@@ -674,5 +674,15 @@
   "Added to queue": "Tillagd i kön",
   "Already playing or queued": "Spelas redan eller ligger i kön",
   "Added to playlist": "Tillagd i spellistan",
-  "Already in playlist": "Finns redan i spellistan"
+  "Already in playlist": "Finns redan i spellistan",
+  "Queue": "Kö",
+  "Next": "Nästa",
+  "Save as playlist": "Spara som spellista",
+  "Saved as a playlist": "Sparad som spellista",
+  "Removed from the queue": "Borttagen från kön",
+  "Your queue is empty": "Din kö är tom",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Välj Lägg till i kön i en videos meny, så spelas den efter den här.",
+  "Move up": "Flytta upp",
+  "Move down": "Flytta ner",
+  "Drag to reorder": "Dra för att ändra ordning"
 }

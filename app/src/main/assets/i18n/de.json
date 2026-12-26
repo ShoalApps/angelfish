@@ -692,5 +692,15 @@
   "Added to queue": "Zur Warteschlange hinzugefügt",
   "Already playing or queued": "Läuft schon oder ist in der Warteschlange",
   "Added to playlist": "Zur Playlist hinzugefügt",
-  "Already in playlist": "Schon in der Playlist"
+  "Already in playlist": "Schon in der Playlist",
+  "Queue": "Warteschlange",
+  "Next": "Weiter",
+  "Save as playlist": "Als Playlist speichern",
+  "Saved as a playlist": "Als Playlist gespeichert",
+  "Removed from the queue": "Aus der Warteschlange entfernt",
+  "Your queue is empty": "Deine Warteschlange ist leer",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Wähle im Menü eines Videos „Zur Warteschlange hinzufügen“, dann läuft es nach diesem.",
+  "Move up": "Nach oben",
+  "Move down": "Nach unten",
+  "Drag to reorder": "Zum Sortieren ziehen"
 }

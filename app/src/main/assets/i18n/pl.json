@@ -316,5 +316,15 @@
   "Added to queue": "Dodano do kolejki",
   "Already playing or queued": "Już odtwarzany lub w kolejce",
   "Added to playlist": "Dodano do playlisty",
-  "Already in playlist": "Już jest na playliście"
+  "Already in playlist": "Już jest na playliście",
+  "Queue": "Kolejka",
+  "Next": "Następny",
+  "Save as playlist": "Zapisz jako playlistę",
+  "Saved as a playlist": "Zapisano jako playlistę",
+  "Removed from the queue": "Usunięto z kolejki",
+  "Your queue is empty": "Twoja kolejka jest pusta",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Wybierz Dodaj do kolejki w menu filmu, a zostanie odtworzony po tym.",
+  "Move up": "Przesuń w górę",
+  "Move down": "Przesuń w dół",
+  "Drag to reorder": "Przeciągnij, aby zmienić kolejność"
 }

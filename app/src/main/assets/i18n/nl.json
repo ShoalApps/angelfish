@@ -688,5 +688,15 @@
   "Added to queue": "Aan wachtrij toegevoegd",
   "Already playing or queued": "Wordt al afgespeeld of staat in de wachtrij",
   "Added to playlist": "Toegevoegd aan playlist",
-  "Already in playlist": "Staat al in de playlist"
+  "Already in playlist": "Staat al in de playlist",
+  "Queue": "Wachtrij",
+  "Next": "Volgende",
+  "Save as playlist": "Opslaan als playlist",
+  "Saved as a playlist": "Opgeslagen als playlist",
+  "Removed from the queue": "Uit de wachtrij verwijderd",
+  "Your queue is empty": "Je wachtrij is leeg",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Kies Aan wachtrij toevoegen in het menu van een video, dan wordt die hierna afgespeeld.",
+  "Move up": "Omhoog",
+  "Move down": "Omlaag",
+  "Drag to reorder": "Sleep om de volgorde te wijzigen"
 }
