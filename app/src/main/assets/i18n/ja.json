@@ -617,5 +617,18 @@
   "Take a break": "休憩する",
   "Keep watching": "視聴を続ける",
   "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "{0}分間続けて視聴しています。体を伸ばしたり、水を飲んだり、窓の外を眺めたりしましょう。",
-  "Search settings": "設定を検索"
+  "Search settings": "設定を検索",
+  "Not interested": "興味なし",
+  "Got it. You'll see less like this.": "わかりました。このような動画を減らします。",
+  "Videos you're not interested in": "興味のない動画",
+  "Clear them to let them be suggested again.": "消去すると、またおすすめに表示されるようになります。",
+  "Play next": "次に再生",
+  "Add to queue": "キューに追加",
+  "Add to playlist": "再生リストに追加",
+  "Playing next": "次に再生します",
+  "Already playing or next": "すでに再生中か、次に再生されます",
+  "Added to queue": "キューに追加しました",
+  "Already playing or queued": "すでに再生中か、キューにあります",
+  "Added to playlist": "再生リストに追加しました",
+  "Already in playlist": "すでに再生リストにあります"
 }

@@ -167,7 +167,7 @@ class SearchViewModel : ViewModel() {
                 if (io.github.shoalapps.swordfish.player.NetworkInfo.offline()) {
                     results = if (selectedFilter == "channels") emptyList() else io.github.shoalapps.swordfish.data.FeedFilter.apply(AppGraph.offline.videos.value.filter {
                         it.complete && (it.video.title.contains(q, true) || it.video.channelName.contains(q, true))
-                    }.map { it.video }).map { io.github.shoalapps.swordfish.data.Entry.Video(it) }
+                    }.map { it.video }, turnedDown = false).map { io.github.shoalapps.swordfish.data.Entry.Video(it) }
                     return@launch
                 }
                 val page = AppGraph.repo.search(q, filter = selectedFilter, options = options)

@@ -679,5 +679,18 @@
   "Take a break": "Pause machen",
   "Keep watching": "Weiterschauen",
   "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "Du schaust seit {0} Minuten am Stück. Streck dich, trink etwas Wasser oder sieh aus dem Fenster.",
-  "Search settings": "Einstellungen durchsuchen"
+  "Search settings": "Einstellungen durchsuchen",
+  "Not interested": "Kein Interesse",
+  "Got it. You'll see less like this.": "Alles klar. Du siehst weniger davon.",
+  "Videos you're not interested in": "Videos, die dich nicht interessieren",
+  "Clear them to let them be suggested again.": "Lösche sie, damit sie wieder vorgeschlagen werden können.",
+  "Play next": "Als Nächstes abspielen",
+  "Add to queue": "Zur Warteschlange hinzufügen",
+  "Add to playlist": "Zu Playlist hinzufügen",
+  "Playing next": "Wird als Nächstes abgespielt",
+  "Already playing or next": "Läuft schon oder kommt als Nächstes",
+  "Added to queue": "Zur Warteschlange hinzugefügt",
+  "Already playing or queued": "Läuft schon oder ist in der Warteschlange",
+  "Added to playlist": "Zur Playlist hinzugefügt",
+  "Already in playlist": "Schon in der Playlist"
 }

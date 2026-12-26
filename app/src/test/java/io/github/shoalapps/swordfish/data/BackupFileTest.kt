@@ -19,6 +19,7 @@ class BackupFileTest {
         hidden = listOf(HiddenChannel(bread.url, "Bread")), playlists = listOf(LocalPlaylist("p", "Best", listOf(a, b))),
         history = listOf(a), positions = listOf(WatchPosition(a, 60_000, 600_000, 5)), searches = listOf("otters"),
         moments = listOf(Moment("m", a, 42_000, "Here", 7)),
+        turnedDown = listOf(TurnedDown("ccccccccccc", bread.url, "Bread")),
     )
 
     @Test fun aFileBringsEverythingBack() {

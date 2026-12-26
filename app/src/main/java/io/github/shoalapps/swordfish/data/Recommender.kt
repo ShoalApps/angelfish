@@ -22,6 +22,7 @@ object Recommender {
     /**
      * Two suggestions, then one upload from a channel you follow, then one more suggestion and
      * something popular. Videos you've watched or were [shown] are left out, and no channel takes over.
+     * Each one [turnedDown] makes room for one fewer from its channel, though a channel you follow keeps one.
      */
     fun mix(
         suggested: List<List<VideoItem>>,
@@ -29,6 +30,7 @@ object Recommender {
         popular: List<VideoItem>,
         watched: Set<String>,
         shown: Set<String> = emptySet(),
+        turnedDown: List<TurnedDown> = emptyList(),
     ): List<VideoItem> {
         val suggestions = interleave(suggested).iterator()
         val uploads = following.iterator()
@@ -41,12 +43,14 @@ object Recommender {
             if (charts.hasNext()) ordered += charts.next()
         }
         val perChannel = mutableMapOf<String, Int>()
+        val declined = turnedDown.perChannel()
+        val followed = following.mapTo(HashSet()) { channelOf(it.channelUrl, it.channelName) }
         return ordered.distinctBy { it.id }.filter { v ->
-            if (v.id in watched || v.id in shown || v.isShort) return@filter false
-            val channel = channelKey(v.channelUrl) ?: v.channelName
+            if (v.id in watched || v.id in shown || v.isShort || turnedDown.has(v)) return@filter false
+            val channel = channelOf(v.channelUrl, v.channelName)
             val count = perChannel.getOrDefault(channel, 0)
             perChannel[channel] = count + 1
-            channel.isBlank() || count < PER_CHANNEL
+            channel.isBlank() || count < (PER_CHANNEL - (declined[channel] ?: 0)).coerceAtLeast(if (channel in followed) 1 else 0)
         }
     }
 

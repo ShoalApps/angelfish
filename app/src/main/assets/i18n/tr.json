@@ -650,5 +650,18 @@
   "Take a break": "Mola ver",
   "Keep watching": "İzlemeye devam et",
   "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "{0} dakikadır aralıksız izliyorsun. Esne, biraz su iç ya da pencereden dışarı bak.",
-  "Search settings": "Ayarlarda ara"
+  "Search settings": "Ayarlarda ara",
+  "Not interested": "İlgilenmiyorum",
+  "Got it. You'll see less like this.": "Anlaşıldı. Bunun gibi videoları daha az göreceksin.",
+  "Videos you're not interested in": "İlgilenmediğin videolar",
+  "Clear them to let them be suggested again.": "Yeniden önerilebilmeleri için bunları temizle.",
+  "Play next": "Sıradaki olarak oynat",
+  "Add to queue": "Sıraya ekle",
+  "Add to playlist": "Oynatma listesine ekle",
+  "Playing next": "Sırada bu var",
+  "Already playing or next": "Zaten oynuyor veya sırada",
+  "Added to queue": "Sıraya eklendi",
+  "Already playing or queued": "Zaten oynuyor veya sırada",
+  "Added to playlist": "Oynatma listesine eklendi",
+  "Already in playlist": "Zaten oynatma listesinde"
 }

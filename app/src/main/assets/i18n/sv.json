@@ -661,5 +661,18 @@
   "Take a break": "Ta en paus",
   "Keep watching": "Fortsätt titta",
   "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "Du har tittat i {0} minuter i sträck. Sträck på dig, drick lite vatten eller titta ut genom fönstret.",
-  "Search settings": "Sök i inställningar"
+  "Search settings": "Sök i inställningar",
+  "Not interested": "Inte intresserad",
+  "Got it. You'll see less like this.": "Uppfattat. Du får se mindre av sådant här.",
+  "Videos you're not interested in": "Videor du inte är intresserad av",
+  "Clear them to let them be suggested again.": "Rensa dem så att de kan föreslås igen.",
+  "Play next": "Spela härnäst",
+  "Add to queue": "Lägg till i kön",
+  "Add to playlist": "Lägg till i spellista",
+  "Playing next": "Spelas härnäst",
+  "Already playing or next": "Spelas redan eller är näst på tur",
+  "Added to queue": "Tillagd i kön",
+  "Already playing or queued": "Spelas redan eller ligger i kön",
+  "Added to playlist": "Tillagd i spellistan",
+  "Already in playlist": "Finns redan i spellistan"
 }

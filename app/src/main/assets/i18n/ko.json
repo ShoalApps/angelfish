@@ -608,5 +608,18 @@
   "Take a break": "쉬기",
   "Keep watching": "계속 보기",
   "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "{0}분 동안 계속 시청했습니다. 스트레칭을 하거나 물을 마시거나 창밖을 바라보세요.",
-  "Search settings": "설정 검색"
+  "Search settings": "설정 검색",
+  "Not interested": "관심 없음",
+  "Got it. You'll see less like this.": "알겠습니다. 이런 동영상을 줄일게요.",
+  "Videos you're not interested in": "관심 없는 동영상",
+  "Clear them to let them be suggested again.": "지우면 다시 추천될 수 있어요.",
+  "Play next": "다음에 재생",
+  "Add to queue": "대기열에 추가",
+  "Add to playlist": "재생목록에 추가",
+  "Playing next": "다음에 재생됩니다",
+  "Already playing or next": "이미 재생 중이거나 다음 순서입니다",
+  "Added to queue": "대기열에 추가했습니다",
+  "Already playing or queued": "이미 재생 중이거나 대기열에 있습니다",
+  "Added to playlist": "재생목록에 추가했습니다",
+  "Already in playlist": "이미 재생목록에 있습니다"
 }

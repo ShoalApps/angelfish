@@ -33,6 +33,7 @@ import io.github.shoalapps.swordfish.ui.components.listPadding
 @Composable
 fun HiddenChannelsScreen(onBack: () -> Unit) {
     val hidden by AppGraph.store.hiddenChannels.collectAsState()
+    val turnedDown by AppGraph.store.turnedDown.collectAsState()
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
@@ -46,6 +47,15 @@ fun HiddenChannelsScreen(onBack: () -> Unit) {
             Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()),
             contentPadding = listPadding(LocalBottomPadding.current),
         ) {
+            if (turnedDown.isNotEmpty()) item(key = "turnedDown") {
+                ListItem(
+                    headlineContent = { Text("Videos you're not interested in") },
+                    supportingContent = { Text("Clear them to let them be suggested again.") },
+                    trailingContent = { TextButton(onClick = { AppGraph.store.clearTurnedDown() }) { Text("Clear") } },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.animateItem(),
+                )
+            }
             if (hidden.isEmpty()) item {
                 EmptyState(
                     Icons.Rounded.VisibilityOff,
