@@ -81,6 +81,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ClosedCaption
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.SlowMotionVideo
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -1200,6 +1201,12 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
                             vm.audioTracks.firstOrNull { it.id == vm.audioTrackId }?.label ?: "Unavailable") {
                             if (vm.audioTracks.isNotEmpty()) page = "audio"
                         }
+                        val boost = io.github.shoalapps.swordfish.player.Sound.BOOSTS.getOrNull(settings.volumeBoost)?.first ?: "Off"
+                        OptionRow(
+                            Icons.Rounded.GraphicEq,
+                            "Sound",
+                            if (settings.volumeBoost > 0) boost else if (settings.skipSilence) "Skip silences" else "Normal",
+                        ) { page = "sound" }
                         OptionRow(
                             Icons.Rounded.ClosedCaption,
                             "Captions",
@@ -1268,6 +1275,26 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
                         }
                         listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 3f).forEach { sp ->
                             PickRow(if (sp == 1f) "Normal" else formatSpeed(sp), abs(sp - vm.speed) < 0.01f) { vm.changeSpeed(sp); onDismiss() }
+                        }
+                    }
+                    "sound" -> {
+                        SheetTitle("Sound") { page = "main" }
+                        SwitchRow(Icons.Rounded.GraphicEq, "Skip silences", settings.skipSilence) {
+                            AppGraph.store.updateSettings { it.copy(skipSilence = !it.skipSilence) }
+                        }
+                        Text(
+                            "Plays past the pauses. Good for talks and podcasts, less so for music.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                        Text(
+                            "Boost quiet videos",
+                            style = MaterialTheme.typography.titleSmall,
+                            modifier = Modifier.padding(start = 16.dp, top = 16.dp),
+                        )
+                        io.github.shoalapps.swordfish.player.Sound.BOOSTS.forEachIndexed { i, (name, _) ->
+                            PickRow(name, settings.volumeBoost == i) { AppGraph.store.updateSettings { it.copy(volumeBoost = i) } }
                         }
                     }
                     "captions" -> {

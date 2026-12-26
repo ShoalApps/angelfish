@@ -63,6 +63,7 @@ object PlayerHolder {
             .setLoadControl(SkipAware.loadControl())
             .setBandwidthMeter(NetworkPace.meter)
             .build()
+            .also(Sound::follow)
     }
 
     /** YouTube's servers, read through the cache that holds what plays after each skipped segment. */

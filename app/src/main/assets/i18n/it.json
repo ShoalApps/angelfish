@@ -649,5 +649,11 @@
   "Text size": "Dimensione del testo",
   "Small": "Piccola",
   "Large": "Grande",
-  "Very large": "Molto grande"
+  "Very large": "Molto grande",
+  "Sound": "Audio",
+  "Skip silences": "Salta i silenzi",
+  "Plays past the pauses. Good for talks and podcasts, less so for music.": "Salta le pause. Utile per conferenze e podcast, meno per la musica.",
+  "Boost quiet videos": "Alza il volume dei video bassi",
+  "Louder": "Più alto",
+  "Much louder": "Molto più alto"
 }
