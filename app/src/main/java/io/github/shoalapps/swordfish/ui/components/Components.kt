@@ -327,14 +327,17 @@ fun rememberChannelAvatar(channelUrl: String?): String? {
 
 /** The ⋮ menu on every video. [onRemove] adds "Remove from history" on the history screen. */
 @Composable
-fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> Unit)? = null) {
+fun VideoMenu(item: VideoItem, onChannel: ((String) -> Unit)?, onRemove: (() -> Unit)? = null, tint: Color = Color.Unspecified) {
     var showPlaylist by remember { mutableStateOf(false) }
     if (showPlaylist) AddToPlaylistDialog(item) { showPlaylist = false }
     val context = LocalContext.current
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.MoreVert, "More", Modifier.size(20.dp))
+            Icon(
+                Icons.Rounded.MoreVert, "More", Modifier.size(20.dp),
+                tint = if (tint == Color.Unspecified) androidx.compose.material3.LocalContentColor.current else tint,
+            )
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = RoundedCornerShape(16.dp)) {
             if (AppGraph.store.signedIn) {
