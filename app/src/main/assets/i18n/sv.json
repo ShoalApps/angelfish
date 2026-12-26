@@ -637,5 +637,8 @@
   "Only the sound, which takes far less room": "Bara ljudet, som tar mycket mindre plats",
   "Downloads are in the You tab": "Nedladdningarna finns på fliken ”Du”",
   "Everything here is already downloaded": "Allt här är redan nedladdat",
-  "Always for {0}": "Alltid för {0}"
+  "Always for {0}": "Alltid för {0}",
+  "Zoom to fill screen": "Zooma så att skärmen fylls",
+  "Zoomed to fill": "Zoomad till hela skärmen",
+  "Original size": "Originalstorlek"
 }

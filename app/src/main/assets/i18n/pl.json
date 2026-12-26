@@ -279,5 +279,8 @@
   "Electronics": "Elektronika",
   "Computing": "Informatyka",
   "Space": "Kosmos",
-  "Always for {0}": "Zawsze dla: {0}"
+  "Always for {0}": "Zawsze dla: {0}",
+  "Zoom to fill screen": "Powiększ, aby wypełnić ekran",
+  "Zoomed to fill": "Powiększono na cały ekran",
+  "Original size": "Oryginalny rozmiar"
 }

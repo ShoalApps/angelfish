@@ -319,8 +319,7 @@ fun PlayerSheet(
             Modifier.fillMaxSize().background(Color.Black)
                 .then(if (swipeControls) Modifier else Modifier.swipeDownToExit(exitFullscreen)),
         ) {
-            VideoSurface(vm, Modifier.fillMaxSize())
-            PlayerControls(vm, fullscreen = true, onCollapse = exitFullscreen)
+            FullscreenVideo(vm) { PlayerControls(vm, fullscreen = true, onCollapse = exitFullscreen) }
         }
         return
     }
@@ -661,12 +660,12 @@ private fun MiniInfo(vm: PlayerViewModel, modifier: Modifier) {
 
 /** Draws video onto a TextureView so it animates smoothly with the sheet. */
 @Composable
-fun VideoSurface(vm: PlayerViewModel, modifier: Modifier = Modifier) {
+fun VideoSurface(vm: PlayerViewModel, modifier: Modifier = Modifier, zoom: () -> Float = { 1f }) {
     Box(modifier.background(Color.Black).testTag("video-surface"), contentAlignment = Alignment.Center) {
         AndroidView(
             factory = { ctx -> TextureView(ctx).also { vm.player.setVideoTextureView(it) } },
             onRelease = { vm.player.clearVideoTextureView(it) },
-            modifier = Modifier.fillMaxSize().wrapContentSize().aspectRatio(vm.aspect),
+            modifier = Modifier.fillMaxSize().wrapContentSize().aspectRatio(vm.aspect).graphicsLayer { scaleX = zoom(); scaleY = zoom() },
         )
         // Show the thumbnail until the first video frame arrives, like the official app.
         androidx.compose.animation.AnimatedVisibility(!vm.firstFrame, enter = fadeIn(), exit = fadeOut()) {
@@ -1214,6 +1213,9 @@ private fun PlayerOptionsSheet(vm: PlayerViewModel, onDismiss: () -> Unit) {
                             "Repeat a section",
                             if (!canRepeat) "Unavailable" else sectionText(vm.repeat.startMs, vm.repeat.endMs),
                         ) { if (canRepeat) page = "repeat" }
+                        SwitchRow(Icons.Rounded.Fullscreen, "Zoom to fill screen", settings.fillScreen) {
+                            AppGraph.store.updateSettings { it.copy(fillScreen = !it.fillScreen) }
+                        }
                         SwitchRow(Icons.Rounded.Repeat, "Loop video", settings.loopVideo) { vm.toggleLoop() }
                         SwitchRow(Icons.Rounded.SlowMotionVideo, "Autoplay", settings.autoplayNext) { vm.toggleAutoplay() }
                         val item = vm.current

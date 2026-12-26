@@ -700,5 +700,8 @@
   "Only the sound, which takes far less room": "Only the sound, which takes far less room",
   "Downloads are in the You tab": "Downloads are in the You tab",
   "Everything here is already downloaded": "Everything here is already downloaded",
-  "Always for {0}": "Always for {0}"
+  "Always for {0}": "Always for {0}",
+  "Zoom to fill screen": "Zoom to fill screen",
+  "Zoomed to fill": "Zoomed to fill",
+  "Original size": "Original size"
 }

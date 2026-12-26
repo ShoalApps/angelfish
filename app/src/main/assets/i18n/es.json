@@ -653,5 +653,8 @@
   "Downloads are in the You tab": "Las descargas están en la pestaña «Tú»",
   "Everything here is already downloaded": "Ya está todo descargado",
   "Skipped {0}": "Omitido: {0}",
-  "Always for {0}": "Siempre para {0}"
+  "Always for {0}": "Siempre para {0}",
+  "Zoom to fill screen": "Ampliar para llenar la pantalla",
+  "Zoomed to fill": "Ampliado a toda la pantalla",
+  "Original size": "Tamaño original"
 }
