@@ -81,7 +81,8 @@ data class Backup(
             require(version in 1..VERSION) { "This backup is from a newer CuttleTube. Update the app, then try again." }
             return Backup(
                 settings = root["settings"]?.let { runCatching { json.decodeFromJsonElement<Settings>(it) }.getOrNull() }?.let {
-                    it.copy(defaultSpeed = it.defaultSpeed.takeIf { s -> s in 0.25f..4f } ?: 1f, autoDownloadCount = it.autoDownloadCount.coerceIn(0, 50))
+                    it.copy(defaultSpeed = it.defaultSpeed.takeIf { s -> s in 0.25f..4f } ?: 1f, autoDownloadCount = it.autoDownloadCount.coerceIn(0, 50),
+                        channelSpeeds = it.channelSpeeds.filterValues { s -> s in 0.25f..4f })
                 },
                 subs = root.each<Sub>("subs").filter { youtubeChannel(it.url) }.map { it.copy(avatar = picture(it.avatar)) },
                 groups = root.each<SubGroup>("groups").filter { it.id.isNotBlank() && it.name.isNotBlank() }.distinctBy { it.id },

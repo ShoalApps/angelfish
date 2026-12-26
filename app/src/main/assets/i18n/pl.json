@@ -278,5 +278,6 @@
   "Engineering": "Inżynieria",
   "Electronics": "Elektronika",
   "Computing": "Informatyka",
-  "Space": "Kosmos"
+  "Space": "Kosmos",
+  "Always for {0}": "Zawsze dla: {0}"
 }

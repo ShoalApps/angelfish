@@ -643,5 +643,6 @@
   "Downloads wait for Wi-Fi.": "Les téléchargements attendent le Wi-Fi.",
   "Only the sound, which takes far less room": "Le son seul, qui prend bien moins de place",
   "Downloads are in the You tab": "Les téléchargements sont dans l'onglet « Vous »",
-  "Everything here is already downloaded": "Tout est déjà téléchargé"
+  "Everything here is already downloaded": "Tout est déjà téléchargé",
+  "Always for {0}": "Toujours pour {0}"
 }

@@ -636,5 +636,6 @@
   "Downloads wait for Wi-Fi.": "Nedladdningar väntar på wifi.",
   "Only the sound, which takes far less room": "Bara ljudet, som tar mycket mindre plats",
   "Downloads are in the You tab": "Nedladdningarna finns på fliken ”Du”",
-  "Everything here is already downloaded": "Allt här är redan nedladdat"
+  "Everything here is already downloaded": "Allt här är redan nedladdat",
+  "Always for {0}": "Alltid för {0}"
 }
