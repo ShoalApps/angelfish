@@ -170,6 +170,18 @@ class YouTubeRepo : ChannelSource {
         )
     }
 
+    override suspend fun channelSearch(channel: ChannelDetails, query: String, page: Page?): ChannelPage = withContext(Dispatchers.IO) {
+        val id = channelIdOf(channel.url) ?: throw IllegalStateException("No id for this channel")
+        val (found, next) = ChannelSearch.page(yt, id, query, page)
+        ChannelPage(
+            videos = found.filterIsInstance<StreamInfoItem>().map { it.toVideo() }.map { v ->
+                // Results on a channel's page don't always repeat whose they are.
+                if (v.channelName.isBlank()) v.copy(channelName = channel.name, channelUrl = channel.url, channelAvatar = channel.avatar) else v
+            },
+            next = next,
+        )
+    }
+
     override suspend fun publicPlaylist(id: String, page: Page?): PlaylistPage = withContext(Dispatchers.IO) {
         val url = "https://www.youtube.com/playlist?list=$id"
         if (page == null) {

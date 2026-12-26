@@ -41,6 +41,7 @@ data class PlaylistPage(val title: String, val by: String, val count: Long, val 
 interface ChannelSource {
     suspend fun channel(url: String): ChannelDetails
     suspend fun channelTab(channel: ChannelDetails, tab: ChannelTab, page: Page? = null): ChannelPage
+    suspend fun channelSearch(channel: ChannelDetails, query: String, page: Page? = null): ChannelPage
     /** Later pages have only [PlaylistPage.videos] and [PlaylistPage.next]. */
     suspend fun publicPlaylist(id: String, page: Page? = null): PlaylistPage
 }

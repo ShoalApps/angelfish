@@ -3,16 +3,20 @@ package io.github.shoalapps.swordfish
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.shoalapps.swordfish.data.ChannelDetails
 import io.github.shoalapps.swordfish.data.ChannelPage
@@ -60,6 +64,9 @@ class ChannelScreenTest {
             else -> ChannelPage(listOf(video("Long swim")))
         }
 
+        override suspend fun channelSearch(channel: ChannelDetails, query: String, page: Page?) =
+            if (query == "nap") ChannelPage(listOf(video("Afternoon nap"))) else ChannelPage()
+
         override suspend fun publicPlaylist(id: String, page: Page?) =
             if (page == null) PlaylistPage("Best otters", "Otter Channel", 4, listOf(video("One"), video("Two")), Page("next"))
             else PlaylistPage("", "", -1, listOf(video("Three"), video("Four")), null)
@@ -100,6 +107,25 @@ class ChannelScreenTest {
         scrollTo("Best otters")
         compose.onNodeWithText("Best otters").performClick()
         assertEquals("PLotters123", playlist)
+    }
+
+    @Test fun searchingAChannelAndComingBack() {
+        val vm = ChannelViewModel(url, source)
+        compose.setContent { MaterialTheme { ChannelScreen(url, {}, {}, { _, _ -> }, {}, vm) } }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasContentDescription("Search this channel")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Search this channel").performClick()
+        compose.onNodeWithTag("channelSearch").performTextInput("nap")
+        compose.onNodeWithTag("channelSearch").performImeAction()
+        waitForText("Afternoon nap")
+        compose.onNodeWithText("Long swim").assertDoesNotExist()
+
+        compose.onNodeWithTag("channelSearch").performTextReplacement("otters on the moon")
+        compose.onNodeWithTag("channelSearch").performImeAction()
+        waitForText("No matches")
+
+        compose.onNodeWithContentDescription("Back").performClick()
+        waitForText("Videos")
+        scrollTo("Long swim")
     }
 
     @Test fun aSubscribedChannelCanStartAGroup() {
