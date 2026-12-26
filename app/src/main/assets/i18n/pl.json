@@ -96,7 +96,6 @@
   "Your queued videos will be replaced by this playlist.": "Ta playlista zastąpi filmy w Twojej kolejce.",
   "Replace": "Zastąp",
   "Back up to a file": "Utwórz kopię w pliku",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Ustawienia, subskrypcje, grupy, playlisty i historia. Bez logowania i pobranych filmów",
   "Restore from a file": "Przywróć z pliku",
   "Bring back a CuttleTube backup, here or on a new phone": "Odzyskaj kopię CuttleTube, tutaj lub na nowym telefonie",
   "Restore this backup?": "Przywrócić tę kopię?",
@@ -114,5 +113,18 @@
   "This is not a CuttleTube backup.": "To nie jest kopia CuttleTube.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Ta kopia pochodzi z nowszej wersji CuttleTube. Zaktualizuj aplikację i spróbuj ponownie.",
   "This file is too large to be a backup.": "Ten plik jest za duży jak na kopię.",
-  "Could not open the file picker. Please try again.": "Nie udało się otworzyć wyboru plików. Spróbuj ponownie."
+  "Could not open the file picker. Please try again.": "Nie udało się otworzyć wyboru plików. Spróbuj ponownie.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Ustawienia, subskrypcje, grupy, playlisty, momenty i historia. Bez logowania i pobranych filmów",
+  "Moments": "Momenty",
+  "Moments: {0}": "Momenty: {0}",
+  "Note, if you like": "Notatka, jeśli chcesz",
+  "No note": "Bez notatki",
+  "Save {0}": "Zapisz {0}",
+  "Saved: {0}": "Zapisane: {0}",
+  "Remove moment": "Usuń moment",
+  "No moments yet": "Nie ma jeszcze momentów",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Stuknij Momenty pod filmem, aby oznaczyć miejsce, w którym jesteś, i dodać notatkę.",
+  "Search moments": "Szukaj momentów",
+  "Share these moments": "Udostępnij te momenty",
+  "Points in videos you marked, with notes": "Oznaczone miejsca w filmach, z notatkami"
 }

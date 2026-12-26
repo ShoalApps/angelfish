@@ -624,7 +624,6 @@
   "Your queued videos will be replaced by this playlist.": "Esta playlist vai substituir os vídeos na tua fila.",
   "Replace": "Substituir",
   "Back up to a file": "Fazer cópia para um ficheiro",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Definições, subscrições, grupos, playlists e histórico. Não inclui o início de sessão nem as transferências",
   "Restore from a file": "Restaurar de um ficheiro",
   "Bring back a CuttleTube backup, here or on a new phone": "Recupera uma cópia do CuttleTube, aqui ou num telemóvel novo",
   "Restore this backup?": "Restaurar esta cópia?",
@@ -642,5 +641,18 @@
   "This is not a CuttleTube backup.": "Isto não é uma cópia do CuttleTube.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Esta cópia é de um CuttleTube mais recente. Atualiza a app e tenta novamente.",
   "This file is too large to be a backup.": "Este ficheiro é demasiado grande para ser uma cópia.",
-  "Could not open the file picker. Please try again.": "Não foi possível abrir o seletor de ficheiros. Tenta novamente."
+  "Could not open the file picker. Please try again.": "Não foi possível abrir o seletor de ficheiros. Tenta novamente.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Definições, subscrições, grupos, playlists, momentos e histórico. Não inclui o início de sessão nem as transferências",
+  "Moments": "Momentos",
+  "Moments: {0}": "Momentos: {0}",
+  "Note, if you like": "Nota, se quiseres",
+  "No note": "Sem nota",
+  "Save {0}": "Guardar {0}",
+  "Saved: {0}": "Guardados: {0}",
+  "Remove moment": "Remover momento",
+  "No moments yet": "Ainda não há momentos",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Toca em Momentos por baixo de um vídeo para marcar o ponto onde estás, com uma nota.",
+  "Search moments": "Procurar momentos",
+  "Share these moments": "Partilhar estes momentos",
+  "Points in videos you marked, with notes": "Pontos de vídeos que marcaste, com notas"
 }

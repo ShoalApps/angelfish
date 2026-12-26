@@ -596,7 +596,6 @@
   "Your queued videos will be replaced by this playlist.": "Этот плейлист заменит видео в вашей очереди.",
   "Replace": "Заменить",
   "Back up to a file": "Сохранить копию в файл",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Настройки, подписки, группы, плейлисты и история. Без входа в аккаунт и загрузок",
   "Restore from a file": "Восстановить из файла",
   "Bring back a CuttleTube backup, here or on a new phone": "Верните копию CuttleTube здесь или на новом телефоне",
   "Restore this backup?": "Восстановить эту копию?",
@@ -614,5 +613,18 @@
   "This is not a CuttleTube backup.": "Это не копия CuttleTube.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Эта копия из более новой версии CuttleTube. Обновите приложение и попробуйте снова.",
   "This file is too large to be a backup.": "Этот файл слишком велик для копии.",
-  "Could not open the file picker. Please try again.": "Не удалось открыть выбор файлов. Попробуйте ещё раз."
+  "Could not open the file picker. Please try again.": "Не удалось открыть выбор файлов. Попробуйте ещё раз.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Настройки, подписки, группы, плейлисты, моменты и история. Без входа в аккаунт и загрузок",
+  "Moments": "Моменты",
+  "Moments: {0}": "Моменты: {0}",
+  "Note, if you like": "Заметка, если хотите",
+  "No note": "Без заметки",
+  "Save {0}": "Сохранить {0}",
+  "Saved: {0}": "Сохранено: {0}",
+  "Remove moment": "Удалить момент",
+  "No moments yet": "Моментов пока нет",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Нажмите «Моменты» под видео, чтобы отметить текущее место и добавить заметку.",
+  "Search moments": "Поиск моментов",
+  "Share these moments": "Поделиться этими моментами",
+  "Points in videos you marked, with notes": "Отмеченные места в видео с заметками"
 }

@@ -597,7 +597,6 @@
   "Your queued videos will be replaced by this playlist.": "キュー内の動画がこの再生リストに置き換わります。",
   "Replace": "置き換える",
   "Back up to a file": "ファイルにバックアップ",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "設定、登録チャンネル、グループ、再生リスト、履歴。ログイン情報とダウンロードは含みません",
   "Restore from a file": "ファイルから復元",
   "Bring back a CuttleTube backup, here or on a new phone": "CuttleTubeのバックアップを、この端末や新しい端末に戻します",
   "Restore this backup?": "このバックアップを復元しますか？",
@@ -615,5 +614,18 @@
   "This is not a CuttleTube backup.": "これはCuttleTubeのバックアップではありません。",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "このバックアップは新しいバージョンのCuttleTubeのものです。アプリを更新してからお試しください。",
   "This file is too large to be a backup.": "バックアップにしてはファイルが大きすぎます。",
-  "Could not open the file picker. Please try again.": "ファイル選択画面を開けませんでした。もう一度お試しください。"
+  "Could not open the file picker. Please try again.": "ファイル選択画面を開けませんでした。もう一度お試しください。",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "設定、登録チャンネル、グループ、再生リスト、モーメント、履歴。ログイン情報とダウンロードは含みません",
+  "Moments": "モーメント",
+  "Moments: {0}": "モーメント: {0}",
+  "Note, if you like": "メモ（任意）",
+  "No note": "メモなし",
+  "Save {0}": "{0}を保存",
+  "Saved: {0}": "保存済み: {0}",
+  "Remove moment": "モーメントを削除",
+  "No moments yet": "モーメントはまだありません",
+  "Tap Moments under a video to mark the point you're at, with a note.": "動画の下の「モーメント」をタップすると、今の位置をメモ付きで保存できます。",
+  "Search moments": "モーメントを検索",
+  "Share these moments": "これらのモーメントを共有",
+  "Points in videos you marked, with notes": "動画の中で印を付けた場面とメモ"
 }

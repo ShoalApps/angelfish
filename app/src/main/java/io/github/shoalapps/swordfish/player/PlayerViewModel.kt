@@ -502,6 +502,12 @@ class PlayerViewModel : ViewModel() {
         load(item.url)
     }
 
+    /** Opens [item] at a point someone chose, wherever they last stopped. */
+    fun openAt(item: VideoItem, positionMs: Long) {
+        if (item.id == info?.id) { showSheet(1f); seekTo(positionMs) }
+        else open(item, expandSheet = true, startMs = positionMs)
+    }
+
     fun openUrl(url: String, startSec: Long = 0) {
         val id = videoIdOf(url)
         if (id == info?.id) {

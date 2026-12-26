@@ -604,7 +604,6 @@
   "Your queued videos will be replaced by this playlist.": "대기열의 동영상이 이 재생목록으로 바뀝니다.",
   "Replace": "바꾸기",
   "Back up to a file": "파일로 백업",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "설정, 구독, 그룹, 재생목록, 기록. 로그인 정보와 다운로드는 제외",
   "Restore from a file": "파일에서 복원",
   "Bring back a CuttleTube backup, here or on a new phone": "CuttleTube 백업을 이 휴대전화나 새 휴대전화로 되돌립니다",
   "Restore this backup?": "이 백업을 복원할까요?",
@@ -622,5 +621,18 @@
   "This is not a CuttleTube backup.": "CuttleTube 백업이 아닙니다.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "더 최신 버전의 CuttleTube에서 만든 백업입니다. 앱을 업데이트한 후 다시 시도하세요.",
   "This file is too large to be a backup.": "백업이라기에는 파일이 너무 큽니다.",
-  "Could not open the file picker. Please try again.": "파일 선택기를 열지 못했습니다. 다시 시도하세요."
+  "Could not open the file picker. Please try again.": "파일 선택기를 열지 못했습니다. 다시 시도하세요.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "설정, 구독, 그룹, 재생목록, 순간, 기록. 로그인 정보와 다운로드는 제외",
+  "Moments": "순간",
+  "Moments: {0}": "순간: {0}",
+  "Note, if you like": "메모(선택)",
+  "No note": "메모 없음",
+  "Save {0}": "{0} 저장",
+  "Saved: {0}": "저장됨: {0}",
+  "Remove moment": "순간 삭제",
+  "No moments yet": "아직 순간이 없습니다",
+  "Tap Moments under a video to mark the point you're at, with a note.": "동영상 아래의 순간을 탭하면 지금 위치를 메모와 함께 표시할 수 있습니다.",
+  "Search moments": "순간 검색",
+  "Share these moments": "이 순간들 공유",
+  "Points in videos you marked, with notes": "동영상에서 표시한 지점과 메모"
 }

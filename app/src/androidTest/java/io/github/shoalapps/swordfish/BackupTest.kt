@@ -49,6 +49,7 @@ class BackupTest {
         old.addHistory(video)
         old.recordWatchPosition(video, 60_000, 600_000)
         old.addSearch("otters")
+        old.saveMoment(video, 42_000, "The good part")
         old.setCookie("SAPISID=secret")
         val file = old.snapshot().encode()
         assertFalse(file.decodeToString().contains("secret"))
@@ -64,6 +65,7 @@ class BackupTest {
         assertEquals(listOf(video), restarted.history.value)
         assertEquals(60_000L, restarted.watchPositions.value.single().positionMs)
         assertEquals(listOf("otters"), restarted.searches.value)
+        assertEquals("The good part", restarted.moments.value.single().note)
         assertFalse(restarted.signedIn)
     } finally {
         made.forEach(context::deleteSharedPreferences)

@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -881,6 +882,7 @@ fun YouScreen(
     onSwitchChannel: () -> Unit,
     onAbout: () -> Unit,
     onLocalPlaylist: (String) -> Unit = {},
+    onMoments: () -> Unit = {},
     onHistory: () -> Unit = {},
     vm: YouViewModel = viewModel(),
 ) {
@@ -970,6 +972,16 @@ fun YouScreen(
                 }
             }
 
+            item(key = "moments") {
+                val moments by AppGraph.store.moments.collectAsState()
+                ListItem(
+                    headlineContent = { Text("Moments") },
+                    supportingContent = { Text(if (moments.isEmpty()) "Points in videos you marked, with notes" else "Saved: ${moments.size}") },
+                    leadingContent = { Icon(Icons.Rounded.BookmarkBorder, null) },
+                    colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+                    modifier = Modifier.padding(top = 12.dp).clickable(onClick = onMoments),
+                )
+            }
             item(key = "local-pl-head") { SectionHeader("Playlists", "New playlist") { newPlaylist = true } }
             item(key = "local-pl-note") {
                 Text("Saved on this phone", modifier = Modifier.padding(horizontal = 16.dp))

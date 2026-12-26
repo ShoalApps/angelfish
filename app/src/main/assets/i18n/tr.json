@@ -595,7 +595,6 @@
   "Your queued videos will be replaced by this playlist.": "Bu oynatma listesi, sıradaki videolarının yerini alacak.",
   "Replace": "Değiştir",
   "Back up to a file": "Dosyaya yedekle",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Ayarlar, abonelikler, gruplar, oynatma listeleri ve geçmiş. Oturumun ve indirilenler dahil değil",
   "Restore from a file": "Dosyadan geri yükle",
   "Bring back a CuttleTube backup, here or on a new phone": "Bir CuttleTube yedeğini burada veya yeni bir telefonda geri getir",
   "Restore this backup?": "Bu yedek geri yüklensin mi?",
@@ -613,5 +612,18 @@
   "This is not a CuttleTube backup.": "Bu bir CuttleTube yedeği değil.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Bu yedek daha yeni bir CuttleTube sürümünden. Uygulamayı güncelleyip tekrar dene.",
   "This file is too large to be a backup.": "Bu dosya bir yedek için çok büyük.",
-  "Could not open the file picker. Please try again.": "Dosya seçici açılamadı. Lütfen tekrar dene."
+  "Could not open the file picker. Please try again.": "Dosya seçici açılamadı. Lütfen tekrar dene.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Ayarlar, abonelikler, gruplar, oynatma listeleri, anlar ve geçmiş. Oturumun ve indirilenler dahil değil",
+  "Moments": "Anlar",
+  "Moments: {0}": "Anlar: {0}",
+  "Note, if you like": "İstersen not ekle",
+  "No note": "Not yok",
+  "Save {0}": "{0} anını kaydet",
+  "Saved: {0}": "Kaydedilen: {0}",
+  "Remove moment": "Anı kaldır",
+  "No moments yet": "Henüz an yok",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Bulunduğun noktayı notla işaretlemek için videonun altındaki Anlar'a dokun.",
+  "Search moments": "Anlarda ara",
+  "Share these moments": "Bu anları paylaş",
+  "Points in videos you marked, with notes": "Videolarda işaretlediğin noktalar, notlarla"
 }

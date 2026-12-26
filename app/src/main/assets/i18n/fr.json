@@ -627,7 +627,6 @@
   "Your queued videos will be replaced by this playlist.": "Cette playlist remplacera les vidéos de votre file d'attente.",
   "Replace": "Remplacer",
   "Back up to a file": "Sauvegarder dans un fichier",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Paramètres, abonnements, groupes, playlists et historique. Ni votre connexion ni les téléchargements",
   "Restore from a file": "Restaurer depuis un fichier",
   "Bring back a CuttleTube backup, here or on a new phone": "Retrouvez une sauvegarde CuttleTube, ici ou sur un autre téléphone",
   "Restore this backup?": "Restaurer cette sauvegarde ?",
@@ -645,5 +644,18 @@
   "This is not a CuttleTube backup.": "Ce n'est pas une sauvegarde CuttleTube.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Cette sauvegarde vient d'une version plus récente de CuttleTube. Mettez l'application à jour, puis réessayez.",
   "This file is too large to be a backup.": "Ce fichier est trop volumineux pour être une sauvegarde.",
-  "Could not open the file picker. Please try again.": "Impossible d'ouvrir le sélecteur de fichiers. Réessayez."
+  "Could not open the file picker. Please try again.": "Impossible d'ouvrir le sélecteur de fichiers. Réessayez.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Paramètres, abonnements, groupes, playlists, moments et historique. Ni votre connexion ni les téléchargements",
+  "Moments": "Moments",
+  "Moments: {0}": "Moments : {0}",
+  "Note, if you like": "Note, si vous voulez",
+  "No note": "Aucune note",
+  "Save {0}": "Enregistrer {0}",
+  "Saved: {0}": "Enregistrés : {0}",
+  "Remove moment": "Supprimer le moment",
+  "No moments yet": "Aucun moment pour l'instant",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Touchez Moments sous une vidéo pour marquer l'endroit où vous êtes, avec une note.",
+  "Search moments": "Rechercher des moments",
+  "Share these moments": "Partager ces moments",
+  "Points in videos you marked, with notes": "Les passages de vidéos que vous avez marqués, avec des notes"
 }
