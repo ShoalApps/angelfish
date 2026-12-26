@@ -1,0 +1,111 @@
+Performing Streamed Install
+Success
+screen 1080x2400
+network ready
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[shot] shots/01_home_light.png alive=True
+[check] home: found=['CuttleTube', 'Shorts', 'Subscriptions'] text=Choose feed | All | Music | Gaming | Podcasts | Live | 19:58 | 🚨 MAGA’s Most DERANGED SECRETS Are Starting to Spill After THIS! | I've Had It · 536K views · 3 days ago | More | 1:21:40 | Josh Johnson's comedy - Elon Musk Just Ended His Alliance With Trump… in 280 Characters 💔 | Stand Up Top · 355K views · 3 days ago | More | Shorts | CuttleTube | Notifications | Search | Home | Home | Shorts | Shorts | Subscriptions | Subscriptions | You | You
+[shot] shots/02_home_scrolled.png alive=True
+[shot] shots/03_home_back_up_immediate.png alive=True
+[shot] shots/04_player_opened.png alive=True
+[shot] shots/05_player_after_24s.png alive=True
+[check] player: found=['Try again', 'Comments', 'Share'] text=YouTube is asking this network to prove it isn't a bot. Try again, or switch between Wi-Fi and mobile data. | Try again | Open in YouTube | Minimise | Josh Johnson's comedy - Elon Musk Just Ended His Alliance With Trump… in 280 Characters 💔 | 3 days ago  ...more | Stand Up Top | Subscribe | Like | 4.8K | Dislike | 147 | Download | Share | Comments | 218 | This young man is funny, honest, and wise. | 1:17:55 | Josh Johnson's comedy - Canada Is Losing It Over the Name “Lake America” 😂 | Stand Up Top · 2d ago | More
+[tap] 'Download' at 625,1191
+[shot] shots/06_watch_page_scrolled.png alive=True
+[shot] shots/07_mini_player.png alive=True
+[tap] 'Search' at 1006,220
+[shot] shots/08_search_scrolled.png alive=True
+[crash-check] after search scroll alive=True
+[shot] shots/09_back_from_search.png alive=True
+[shot] shots/10_mini_reopened.png alive=True
+[crash-check] after reopening alive=True
+[shot] shots/11_collapsed_again.png alive=True
+[shot] shots/12_returned_to_app.png alive=True
+[crash-check] after leaving and returning alive=True
+[tap] 'Shorts' at 405,2300
+[shot] shots/13_shorts_first.png alive=True
+[shot] shots/14_shorts_second.png alive=True
+[shot] shots/15_shorts_third.png alive=True
+[shot] shots/16_subscriptions.png alive=True
+[tap] 'You' at 944,2300
+[shot] shots/17_you.png alive=True
+[check] you: found=['Settings', 'Downloads', 'History'] text=Enjoy your favourite videos | Sign in to see your feed, subscriptions, likes and Watch later. | Sign in | Downloads | Saved videos stay until you remove them. Automatic copies come from your subscriptions and change as they post. | 1:21:40 | Josh Johnson's comedy - Elon Musk Just Ended His Alliance With Trump… in 280 Characters 💔 | YouTube is asking this network to prove it isn't a bot. If you use a VPN, try without it, or switch between Wi-Fi and mobile data. | Retry | Cancel | History | See all | Videos you watch will appear here. | Moments | Points in videos you marked, with notes | Setting
+[tap] 'About CuttleTube' at 319,1874
+[shot] shots/18_about.png alive=True
+[shot] shots/19_about_morph_2s_later.png alive=True
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[shot] shots/20_about_after_taps.png alive=True
+[tap] 'Settings' at 229,1538
+[shot] shots/21_settings_top.png alive=True
+[shot] shots/22_settings_middle.png alive=True
+[shot] shots/23_settings_bottom.png alive=True
+[miss] could not find 'Developer settings'
+[tap] 'Home' at 134,2300
+[miss] could not find 'Choose feed'
+[miss] could not find 'Music'
+[shot] shots/24_search_results.png alive=True
+[tap] 'Filters' at 173,399
+[tap] 'This week' at 642,1287
+[tap] 'Over 20 minutes' at 598,1791
+[shot] shots/25_search_filters.png alive=True
+[tap] 'Show results' at 847,2211
+[shot] shots/26_search_filtered.png alive=True
+[search] lengths before [781, 513], over 20 minutes [1469, 1430]
+[shot] shots/27_channel.png alive=True
+[check] channel: found=['Playlists', 'Shorts', 'subscribers'] text=Google | 14M subscribers | Year in Search 2026 is here ✨ | Subscribe | Videos | Shorts | Live | Playlists | 9:49 | 2026 – Year in Search (Audio Described) | Google · 33K views · 9 days ago | More | Back | Google | Search this channel | YouTube is asking this network to prove it isn't a bot. Try again, or switch between Wi-Fi and mobile data. | Josh Johnson's comedy - Elon Musk Just Ended His Alliance With Trump… in 280 Characters 💔 | Stand Up Top | Play | Close
+[tap] 'Search this channel' at 1006,220
+[shot] shots/28_channel_search.png alive=True
+[check] after channel search: found=[] text=6:25 | Android Demo | Google · 359K views · 19 years ago | More | 0:31 | Here’s a first look at Android XR on glasses, with Gemini built-in 👀 | Google · 1.5M views · 1 year ago | More | 13:30 | Android XR | I/O 2025 Keynote | Google · 113K views · 1 year ago | More | 0:24 | Quickly share files between two @Android devices #QuickShare #Android #Google | Google · 1.1M views · 2 years ago | More | 27:45 | The Android Show: From OS to Intelligence System | Made by Google Podcast S9E5 | Google · 300K views · 7 months ago | More | 0:35 | The Gmail app for Android | Google · 31M views · 12 years ago 
+[check] after channel search: found=['Playlists'] text=Google | 14M subscribers | Year in Search 2026 is here ✨ | Subscribe | Videos | Shorts | Live | Playlists | 9:49 | 2026 – Year in Search (Audio Described) | Google · 33K views · 9 days ago | More | Back | Google | Search this channel | YouTube is asking this network to prove it isn't a bot. Try again, or switch between Wi-Fi and mobile data. | Josh Johnson's comedy - Elon Musk Just Ended His Alliance With Trump… in 280 Characters 💔 | Stand Up Top | Play | Close
+[tap] 'Shorts' at 347,1042
+[shot] shots/29_channel_shorts.png alive=True
+[tap] 'Playlists' at 749,1042
+[shot] shots/30_channel_playlists.png alive=True
+[tap] ' videos' at 566,1274
+[shot] shots/31_channel_playlist.png alive=True
+[check] playlist: found=['Play all'] text=Year in Search 2026 | Google | 18 videos | Play all | Shuffle | Download all | Save to this phone | 3:11 | 2026 — Year in Search | Google · 487M views · 2 weeks ago | More | 0:53 | Dolly Parton: The most searched country icon | Year in Search | Google and Dolly Parton · 31M views · 11 days ago | More | 0:13 | In 2026, Dune fans sandwalked to Search, making Dune: Part Three a top trending movie #YearInSearch | Google · 13M views · 12 days ago | More | 0:34 | In 2026, Sooryavanshi’s swing made him a top trending athlete 🏏 #YearInSearch | Google · 3.2M views · 2 weeks ago | More | 0:16 | In 2026,
+[shot] shots/32_home_dark.png alive=True
+[question] about error reports, answered
+[tap] 'Shorts' at 405,2300
+[shot] shots/33_shorts_dark.png alive=True
+[tap] 'Home' at 134,2300
+[shot] shots/34_mini_swiped_away.png alive=True
+[shot] shots/35_shortcut_search.png alive=True
+[launch] LaunchState: COLD TotalTime: 1021
+[launch] LaunchState: COLD TotalTime: 1086
+[launch] LaunchState: COLD TotalTime: 989
+[shot] shots/36_reopened_after_1s.png alive=True
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[shot] shots/37_reopened.png alive=True
+[shot] shots/38_opening_0.png alive=True
+[shot] shots/39_opening_1.png alive=True
+[shot] shots/40_opening_2.png alive=True
+[shot] shots/41_opening_3.png alive=True
+[shot] shots/42_opening_4.png alive=True
+[shot] shots/43_opening_5.png alive=True
+[shot] shots/44_opening_6.png alive=True
+[shot] shots/45_opening_7.png alive=True
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[blocked video] 12-26 23:16:11.317 W/StreamFallback( 6239): IOS_PRODUCER: Sign in to confirm you’re not a bot
+[blocked video] 12-26 23:16:11.420 W/StreamFallback( 6239): ANDROID: Sign in to confirm you’re not a bot
+[download] 12-26 23:16:51.212 W/VideoDownload( 6239): attempt 0: ay also be missing
+[download] 12-26 23:16:51.212 W/VideoDownload( 6239): ERROR: [youtube] vGTDDVnHxwY: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively ex
+[download] 12-26 23:17:30.132 W/VideoDownload( 6239): attempt 1: ay also be missing
+[download] 12-26 23:17:30.132 W/VideoDownload( 6239): ERROR: [youtube] vGTDDVnHxwY: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively ex
+[download] 12-26 23:18:34.738 W/VideoDownload( 6239): attempt 2: ay also be missing
+[download] 12-26 23:18:34.738 W/VideoDownload( 6239): ERROR: [youtube] vGTDDVnHxwY: Sign in to confirm you’re not a bot. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively ex
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[shot] shots/46_updated_CuttleTube.png alive=True
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[shot] shots/47_updated_CuttleTube-arm64-v8a.png alive=True
