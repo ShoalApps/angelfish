@@ -599,5 +599,12 @@
   "Transcript": "Transcripción",
   "Search the transcript": "Buscar en la transcripción",
   "Couldn't load the transcript": "No se pudo cargar la transcripción",
-  "Follow the video": "Seguir el vídeo"
+  "Follow the video": "Seguir el vídeo",
+  "New group": "Nuevo grupo",
+  "Edit group": "Editar grupo",
+  "Delete this group?": "¿Eliminar este grupo?",
+  "You stay subscribed to its channels.": "Sigues suscrito a sus canales.",
+  "Search channels": "Buscar canales",
+  "Name": "Nombre",
+  "Delete": "Eliminar"
 }

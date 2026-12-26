@@ -116,7 +116,10 @@ import io.github.shoalapps.swordfish.data.FeedFilter
 import io.github.shoalapps.swordfish.data.HomeCache
 import io.github.shoalapps.swordfish.data.LearningTopics
 import io.github.shoalapps.swordfish.data.Recommender
+import io.github.shoalapps.swordfish.data.SubGroup
 import io.github.shoalapps.swordfish.data.hides
+import io.github.shoalapps.swordfish.data.members
+import io.github.shoalapps.swordfish.data.videos
 import io.github.shoalapps.swordfish.ui.TabReselect
 import io.github.shoalapps.common.expressive.PolygonShape
 import io.github.shoalapps.swordfish.ui.components.VideoRow
@@ -671,6 +674,29 @@ class SubsViewModel : ViewModel() {
     private var loadedFor: Int = -1
     private var job: Job? = null
 
+    /** The open group, by id; null shows every subscription. */
+    var group by mutableStateOf<String?>(null)
+    var groupItems by mutableStateOf<List<VideoItem>>(emptyList())
+        private set
+    var groupLoading by mutableStateOf(false)
+        private set
+    private var groupJob: Job? = null
+
+    /** Shows what the feed has straight away, then adds each member's own uploads. */
+    fun loadGroup(g: SubGroup?) {
+        groupJob?.cancel()
+        groupItems = g?.videos(items, emptyList()).orEmpty()
+        groupLoading = false
+        // Signed out, the feed is already made of every channel's uploads.
+        if (g == null || !AppGraph.store.signedIn || io.github.shoalapps.swordfish.player.NetworkInfo.offline()) return
+        groupLoading = true
+        groupJob = viewModelScope.launch {
+            val uploads = AppGraph.repo.feed(g.members(AppGraph.store.subs.value))
+            groupItems = FeedFilter.apply(g.videos(items, uploads))
+            groupLoading = false
+        }
+    }
+
     init {
         viewModelScope.launch {
             AppGraph.store.hiddenChannels.collect { hidden -> items = items.filterNot { hidden.hides(it) } }
@@ -727,6 +753,27 @@ fun SubscriptionsScreen(
     val subs by AppGraph.store.subs.collectAsState()
     val cookie by AppGraph.store.cookie.collectAsState()
     LaunchedEffect(subs, cookie) { vm.loadIfNeeded() }
+    val groups by AppGraph.store.subGroups.collectAsState()
+    val group = groups.firstOrNull { it.id == vm.group }
+    LaunchedEffect(group, vm.items) { vm.loadGroup(group) }
+    var editing by remember { mutableStateOf<SubGroup?>(null) }
+    var creating by remember { mutableStateOf(false) }
+    if (creating || editing != null) io.github.shoalapps.swordfish.ui.components.SubGroupEditor(
+        editing,
+        subs,
+        onDismiss = { creating = false; editing = null },
+        onSave = { name, channels ->
+            val saved = SubGroup(editing?.id ?: java.util.UUID.randomUUID().toString(), name, channels)
+            AppGraph.store.saveSubGroup(saved)
+            vm.group = saved.id
+            creating = false; editing = null
+        },
+        onDelete = {
+            editing?.let { AppGraph.store.deleteSubGroup(it.id) }
+            vm.group = null
+            creating = false; editing = null
+        },
+    )
     val columns = feedColumns()
     val online by AppGraph.online.collectAsState()
     LaunchedEffect(online) { vm.load(false) }
@@ -776,7 +823,7 @@ fun SubscriptionsScreen(
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        items(subs, key = { it.url }) { s ->
+                        items(group?.members(subs) ?: subs, key = { it.url }) { s ->
                             Column(
                                 Modifier.width(64.dp).clickable { onChannel(s.url) },
                                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -793,14 +840,18 @@ fun SubscriptionsScreen(
                         }
                     }
                 }
-                if (vm.loading) item(key = "loading") { SkeletonCards() }
+                if (subs.isNotEmpty()) item(key = "groups") {
+                    io.github.shoalapps.swordfish.ui.components.SubGroupChips(groups, group, { vm.group = it?.id }, { editing = it }) { creating = true }
+                }
+                val shown = if (group == null) vm.items else vm.groupItems
+                if (vm.loading || (shown.isEmpty() && group != null && vm.groupLoading)) item(key = "loading") { SkeletonCards() }
                 else if (vm.error != null) item(key = "error") { ErrorState(vm.error!!, { vm.load(false) }) }
-                else if (vm.items.isEmpty()) item(key = "empty") {
+                else if (shown.isEmpty()) item(key = "empty") {
                     EmptyState(Icons.Rounded.Subscriptions, "No new videos", "Pull down to check again.")
                 }
                 else {
                     // Shorts go in their own row, as on Home, rather than as tall thumbnails in the grid.
-                    val (shorts, videos) = vm.items.partition { it.isShort }
+                    val (shorts, videos) = shown.partition { it.isShort }
                     val s = AppGraph.store.settings.value
                     if (shorts.isNotEmpty() && !s.shortsDisabled && !s.hideShortsShelf) {
                         item(key = "shorts") { ShortsShelf(shorts.take(20), onShorts) }

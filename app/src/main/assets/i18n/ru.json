@@ -579,5 +579,12 @@
   "Transcript": "Расшифровка",
   "Search the transcript": "Поиск по расшифровке",
   "Couldn't load the transcript": "Не удалось загрузить расшифровку",
-  "Follow the video": "Следовать за видео"
+  "Follow the video": "Следовать за видео",
+  "New group": "Новая группа",
+  "Edit group": "Изменить группу",
+  "Delete this group?": "Удалить эту группу?",
+  "You stay subscribed to its channels.": "Подписки на её каналы сохранятся.",
+  "Search channels": "Поиск каналов",
+  "Name": "Название",
+  "Delete": "Удалить"
 }

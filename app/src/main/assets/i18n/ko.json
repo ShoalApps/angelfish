@@ -587,5 +587,12 @@
   "Transcript": "스크립트",
   "Search the transcript": "스크립트 검색",
   "Couldn't load the transcript": "스크립트를 불러올 수 없습니다",
-  "Follow the video": "동영상 따라가기"
+  "Follow the video": "동영상 따라가기",
+  "New group": "새 그룹",
+  "Edit group": "그룹 수정",
+  "Delete this group?": "이 그룹을 삭제할까요?",
+  "You stay subscribed to its channels.": "채널 구독은 그대로 유지됩니다.",
+  "Search channels": "채널 검색",
+  "Name": "이름",
+  "Delete": "삭제"
 }

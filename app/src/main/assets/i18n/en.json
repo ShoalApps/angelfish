@@ -640,5 +640,12 @@
   "Transcript": "Transcript",
   "Search the transcript": "Search the transcript",
   "Couldn't load the transcript": "Couldn't load the transcript",
-  "Follow the video": "Follow the video"
+  "Follow the video": "Follow the video",
+  "New group": "New group",
+  "Edit group": "Edit group",
+  "Delete this group?": "Delete this group?",
+  "You stay subscribed to its channels.": "You stay subscribed to its channels.",
+  "Search channels": "Search channels",
+  "Name": "Name",
+  "Delete": "Delete"
 }

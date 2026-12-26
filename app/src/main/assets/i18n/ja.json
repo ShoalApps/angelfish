@@ -580,5 +580,12 @@
   "Transcript": "文字起こし",
   "Search the transcript": "文字起こしを検索",
   "Couldn't load the transcript": "文字起こしを読み込めませんでした",
-  "Follow the video": "動画に合わせる"
+  "Follow the video": "動画に合わせる",
+  "New group": "新しいグループ",
+  "Edit group": "グループを編集",
+  "Delete this group?": "このグループを削除しますか？",
+  "You stay subscribed to its channels.": "チャンネルの登録はそのまま残ります。",
+  "Search channels": "チャンネルを検索",
+  "Name": "名前",
+  "Delete": "削除"
 }
