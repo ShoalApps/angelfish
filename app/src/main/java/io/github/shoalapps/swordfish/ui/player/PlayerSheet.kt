@@ -296,7 +296,7 @@ fun PlayerSheet(
     }
 
     if (wide) {
-        WideSheet(vm, bottomBarVisible, onChannel, back.value)
+        WideSheet(vm, bottomBarVisible, onChannel, onPlaylist, back.value)
         return
     }
 
@@ -446,6 +446,7 @@ fun PlayerSheet(
                     WatchDetails(
                         vm,
                         onChannel,
+                        onPlaylist,
                         Modifier
                             .weight(1f)
                             .alpha(p)
@@ -486,7 +487,7 @@ fun PlayerSheet(
  * watch page, video and details on the left and related videos down the right.
  */
 @Composable
-private fun WideSheet(vm: PlayerViewModel, bottomBarVisible: Boolean, onChannel: (String) -> Unit, back: Float) {
+private fun WideSheet(vm: PlayerViewModel, bottomBarVisible: Boolean, onChannel: (String) -> Unit, onPlaylist: (String) -> Unit, back: Float) {
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
@@ -552,7 +553,7 @@ private fun WideSheet(vm: PlayerViewModel, bottomBarVisible: Boolean, onChannel:
                         }
                         if (p < 0.05f) MiniCardOverlay(vm)
                     }
-                    if (p > 0.02f) WatchDetails(vm, onChannel, Modifier.weight(1f).alpha(p), includeRelated = false)
+                    if (p > 0.02f) WatchDetails(vm, onChannel, onPlaylist, Modifier.weight(1f).alpha(p), includeRelated = false)
                 }
                 if (p > 0.02f) {
                     RelatedPane(
@@ -1359,7 +1360,7 @@ private fun rememberHtml(html: String?, onLink: (String) -> Unit): AnnotatedStri
 }
 
 @Composable
-private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, modifier: Modifier, includeRelated: Boolean = true) {
+private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, onPlaylist: (String) -> Unit, modifier: Modifier, includeRelated: Boolean = true) {
     val item = vm.current
     val info = vm.info
     val subs by AppGraph.store.subs.collectAsState()
