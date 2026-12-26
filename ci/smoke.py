@@ -363,6 +363,25 @@ def main():
     back()
     back()
 
+    # 10b. A channel opened from a link, its tabs, and one of its playlists
+    adb(f"shell am start -a android.intent.action.VIEW -d https://www.youtube.com/@Google -n {PKG}/.MainActivity")
+    time.sleep(12)
+    shot("channel")
+    if "Playlists" in check_text("channel", "Playlists", "Shorts", "subscribers"):
+        if tap("Shorts", exact=True, wait=8):
+            shot("channel_shorts")
+        tap("Playlists", exact=True, wait=8)
+        shot("channel_playlists")
+        require(re.search(r"\d+ videos", screen_text()), "A channel's playlists did not load")
+        tap(" videos", wait=10)
+        shot("channel_playlist")
+        require(check_text("playlist", "Play all"), "A channel's playlist did not open")
+        back()
+    else:
+        # YouTube may refuse this machine. Anything else is a broken page.
+        require(check_text("channel refused", "Try again"), "A channel link did not open its page")
+    back()
+
     # 11. Dark theme
     adb("shell cmd uimode night yes")
     time.sleep(6)

@@ -228,6 +228,7 @@ fun PlayerSheet(
     vm: PlayerViewModel,
     bottomBarVisible: Boolean,
     onChannel: (String) -> Unit,
+    onPlaylist: (String) -> Unit,
     /** Width of a navigation rail on the left, which the mini player keeps clear of. */
     startInset: androidx.compose.ui.unit.Dp = 0.dp,
 ) {
@@ -1388,6 +1389,11 @@ private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, modif
                 showDescription = false
                 showComments = false
                 onChannel(url2)
+            },
+            openPlaylist = { id ->
+                showDescription = false
+                showComments = false
+                onPlaylist(id)
             },
         )
     }

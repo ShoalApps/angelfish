@@ -647,5 +647,13 @@
   "You stay subscribed to its channels.": "You stay subscribed to its channels.",
   "Search channels": "Search channels",
   "Name": "Name",
-  "Delete": "Delete"
+  "Delete": "Delete",
+  "Play all": "Play all",
+  "Shuffle": "Shuffle",
+  "Save to this phone": "Save to this phone",
+  "Saved to your playlists": "Saved to your playlists",
+  "Add to group": "Add to group",
+  "Replace queue?": "Replace queue?",
+  "Your queued videos will be replaced by this playlist.": "Your queued videos will be replaced by this playlist.",
+  "Replace": "Replace"
 }

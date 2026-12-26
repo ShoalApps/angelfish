@@ -618,5 +618,13 @@
   "You stay subscribed to its channels.": "Je blijft geabonneerd op de kanalen.",
   "Search channels": "Kanalen zoeken",
   "Name": "Naam",
-  "Delete": "Verwijderen"
+  "Delete": "Verwijderen",
+  "Play all": "Alles afspelen",
+  "Shuffle": "Shuffle",
+  "Save to this phone": "Opslaan op deze telefoon",
+  "Saved to your playlists": "Opgeslagen bij je playlists",
+  "Add to group": "Toevoegen aan groep",
+  "Replace queue?": "Wachtrij vervangen?",
+  "Your queued videos will be replaced by this playlist.": "Deze playlist vervangt de video's in je wachtrij.",
+  "Replace": "Vervangen"
 }

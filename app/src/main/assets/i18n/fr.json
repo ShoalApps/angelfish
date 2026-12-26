@@ -617,5 +617,13 @@
   "You stay subscribed to its channels.": "Vous restez abonné à ses chaînes.",
   "Search channels": "Rechercher des chaînes",
   "Name": "Nom",
-  "Delete": "Supprimer"
+  "Delete": "Supprimer",
+  "Play all": "Tout lire",
+  "Shuffle": "Aléatoire",
+  "Save to this phone": "Enregistrer sur ce téléphone",
+  "Saved to your playlists": "Enregistrée dans vos playlists",
+  "Add to group": "Ajouter à un groupe",
+  "Replace queue?": "Remplacer la file d'attente ?",
+  "Your queued videos will be replaced by this playlist.": "Cette playlist remplacera les vidéos de votre file d'attente.",
+  "Replace": "Remplacer"
 }

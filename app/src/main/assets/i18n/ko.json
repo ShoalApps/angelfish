@@ -594,5 +594,13 @@
   "You stay subscribed to its channels.": "채널 구독은 그대로 유지됩니다.",
   "Search channels": "채널 검색",
   "Name": "이름",
-  "Delete": "삭제"
+  "Delete": "삭제",
+  "Play all": "모두 재생",
+  "Shuffle": "셔플",
+  "Save to this phone": "이 휴대전화에 저장",
+  "Saved to your playlists": "내 재생목록에 저장됨",
+  "Add to group": "그룹에 추가",
+  "Replace queue?": "대기열을 바꿀까요?",
+  "Your queued videos will be replaced by this playlist.": "대기열의 동영상이 이 재생목록으로 바뀝니다.",
+  "Replace": "바꾸기"
 }

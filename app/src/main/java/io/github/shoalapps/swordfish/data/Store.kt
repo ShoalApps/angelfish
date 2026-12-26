@@ -243,6 +243,12 @@ class Store(context: Context) {
         return id
     }
 
+    /** Keeps a copy of a YouTube playlist with your own. */
+    fun savePlaylist(name: String, items: List<VideoItem>) {
+        val id = java.util.UUID.randomUUID().toString()
+        changePlaylists { LocalPlaylists(it.playlists + LocalPlaylist(id, name.ifBlank { "Playlist" }, items)) }
+    }
+
     fun renamePlaylist(id: String, name: String) = changePlaylists { it.rename(id, name) }
     fun deletePlaylist(id: String) = changePlaylists { it.delete(id) }
     fun addToPlaylist(id: String, item: VideoItem) = changePlaylists { it.add(id, item) }

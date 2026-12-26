@@ -587,5 +587,13 @@
   "You stay subscribed to its channels.": "チャンネルの登録はそのまま残ります。",
   "Search channels": "チャンネルを検索",
   "Name": "名前",
-  "Delete": "削除"
+  "Delete": "削除",
+  "Play all": "すべて再生",
+  "Shuffle": "シャッフル",
+  "Save to this phone": "このスマートフォンに保存",
+  "Saved to your playlists": "再生リストに保存しました",
+  "Add to group": "グループに追加",
+  "Replace queue?": "キューを置き換えますか？",
+  "Your queued videos will be replaced by this playlist.": "キュー内の動画がこの再生リストに置き換わります。",
+  "Replace": "置き換える"
 }

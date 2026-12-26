@@ -108,7 +108,6 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
@@ -586,24 +585,7 @@ private fun ShortsShelf(shorts: List<VideoItem>, onOpen: (VideoItem) -> Unit) {
         }
         LazyRow(contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             items(shorts, key = { it.id }) { s ->
-                Box(
-                    Modifier
-                        .width(168.dp)
-                        .aspectRatio(9f / 16f)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                        .clickable { onOpen(s) },
-                ) {
-                    AsyncImage(model = s.thumbnail, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    Box(
-                        Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(110.dp)
-                            .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.7f)))),
-                    )
-                    Column(Modifier.align(Alignment.BottomStart).padding(8.dp)) {
-                        Text(s.title, localise = false, color = Color.White, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        s.viewsText?.let { Text(it, color = Color.White.copy(alpha = 0.85f), style = MaterialTheme.typography.bodySmall, maxLines = 1) }
-                    }
-                }
+                io.github.shoalapps.swordfish.ui.components.ShortCard(s, Modifier.width(168.dp)) { onOpen(s) }
             }
         }
     }

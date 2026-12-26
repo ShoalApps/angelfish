@@ -166,6 +166,10 @@ class MainActivity : ComponentActivity() {
         val url = Regex("""https?://\S+""").find(text)?.value ?: return
         if (Regex("""(youtube\.com/(watch|shorts|live)|youtu\.be/)""").containsMatchIn(url)) {
             playerVm.openUrl(url, io.github.shoalapps.swordfish.ui.Links.startSeconds(url))
+        } else if (io.github.shoalapps.swordfish.ui.Links.isChannel(url)) {
+            pendingRoute.value = "channel/" + android.net.Uri.encode(url)
+        } else io.github.shoalapps.swordfish.ui.Links.playlistId(url)?.let {
+            pendingRoute.value = "public-playlist/$it"
         }
     }
 }

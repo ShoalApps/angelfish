@@ -8,13 +8,9 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
@@ -24,10 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Close
@@ -43,16 +36,11 @@ import io.github.shoalapps.common.ui.LocalisedIcon as Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import io.github.shoalapps.common.ui.LocalisedText as Text
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,35 +48,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil3.compose.AsyncImage
 import io.github.shoalapps.swordfish.AppGraph
-import io.github.shoalapps.swordfish.data.ChannelDetails
 import io.github.shoalapps.swordfish.data.Entry
-import io.github.shoalapps.swordfish.data.Sub
 import io.github.shoalapps.swordfish.data.VideoItem
-import io.github.shoalapps.swordfish.data.formatCount
 import io.github.shoalapps.swordfish.data.hides
-import io.github.shoalapps.swordfish.ui.components.Avatar
 import io.github.shoalapps.swordfish.ui.components.CenterLoading
 import io.github.shoalapps.swordfish.ui.components.ChannelRow
 import io.github.shoalapps.swordfish.ui.components.ErrorState
 import io.github.shoalapps.swordfish.ui.components.LocalBottomPadding
 import io.github.shoalapps.swordfish.ui.components.SkeletonCards
-import io.github.shoalapps.swordfish.ui.components.SubscribeButton
 import io.github.shoalapps.swordfish.ui.components.VideoCard
 import io.github.shoalapps.swordfish.ui.components.listPadding
 import io.github.shoalapps.swordfish.ui.components.feedColumns
@@ -390,163 +368,6 @@ fun SearchScreen(
                             if (vm.moreError) item { ErrorState("Couldn't load more results.", vm::loadMore) }
                         }
                     }
-                }
-            }
-        }
-    }
-}
-
-// ---------------- Channel ----------------
-
-class ChannelViewModel(private val url: String) : ViewModel() {
-    var details by mutableStateOf<ChannelDetails?>(null)
-        private set
-    var videos by mutableStateOf<List<VideoItem>>(emptyList())
-        private set
-    var loading by mutableStateOf(true)
-        private set
-    var loadingMore by mutableStateOf(false)
-        private set
-    var error by mutableStateOf<String?>(null)
-        private set
-    private var next: Page? = null
-
-    init { load() }
-
-    fun load() {
-        loading = true; error = null
-        viewModelScope.launch {
-            try {
-                if (io.github.shoalapps.swordfish.player.NetworkInfo.offline()) {
-                    videos = io.github.shoalapps.swordfish.data.FeedFilter.apply(AppGraph.offline.videos.value.filter {
-                        it.complete && it.video.channelUrl == url
-                    }.map { it.video }, hideChannels = false)
-                    val first = videos.firstOrNull()
-                    details = io.github.shoalapps.swordfish.data.ChannelDetails(url, first?.channelName ?: "Downloaded channel",
-                        first?.channelAvatar, null, -1, "Downloaded videos available offline", null)
-                    return@launch
-                }
-                val d = AppGraph.repo.channel(url)
-                details = d
-                d.videosTab?.let { tab ->
-                    val page = AppGraph.repo.channelVideos(tab)
-                    videos = page.items.distinctBy { v -> v.id }
-                    next = page.next
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                error = io.github.shoalapps.swordfish.player.NetworkInfo.friendlyError(e)
-            } finally {
-                loading = false
-            }
-        }
-    }
-
-    fun loadMore() {
-        val tab = details?.videosTab ?: return
-        val page = next ?: return
-        if (loadingMore) return
-        loadingMore = true
-        viewModelScope.launch {
-            runCatching { AppGraph.repo.channelVideos(tab, page) }.onSuccess {
-                videos = (videos + it.items).distinctBy { v -> v.id }
-                next = it.next
-            }
-            loadingMore = false
-        }
-    }
-}
-
-@Composable
-fun ChannelScreen(
-    url: String,
-    onBack: () -> Unit,
-    onVideo: (VideoItem) -> Unit,
-    vm: ChannelViewModel = viewModel(key = url) { ChannelViewModel(url) },
-) {
-    val subs by AppGraph.store.subs.collectAsState()
-    val columns = feedColumns()
-    val d = vm.details
-    val listState = io.github.shoalapps.swordfish.ui.components.rememberCachedListState()
-    val nearEnd by remember {
-        derivedStateOf {
-            val last = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
-            last >= listState.layoutInfo.totalItemsCount - 4
-        }
-    }
-    LaunchedEffect(nearEnd) { if (nearEnd) vm.loadMore() }
-
-    Scaffold(
-        contentWindowInsets = WindowInsets(0),
-        topBar = {
-            TopAppBar(
-                title = { Text(d?.name ?: "", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
-            )
-        },
-    ) { pad ->
-        LazyColumn(
-            Modifier.fillMaxSize().padding(top = pad.calculateTopPadding()),
-            state = listState,
-            contentPadding = listPadding(LocalBottomPadding.current),
-        ) {
-            if (d != null) {
-                item(key = "header") {
-                    Column {
-                        if (d.banner != null) {
-                            AsyncImage(
-                                model = d.banner,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier
-                                    .padding(horizontal = 12.dp)
-                                    .fillMaxWidth()
-                                    .aspectRatio(4.2f)
-                                    .clip(RoundedCornerShape(16.dp))
-                                    .background(MaterialTheme.colorScheme.surfaceContainerHighest),
-                            )
-                        }
-                        Row(
-                            Modifier.fillMaxWidth().padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            io.github.shoalapps.common.expressive.CookieAvatar(d.avatar, 80.dp)
-                            Column(Modifier.padding(start = 16.dp).weight(1f)) {
-                                Text(d.name, localise = false, style = MaterialTheme.typography.headlineSmall, maxLines = 2)
-                                if (d.subscribers >= 0) {
-                                    Text(
-                                        "${formatCount(d.subscribers)} subscribers",
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
-                        }
-                        if (!d.description.isNullOrBlank()) {
-                            Text(
-                                d.description,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(horizontal = 16.dp),
-                            )
-                        }
-                        Box(Modifier.fillMaxWidth().padding(16.dp)) {
-                            io.github.shoalapps.swordfish.ui.components.ChannelSubscribe(Sub(d.url, d.name, d.avatar))
-                        }
-                    }
-                }
-            }
-            when {
-                vm.loading -> item { SkeletonCards() }
-                vm.error != null -> item { ErrorState(vm.error!!, vm::load) }
-                else -> {
-                    videoGrid(vm.videos, columns) { v, _, mod ->
-                        VideoCard(v, { onVideo(v) }, null, mod, inGrid = columns > 1)
-                    }
-                    if (vm.loadingMore) item { CenterLoading() }
                 }
             }
         }
