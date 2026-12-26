@@ -1022,10 +1022,13 @@ fun PlayerControls(
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 48.dp),
         ) {
             val seg = vm.skipped
+            val label = seg?.let { SbCategories.of(it.category)?.label } ?: "Segment"
+            // Only English reads better in small letters here; German nouns, for one, keep their capital.
+            val skippedName = io.github.shoalapps.swordfish.AppLanguage.text(label).let { if (it == label) it.lowercase() else it }
             Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.secondaryContainer) {
                 Row(Modifier.padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "Skipped ${seg?.let { SbCategories.of(it.category)?.label?.lowercase() } ?: "segment"}",
+                        "Skipped $skippedName",
                         style = MaterialTheme.typography.labelLarge,
                     )
                     TextButton(onClick = vm::undoSkip) { Text("Undo") }
