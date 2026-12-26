@@ -54,7 +54,7 @@ class ChannelScreenTest {
 
     private val source = object : ChannelSource {
         override suspend fun channel(url: String) = ChannelDetails(
-            url, "Otter Channel", null, null, 1_200, null,
+            url, "Otter Channel", null, null, 1_200, "Otters.\n\nNew swims\non Fridays",
             listOf(ChannelTab.VIDEOS, ChannelTab.SHORTS, ChannelTab.PLAYLISTS)
                 .associateWith { ListLinkHandler(url, url, "id", listOf(it.name), "") },
         )
@@ -127,6 +127,14 @@ class ChannelScreenTest {
         compose.onNodeWithContentDescription("Back").performClick()
         waitForText("Videos")
         scrollTo("Long swim")
+    }
+
+    @Test fun aTapOpensAllOfTheDescription() {
+        val vm = ChannelViewModel(url, source)
+        compose.setContent { MaterialTheme { ChannelScreen(url, {}, {}, { _, _ -> }, {}, vm) } }
+        waitForText("Otters. New swims on Fridays")
+        compose.onNodeWithText("Otters. New swims on Fridays").performClick()
+        waitForText("Otters.\n\nNew swims\non Fridays")
     }
 
     @Test fun aSubscribedChannelCanStartAGroup() {

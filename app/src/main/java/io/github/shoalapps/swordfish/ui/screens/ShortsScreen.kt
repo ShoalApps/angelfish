@@ -808,7 +808,7 @@ private fun ShortPage(
                         CircleAction(Icons.Rounded.Share, "Share", false, onShare)
                     }
                 }
-                io.github.shoalapps.swordfish.ui.components.VideoMenu(item, onChannel)
+                io.github.shoalapps.swordfish.ui.components.VideoMenu(item, onChannel, tint = Color.White)
             }
         }
         if (isCurrent && player != null) {
@@ -833,8 +833,9 @@ private fun CircleAction(icon: ImageVector, label: String, active: Boolean, onCl
         Surface(
             onClick = onClick,
             shape = CircleShape,
-            color = if (active) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.55f),
-            contentColor = if (active) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+            // They lie on a video, whatever the theme, so they are white on dark like the words beside them.
+            color = if (active) MaterialTheme.colorScheme.primaryContainer else Color.Black.copy(alpha = 0.45f),
+            contentColor = if (active) MaterialTheme.colorScheme.onPrimaryContainer else Color.White,
             modifier = Modifier.size(48.dp).graphicsLayer { scaleX = pop.value; scaleY = pop.value },
         ) {
             Box(contentAlignment = Alignment.Center) { Icon(icon, label, Modifier.size(26.dp)) }

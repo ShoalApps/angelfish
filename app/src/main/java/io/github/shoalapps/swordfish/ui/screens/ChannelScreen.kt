@@ -346,10 +346,10 @@ private fun ChannelHeader(d: ChannelDetails) {
             )
         }
         Row(
-            Modifier.fillMaxWidth().padding(16.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            io.github.shoalapps.common.expressive.CookieAvatar(d.avatar, 80.dp)
+            io.github.shoalapps.common.expressive.CookieAvatar(d.avatar, 64.dp)
             Column(Modifier.padding(start = 16.dp).weight(1f)) {
                 Text(d.name, localise = false, style = MaterialTheme.typography.headlineSmall, maxLines = 2)
                 if (d.subscribers >= 0) {
@@ -361,22 +361,32 @@ private fun ChannelHeader(d: ChannelDetails) {
                 }
             }
         }
-        if (!d.description.isNullOrBlank()) {
-            Text(
-                d.description,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
-        }
+        if (!d.description.isNullOrBlank()) ChannelDescription(d.description)
         val sub = Sub(d.url, d.name, d.avatar)
-        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             ChannelSubscribe(sub)
             ChannelGroups(sub)
         }
     }
+}
+
+/** Two lines of what the channel says about itself, or all of it once you tap. */
+@Composable
+private fun ChannelDescription(text: String) {
+    var open by androidx.compose.runtime.saveable.rememberSaveable(text) { mutableStateOf(false) }
+    Text(
+        // Closed, blank lines would use up the two there are.
+        if (open) text.trim() else text.trim().replace(Regex("\\s+"), " "),
+        localise = false,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = if (open) Int.MAX_VALUE else 2,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { open = !open }
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+    )
 }
 
 @Composable
