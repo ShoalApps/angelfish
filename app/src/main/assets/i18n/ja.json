@@ -593,5 +593,8 @@
   "Only the sound, which takes far less room": "音声のみ（容量がずっと少なくなります）",
   "Downloads are in the You tab": "ダウンロードは「マイページ」タブにあります",
   "Everything here is already downloaded": "すべてダウンロード済みです",
-  "Always for {0}": "{0} では常にこの速度"
+  "Always for {0}": "{0} では常にこの速度",
+  "Zoom to fill screen": "画面全体に拡大",
+  "Zoomed to fill": "画面全体に拡大しました",
+  "Original size": "元のサイズ"
 }

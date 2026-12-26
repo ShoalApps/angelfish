@@ -626,5 +626,8 @@
   "Downloads are in the You tab": "İndirilenler “Siz” sekmesinde",
   "Everything here is already downloaded": "Buradaki her şey zaten indirildi",
   "Uploaded": "Yüklendi",
-  "Always for {0}": "{0} için her zaman"
+  "Always for {0}": "{0} için her zaman",
+  "Zoom to fill screen": "Ekranı dolduracak şekilde yakınlaştır",
+  "Zoomed to fill": "Ekranı dolduruyor",
+  "Original size": "Orijinal boyut"
 }

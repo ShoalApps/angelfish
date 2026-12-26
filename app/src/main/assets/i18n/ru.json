@@ -617,5 +617,8 @@
   "Only the sound, which takes far less room": "Только звук, он занимает гораздо меньше места",
   "Downloads are in the You tab": "Загрузки находятся на вкладке «Вы»",
   "Everything here is already downloaded": "Здесь всё уже скачано",
-  "Always for {0}": "Всегда для {0}"
+  "Always for {0}": "Всегда для {0}",
+  "Zoom to fill screen": "Увеличить на весь экран",
+  "Zoomed to fill": "Увеличено на весь экран",
+  "Original size": "Исходный размер"
 }

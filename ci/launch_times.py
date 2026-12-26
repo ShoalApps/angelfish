@@ -44,6 +44,11 @@ ready = {apk: [] for apk in sys.argv[1:]}
 missing = {apk: 0 for apk in sys.argv[1:]}
 for turn in range(4):
     for apk in sys.argv[1:] if turn % 2 == 0 else sys.argv[:0:-1]:
+        # The emulator's Android sometimes restarts itself, and can't install anything until it is back.
+        for _ in range(40):
+            if "package:android" in adb("shell", "pm", "list", "packages", "android"):
+                break
+            time.sleep(3)
         adb("uninstall", PKG)
         if "Success" not in adb("install", "-g", apk):
             print(f"[launch times] {apk} did not install")

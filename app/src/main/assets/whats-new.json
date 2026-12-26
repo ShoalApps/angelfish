@@ -1,5 +1,9 @@
 [
   {
+    "title": "Fill the whole screen",
+    "body": "In full screen, spread two fingers to zoom away the black bars, and pinch to see the whole picture again. It remembers which you like."
+  },
+  {
     "title": "The player follows your finger",
     "body": "A short swipe now shrinks or opens the player even if your finger slows before it lifts. Thank you to the person who tested it again."
   },

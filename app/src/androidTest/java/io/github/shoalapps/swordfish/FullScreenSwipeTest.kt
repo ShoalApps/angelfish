@@ -1,9 +1,14 @@
 package io.github.shoalapps.swordfish
 
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.UiDevice
 import io.github.shoalapps.swordfish.player.PlayerHolder
 import org.junit.After
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -59,6 +64,25 @@ class FullScreenSwipeTest : TubeTest() {
         } finally {
             compose.runOnUiThread { AppGraph.store.updateSettings { it.copy(swipeGestures = false) } }
         }
+    }
+
+    /** Two fingers on one line, from [from] to [to] of the screen's width on either side of the middle. */
+    private fun twoFingers(from: Float, to: Float) = compose.onNodeWithTag("fullscreenVideo").performTouchInput {
+        pinch(
+            center - Offset(width * from, 0f), center - Offset(width * to, 0f),
+            center + Offset(width * from, 0f), center + Offset(width * to, 0f),
+        )
+    }
+
+    private fun fills() = compose.runOnUiThread { AppGraph.store.settings.value.fillScreen }
+
+    @Test fun twoFingersFillTheScreenAndBack() {
+        enter()
+        twoFingers(0.1f, 0.3f)
+        assertTrue("spreading fills the screen", fills())
+        twoFingers(0.3f, 0.1f)
+        assertFalse("pinching shows it all again", fills())
+        assertTrue("and full screen stays", fullscreen())
     }
 
     @After fun closePlayer() { compose.runOnUiThread { vm.close() } }

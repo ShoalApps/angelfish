@@ -77,6 +77,8 @@ data class Settings(
     /** Brightness and volume by swiping in full screen. Off, a swipe down leaves full screen. */
     val swipeGestures: Boolean = false,
     val loopVideo: Boolean = false,
+    /** In full screen, crop the video a little instead of showing black bars. Pinching changes it. */
+    val fillScreen: Boolean = false,
     // Layout
     val compactFeed: Boolean = false,
     val hideRelated: Boolean = false,
