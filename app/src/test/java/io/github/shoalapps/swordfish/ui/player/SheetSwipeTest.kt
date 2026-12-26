@@ -28,6 +28,13 @@ class SheetSwipeTest {
         assertEquals(0f, swipe(0f, -20f, 500).target(0.03f, 700))
     }
 
+    @Test fun aFingerThatSlowsBeforeLiftingStillCounts() {
+        val down = SheetSwipe().apply { start(1f, 0); move(20f, 40); move(16f, 80); move(4f, 120); move(1f, 160) }
+        assertEquals(0f, down.target(0.95f, 270))
+        val up = SheetSwipe().apply { start(0f, 0); move(-20f, 40); move(-16f, 80); move(-4f, 120); move(-1f, 160) }
+        assertEquals(1f, up.target(0.05f, 270))
+    }
+
     @Test fun flickingBackChangesYourMind() {
         val s = swipe(1f, 300f, 600)
         repeat(5) { s.move(-12f, 610L + it * 10) }

@@ -5,7 +5,6 @@ package io.github.shoalapps.swordfish.ui.player
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.ActivityInfo
-import android.os.SystemClock
 import android.content.res.Configuration
 import android.view.TextureView
 import androidx.activity.compose.BackHandler
@@ -342,15 +341,15 @@ fun PlayerSheet(
         val travel = miniTop.coerceAtLeast(1f)
 
         val swipe = remember { SheetSwipe() }
-        val dragState = rememberDraggableState { delta ->
-            swipe.move(delta / density.density, SystemClock.uptimeMillis())
+        val follow: (Float) -> Unit = { delta ->
             scope.launch { vm.expand.snapTo((vm.expand.value - delta / travel).coerceIn(0f, 1f)) }
         }
-        val settle: suspend () -> Unit = {
-            val now = SystemClock.uptimeMillis()
+        val settle: (Long) -> Unit = { now ->
             // Swiping up on an open video goes full screen, like the official app.
             if (swipe.fillsScreen(now)) vm.fullscreen = true
-            vm.expand.animateTo(swipe.target(vm.expand.value, now), spatial, initialVelocity = -swipe.speed(now) * density.density / travel)
+            scope.launch {
+                vm.expand.animateTo(swipe.target(vm.expand.value, now), spatial, initialVelocity = -swipe.speed(now) * density.density / travel)
+            }
         }
 
         val b = back.value
@@ -435,12 +434,7 @@ fun PlayerSheet(
                             .fillMaxWidth()
                             .height(videoH)
                             .testTag("playerVideo")
-                            .draggable(
-                                state = dragState,
-                                orientation = Orientation.Vertical,
-                                onDragStarted = { swipe.start(vm.expand.value, SystemClock.uptimeMillis()) },
-                                onDragStopped = { settle() },
-                            )
+                            .sheetDrag(swipe, { vm.expand.value }, follow, settle)
                             .clickable(enabled = p < 0.05f) { vm.showSheet(1f) },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -535,8 +529,7 @@ private fun WideSheet(vm: PlayerViewModel, bottomBarVisible: Boolean, onChannel:
         val miniTop = fullH - barH - cardH - margin
         val travel = miniTop.coerceAtLeast(1f)
         val swipe = remember { SheetSwipe() }
-        val dragState = rememberDraggableState { delta ->
-            swipe.move(delta / density.density, SystemClock.uptimeMillis())
+        val follow: (Float) -> Unit = { delta ->
             scope.launch { vm.expand.snapTo((vm.expand.value - delta / travel).coerceIn(0f, 1f)) }
         }
         // The video column is the whole card when small, about two thirds of the window when open.
@@ -568,12 +561,11 @@ private fun WideSheet(vm: PlayerViewModel, bottomBarVisible: Boolean, onChannel:
                             .height(with(density) { videoH.toDp() })
                             .clip(RoundedCornerShape(lerp(0.dp, 16.dp, p)))
                             .background(Color.Black)
-                            .draggable(dragState, Orientation.Vertical, onDragStarted = {
-                                swipe.start(vm.expand.value, SystemClock.uptimeMillis())
-                            }, onDragStopped = {
-                                val now = SystemClock.uptimeMillis()
-                                vm.expand.animateTo(swipe.target(vm.expand.value, now), spatial, initialVelocity = -swipe.speed(now) * density.density / travel)
-                            })
+                            .sheetDrag(swipe, { vm.expand.value }, follow) { now ->
+                                scope.launch {
+                                    vm.expand.animateTo(swipe.target(vm.expand.value, now), spatial, initialVelocity = -swipe.speed(now) * density.density / travel)
+                                }
+                            }
                             .clickable(enabled = p < 0.05f) { vm.showSheet(1f) },
                     ) {
                         VideoSurface(vm, Modifier.fillMaxSize())
