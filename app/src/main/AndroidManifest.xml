@@ -111,6 +111,7 @@
             </intent-filter>
         </activity>
         <receiver android:name=".data.CancelVideoDownloadReceiver" android:exported="false" />
+        <receiver android:name=".data.UploadActionReceiver" android:exported="false" />
 
         <service
             android:name=".player.PlaybackService"
