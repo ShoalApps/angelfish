@@ -1,5 +1,9 @@
 [
   {
+    "title": "A queue you can shape",
+    "body": "The queue now shows each video's picture and how long it all takes. Drag a video by its handle to move it, shuffle the lot, or save the queue as a playlist. Removed something by mistake? Undo puts it back where it was."
+  },
+  {
     "title": "New videos, at a glance",
     "body": "A notification about a new video now shows its picture and the channel's, with buttons to add it to your queue or download it without opening the app. Videos you filter out of your feeds, such as Shorts when they're off, no longer notify you."
   },

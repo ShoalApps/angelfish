@@ -681,5 +681,15 @@
   "Added to queue": "Ajouté à la file d'attente",
   "Already playing or queued": "Déjà en lecture ou dans la file d'attente",
   "Added to playlist": "Ajouté à la playlist",
-  "Already in playlist": "Déjà dans la playlist"
+  "Already in playlist": "Déjà dans la playlist",
+  "Queue": "File d'attente",
+  "Next": "Suivant",
+  "Save as playlist": "Enregistrer comme playlist",
+  "Saved as a playlist": "Enregistrée comme playlist",
+  "Removed from the queue": "Retiré de la file d'attente",
+  "Your queue is empty": "Votre file d'attente est vide",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Choisissez Ajouter à la file d'attente dans le menu d'une vidéo : elle sera lue après celle-ci.",
+  "Move up": "Monter",
+  "Move down": "Descendre",
+  "Drag to reorder": "Faire glisser pour réorganiser"
 }

@@ -663,5 +663,15 @@
   "Added to queue": "Sıraya eklendi",
   "Already playing or queued": "Zaten oynuyor veya sırada",
   "Added to playlist": "Oynatma listesine eklendi",
-  "Already in playlist": "Zaten oynatma listesinde"
+  "Already in playlist": "Zaten oynatma listesinde",
+  "Queue": "Sıra",
+  "Next": "Sonraki",
+  "Save as playlist": "Oynatma listesi olarak kaydet",
+  "Saved as a playlist": "Oynatma listesi olarak kaydedildi",
+  "Removed from the queue": "Sıradan kaldırıldı",
+  "Your queue is empty": "Sıran boş",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Bir videonun menüsünden Sıraya ekle'yi seç, bundan sonra oynatılsın.",
+  "Move up": "Yukarı taşı",
+  "Move down": "Aşağı taşı",
+  "Drag to reorder": "Sıralamak için sürükle"
 }

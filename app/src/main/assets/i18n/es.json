@@ -690,5 +690,15 @@
   "Added to queue": "Añadido a la cola",
   "Already playing or queued": "Ya se está reproduciendo o está en la cola",
   "Added to playlist": "Añadido a la lista",
-  "Already in playlist": "Ya está en la lista"
+  "Already in playlist": "Ya está en la lista",
+  "Queue": "Cola",
+  "Next": "Siguiente",
+  "Save as playlist": "Guardar como lista",
+  "Saved as a playlist": "Guardada como lista",
+  "Removed from the queue": "Quitado de la cola",
+  "Your queue is empty": "Tu cola está vacía",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Elige Añadir a la cola en el menú de un vídeo y se reproducirá después de este.",
+  "Move up": "Subir",
+  "Move down": "Bajar",
+  "Drag to reorder": "Arrastra para reordenar"
 }

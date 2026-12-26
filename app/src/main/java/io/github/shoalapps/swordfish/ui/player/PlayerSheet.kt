@@ -1481,7 +1481,7 @@ private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, onPla
     // Comments and the description open in place of the details, under the video, so it stays in view.
     if (showQueue) {
         BackHandler { showQueue = false }
-        QueuePanel(vm, modifier) { showQueue = false }
+        QueuePanel(vm.queueMessage, modifier, onPlay = vm::jumpToQueue, onNext = { vm.next() }) { showQueue = false }
         return
     }
     if (showTranscript && vm.captionTracks.isNotEmpty()) {
@@ -1631,40 +1631,6 @@ private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, onPla
         }
     }
 
-}
-
-@Composable
-private fun QueuePanel(vm: PlayerViewModel, modifier: Modifier, onDismiss: () -> Unit) {
-    val queue by AppGraph.store.queue.collectAsState()
-    Column(modifier.fillMaxWidth()) {
-        PanelHeader("Queue", onDismiss)
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Coming up (${queue.size})", modifier = Modifier.weight(1f))
-            TextButton(onClick = { vm.next() }, enabled = queue.isNotEmpty()) { Text("Next") }
-            TextButton(onClick = { AppGraph.store.clearQueue() }, enabled = queue.isNotEmpty()) { Text("Clear") }
-        }
-        vm.queueMessage?.let { Text(it, modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall) }
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 24.dp)) {
-            if (queue.isEmpty()) item { Text("Your queue is empty", modifier = Modifier.padding(16.dp)) }
-            itemsIndexed(queue, key = { _, video -> video.id }) { index, video ->
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    Column(Modifier.fillMaxWidth().clickable { vm.jumpToQueue(video) }.padding(vertical = 8.dp)) {
-                        Text(video.title.ifBlank { video.id }, localise = false, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Text(video.channelName, localise = false, style = MaterialTheme.typography.bodySmall)
-                    }
-                    Row {
-                        IconButton(onClick = { AppGraph.store.moveInQueue(video.id, -1) }, enabled = index > 0) {
-                            Icon(Icons.Rounded.KeyboardArrowUp, "Move up")
-                        }
-                        IconButton(onClick = { AppGraph.store.moveInQueue(video.id, 1) }, enabled = index < queue.lastIndex) {
-                            Icon(Icons.Rounded.KeyboardArrowDown, "Move down")
-                        }
-                        TextButton(onClick = { AppGraph.store.removeFromQueue(video.id) }) { Text("Remove") }
-                    }
-                }
-            }
-        }
-    }
 }
 
 /** Like and dislike as a Material 3 Expressive connected toggle-button group. */

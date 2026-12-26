@@ -259,6 +259,8 @@ class Store(context: Context) {
     fun playNext(item: VideoItem) = changeQueue { it.playNext(item, queueCurrentId) }
     fun removeFromQueue(id: String) = changeQueue { it.remove(id) }
     fun moveInQueue(id: String, offset: Int) = changeQueue { it.move(id, offset) }
+    fun reorderQueue(ids: List<String>) = changeQueue { it.reordered(ids) }
+    fun restoreToQueue(before: List<VideoItem>) = changeQueue { it.restored(before, queueCurrentId) }
     fun clearQueue() = changeQueue { it.clear() }
 
     fun advanceQueue(): VideoItem? {

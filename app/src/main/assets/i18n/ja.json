@@ -630,5 +630,15 @@
   "Added to queue": "キューに追加しました",
   "Already playing or queued": "すでに再生中か、キューにあります",
   "Added to playlist": "再生リストに追加しました",
-  "Already in playlist": "すでに再生リストにあります"
+  "Already in playlist": "すでに再生リストにあります",
+  "Queue": "キュー",
+  "Next": "次へ",
+  "Save as playlist": "再生リストとして保存",
+  "Saved as a playlist": "再生リストとして保存しました",
+  "Removed from the queue": "キューから削除しました",
+  "Your queue is empty": "キューは空です",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "動画のメニューで「キューに追加」を選ぶと、この動画の後に再生されます。",
+  "Move up": "上へ移動",
+  "Move down": "下へ移動",
+  "Drag to reorder": "ドラッグして並べ替え"
 }

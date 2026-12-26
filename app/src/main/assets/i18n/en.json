@@ -737,5 +737,15 @@
   "Added to queue": "Added to queue",
   "Already playing or queued": "Already playing or queued",
   "Added to playlist": "Added to playlist",
-  "Already in playlist": "Already in playlist"
+  "Already in playlist": "Already in playlist",
+  "Queue": "Queue",
+  "Next": "Next",
+  "Save as playlist": "Save as playlist",
+  "Saved as a playlist": "Saved as a playlist",
+  "Removed from the queue": "Removed from the queue",
+  "Your queue is empty": "Your queue is empty",
+  "Choose Add to queue in a video's menu, and it plays after this one.": "Choose Add to queue in a video's menu, and it plays after this one.",
+  "Move up": "Move up",
+  "Move down": "Move down",
+  "Drag to reorder": "Drag to reorder"
 }
