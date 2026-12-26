@@ -481,7 +481,7 @@
   "X-YouTube-Client-Version": "X-YouTube-клиентская версия",
   "X-Youtube-Client-Name": "X-Youtube-Client-Name",
   "X-Youtube-Client-Version": "X-Youtube-Client-Version",
-  "You": "Ты",
+  "You": "Вы",
   "You're offline. Check your connection and try again.": "Проверь свою связь и попробуй еще раз.",
   "You're on the latest version": "Вы находитесь в последней версии",
   "You've reached today's {0}-minute Shorts limit.": "Вы достигли сегодняшнего {0}-минутного лимита.",
@@ -629,5 +629,14 @@
   "Points in videos you marked, with notes": "Отмеченные места в видео с заметками",
   "Search this channel": "Поиск по каналу",
   "Try other words.": "Попробуйте другие слова.",
-  "You're offline. This video will play by itself once you're back online.": "Нет подключения. Видео включится само, когда связь восстановится."
+  "You're offline. This video will play by itself once you're back online.": "Нет подключения. Видео включится само, когда связь восстановится.",
+  "Download all": "Скачать всё",
+  "Stop downloading": "Остановить загрузку",
+  "Download this playlist?": "Скачать этот плейлист?",
+  "{0} videos to download, and {1} free on this phone.": "Видео для загрузки: {0}. Свободно на телефоне: {1}.",
+  "Long playlists are downloaded in parts. Come back for the next one.": "Длинные плейлисты скачиваются частями. Вернитесь за следующей.",
+  "Downloads wait for Wi-Fi.": "Загрузки ждут Wi-Fi.",
+  "Only the sound, which takes far less room": "Только звук, он занимает гораздо меньше места",
+  "Downloads are in the You tab": "Загрузки находятся на вкладке «Вы»",
+  "Everything here is already downloaded": "Здесь всё уже скачано"
 }

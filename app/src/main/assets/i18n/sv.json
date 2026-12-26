@@ -485,7 +485,7 @@
   "X-YouTube-Client-Version": "X-YouTube-Client-Version",
   "X-Youtube-Client-Name": "X-Youtube-Client-Name",
   "X-Youtube-Client-Version": "X-Youtube-Client-Version",
-  "You": "Du du du",
+  "You": "Du",
   "You're offline. Check your connection and try again.": "Du är offline. kontrollera din anslutning och försök igen.",
   "You're on the latest version": "Du är på den senaste versionen",
   "You've reached today's {0}-minute Shorts limit.": "Du har nått dagens {0}-minuters gräns.",
@@ -640,5 +640,14 @@
   "Points in videos you marked, with notes": "Ställen i videor som du har markerat, med anteckningar",
   "Search this channel": "Sök i den här kanalen",
   "Try other words.": "Prova med andra ord.",
-  "You're offline. This video will play by itself once you're back online.": "Du är offline. Videon spelas upp av sig själv när du är online igen."
+  "You're offline. This video will play by itself once you're back online.": "Du är offline. Videon spelas upp av sig själv när du är online igen.",
+  "Download all": "Ladda ner alla",
+  "Stop downloading": "Sluta ladda ner",
+  "Download this playlist?": "Ladda ner den här spellistan?",
+  "{0} videos to download, and {1} free on this phone.": "{0} videor att ladda ner och {1} ledigt på den här telefonen.",
+  "Long playlists are downloaded in parts. Come back for the next one.": "Långa spellistor laddas ner i delar. Kom tillbaka för nästa.",
+  "Downloads wait for Wi-Fi.": "Nedladdningar väntar på wifi.",
+  "Only the sound, which takes far less room": "Bara ljudet, som tar mycket mindre plats",
+  "Downloads are in the You tab": "Nedladdningarna finns på fliken ”Du”",
+  "Everything here is already downloaded": "Allt här är redan nedladdat"
 }

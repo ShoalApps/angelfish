@@ -50,6 +50,15 @@ object OfflinePolicy {
     fun toDownload(current: VideoItem?, suggestions: List<VideoItem>, watching: Boolean): List<VideoItem> =
         listOfNotNull(current) + if (watching) emptyList() else suggestions
 
+    /** More than this in one go would fill most phones, and make YouTube suspicious. */
+    const val MOST_AT_ONCE = 200
+
+    /** What's left to download of a playlist: a copy that's saved or on its way isn't fetched twice. */
+    fun toKeep(videos: List<VideoItem>, have: List<OfflineVideo>): List<VideoItem> {
+        val saved = have.filter { it.kept && it.error == null }.mapTo(HashSet()) { it.video.id }
+        return videos.filter { !it.isLive && it.id !in saved && OfflineVideos.validId(it.id) }.distinctBy { it.id }.take(MOST_AT_ONCE)
+    }
+
     /** What yt-dlp is asked for. Audio needs no merging, so it doesn't lean on FFmpeg. */
     fun format(quality: Int, audioOnly: Boolean): String =
         if (audioOnly) "ba[ext=m4a]/ba[acodec^=mp4a]" else "bv*[height<=$quality][ext=mp4]+ba[ext=m4a]/b[height<=$quality][ext=mp4]"
@@ -151,6 +160,33 @@ class OfflineVideos(private val context: Context) {
         // Promotion replaces an automatic job so a later Wi-Fi change cannot cancel the saved job.
         work.cancelUniqueWork(workName(video.id))
         enqueue(video, automatic = false, audioOnly = audioOnly)
+    }
+
+    /** Saves a whole playlist, in its order. Copies that are already here are kept as they are. */
+    @Synchronized
+    fun keepAll(videos: List<VideoItem>, audioOnly: Boolean) {
+        val wanted = OfflinePolicy.toKeep(videos, _videos.value)
+        val ids = wanted.mapTo(HashSet()) { it.id }
+        dismissed.removeAll(ids)
+        deferredDeletes.removeAll(ids)
+        val before = _videos.value.associateBy { it.video.id }
+        val entries = wanted.map { video ->
+            val previous = before[video.id]
+            if (previous?.complete == true) previous.copy(kept = true, error = null)
+            else OfflineVideo(video, kept = true, audioOnly = audioOnly)
+        }
+        save(_videos.value.filterNot { it.video.id in ids } + entries)
+        entries.filterNot { it.complete }.forEach {
+            work.cancelUniqueWork(workName(it.video.id))
+            enqueue(it.video, automatic = false, audioOnly = audioOnly)
+        }
+    }
+
+    /** Gives up on the ones that haven't finished; finished copies stay. */
+    @Synchronized
+    fun stopAll(ids: Collection<String>) {
+        val wanted = ids.toSet()
+        _videos.value.filter { it.kept && !it.complete && it.video.id in wanted }.forEach { remove(it.video.id) }
     }
 
     /**

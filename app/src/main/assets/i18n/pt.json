@@ -480,7 +480,7 @@
   "X-YouTube-Client-Version": "X- YouTube- Client- Version",
   "X-Youtube-Client-Name": "X- Youtube- Client- Name",
   "X-Youtube-Client-Version": "X-Youtube-Client-Version",
-  "You": "Você.",
+  "You": "Tu",
   "You're offline. Check your connection and try again.": "Verifica a tua ligação e tenta outra vez.",
   "You're on the latest version": "Estás na última versão.",
   "YouTube account": "Conta no YouTube",
@@ -657,5 +657,14 @@
   "Points in videos you marked, with notes": "Pontos de vídeos que marcaste, com notas",
   "Search this channel": "Procurar neste canal",
   "Try other words.": "Tenta outras palavras.",
-  "You're offline. This video will play by itself once you're back online.": "Estás offline. O vídeo será reproduzido sozinho quando voltares a ter ligação."
+  "You're offline. This video will play by itself once you're back online.": "Estás offline. O vídeo será reproduzido sozinho quando voltares a ter ligação.",
+  "Download all": "Transferir tudo",
+  "Stop downloading": "Parar transferências",
+  "Download this playlist?": "Transferir esta playlist?",
+  "{0} videos to download, and {1} free on this phone.": "{0} vídeos para transferir e {1} livres neste telemóvel.",
+  "Long playlists are downloaded in parts. Come back for the next one.": "As playlists longas são transferidas por partes. Volta para a seguinte.",
+  "Downloads wait for Wi-Fi.": "As transferências esperam pelo Wi-Fi.",
+  "Only the sound, which takes far less room": "Só o som, que ocupa muito menos espaço",
+  "Downloads are in the You tab": "As transferências estão no separador \"Tu\"",
+  "Everything here is already downloaded": "Já está tudo transferido"
 }

@@ -471,7 +471,7 @@
   "X-YouTube-Client-Version": "X-YouTube-Client-Version",
   "X-Youtube-Client-Name": "X-Youtube-Client-Name",
   "X-Youtube-Client-Version": "X-Youtube-Client-Version",
-  "You": "Sen sen sen sensin sen",
+  "You": "Siz",
   "You're offline. Check your connection and try again.": "çevrimdışısınız. bağlantınızı kontrol edin ve tekrar deneyin.",
   "You're on the latest version": "En son sürümdesin",
   "You've reached today's {0}-minute Shorts limit.": "Bugünün {0}- dakika Kısa sınırına ulaştınız.",
@@ -628,5 +628,14 @@
   "Points in videos you marked, with notes": "Videolarda işaretlediğin noktalar, notlarla",
   "Search this channel": "Bu kanalda ara",
   "Try other words.": "Başka kelimeler dene.",
-  "You're offline. This video will play by itself once you're back online.": "Çevrimdışısın. Bağlantı geri geldiğinde video kendiliğinden oynatılacak."
+  "You're offline. This video will play by itself once you're back online.": "Çevrimdışısın. Bağlantı geri geldiğinde video kendiliğinden oynatılacak.",
+  "Download all": "Tümünü indir",
+  "Stop downloading": "İndirmeyi durdur",
+  "Download this playlist?": "Bu oynatma listesi indirilsin mi?",
+  "{0} videos to download, and {1} free on this phone.": "İndirilecek {0} video var, bu telefonda {1} boş yer var.",
+  "Long playlists are downloaded in parts. Come back for the next one.": "Uzun listeler parça parça indirilir. Sonraki parça için tekrar gel.",
+  "Downloads wait for Wi-Fi.": "İndirmeler Wi-Fi bekliyor.",
+  "Only the sound, which takes far less room": "Yalnızca ses, çok daha az yer kaplar",
+  "Downloads are in the You tab": "İndirilenler “Siz” sekmesinde",
+  "Everything here is already downloaded": "Buradaki her şey zaten indirildi"
 }
