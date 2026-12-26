@@ -331,10 +331,14 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                             onSwitchChannel = { nav.navigate("channels") },
                             onAbout = { nav.navigate("about") },
                             onHistory = { nav.navigate("history") },
+                            onMoments = { nav.navigate("moments") },
                         )
                     }
                     composable("history") {
                         io.github.shoalapps.swordfish.ui.screens.HistoryScreen(onBack = { nav.popBackStack() }, onVideo = openVideo)
+                    }
+                    composable("moments") {
+                        io.github.shoalapps.swordfish.ui.screens.MomentsScreen(onBack = { nav.popBackStack() }, onOpen = vm::openAt)
                     }
                     composable("search") {
                         SearchScreen(onBack = { nav.popBackStack() }, onVideo = openVideo, onChannel = openChannel)

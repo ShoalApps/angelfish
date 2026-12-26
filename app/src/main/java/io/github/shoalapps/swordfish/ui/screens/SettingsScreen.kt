@@ -320,7 +320,7 @@ fun SettingsScreen(
 
         group("Data") {
             row { sh ->
-                Link("Back up to a file", "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads", sh) {
+                Link("Back up to a file", "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads", sh) {
                     if (!backup.busy) backup.save()
                 }
             }

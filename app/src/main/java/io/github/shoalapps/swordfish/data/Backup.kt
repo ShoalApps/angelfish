@@ -27,6 +27,7 @@ data class Backup(
     val history: List<VideoItem> = emptyList(),
     val positions: List<WatchPosition> = emptyList(),
     val searches: List<String> = emptyList(),
+    val moments: List<Moment> = emptyList(),
 ) {
     fun encode(): ByteArray = json.encodeToString(this).toByteArray()
 
@@ -49,6 +50,7 @@ data class Backup(
             // Keeps the later of two positions in the same video.
             positions = WatchPositions(now.positions + positions).entries,
             searches = (now.searches + searches).distinctBy { it.lowercase() }.take(MAX_SEARCHES),
+            moments = (now.moments + moments).distinctBy { it.id },
         )
     }
 
@@ -89,6 +91,8 @@ data class Backup(
                 history = root.each<VideoItem>("history").mapNotNull(::video),
                 positions = root.each<WatchPosition>("positions").mapNotNull { p -> video(p.video)?.let { p.copy(video = it) } },
                 searches = root.each<String>("searches").filter { it.isNotBlank() },
+                moments = root.each<Moment>("moments").filter { it.id.isNotBlank() && it.positionMs >= 0 }.distinctBy { it.id }
+                    .mapNotNull { m -> video(m.video)?.let { m.copy(video = it, note = m.note.take(Moment.MAX_NOTE)) } },
             )
         }
 

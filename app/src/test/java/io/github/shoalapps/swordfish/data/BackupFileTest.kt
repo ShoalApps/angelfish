@@ -18,6 +18,7 @@ class BackupFileTest {
         settings = Settings(theme = 2, pitchBlack = true), subs = listOf(otters), groups = listOf(group("1", "Animals", otters)),
         hidden = listOf(HiddenChannel(bread.url, "Bread")), playlists = listOf(LocalPlaylist("p", "Best", listOf(a, b))),
         history = listOf(a), positions = listOf(WatchPosition(a, 60_000, 600_000, 5)), searches = listOf("otters"),
+        moments = listOf(Moment("m", a, 42_000, "Here", 7)),
     )
 
     @Test fun aFileBringsEverythingBack() {

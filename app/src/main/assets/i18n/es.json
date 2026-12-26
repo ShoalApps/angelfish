@@ -616,7 +616,6 @@
   "Your queued videos will be replaced by this playlist.": "Esta lista reemplazará los vídeos de tu cola.",
   "Replace": "Reemplazar",
   "Back up to a file": "Guardar copia en un archivo",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Ajustes, suscripciones, grupos, listas e historial. No incluye tu inicio de sesión ni las descargas",
   "Restore from a file": "Restaurar desde un archivo",
   "Bring back a CuttleTube backup, here or on a new phone": "Recupera una copia de CuttleTube, aquí o en otro teléfono",
   "Restore this backup?": "¿Restaurar esta copia?",
@@ -634,5 +633,18 @@
   "This is not a CuttleTube backup.": "Esto no es una copia de CuttleTube.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Esta copia es de una versión más nueva de CuttleTube. Actualiza la app e inténtalo de nuevo.",
   "This file is too large to be a backup.": "Este archivo es demasiado grande para ser una copia.",
-  "Could not open the file picker. Please try again.": "No se pudo abrir el selector de archivos. Inténtalo de nuevo."
+  "Could not open the file picker. Please try again.": "No se pudo abrir el selector de archivos. Inténtalo de nuevo.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Ajustes, suscripciones, grupos, listas, momentos e historial. No incluye tu inicio de sesión ni las descargas",
+  "Moments": "Momentos",
+  "Moments: {0}": "Momentos: {0}",
+  "Note, if you like": "Nota, si quieres",
+  "No note": "Sin nota",
+  "Save {0}": "Guardar {0}",
+  "Saved: {0}": "Guardados: {0}",
+  "Remove moment": "Quitar momento",
+  "No moments yet": "Aún no hay momentos",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Toca Momentos debajo de un vídeo para marcar el punto en el que estás, con una nota.",
+  "Search moments": "Buscar momentos",
+  "Share these moments": "Compartir estos momentos",
+  "Points in videos you marked, with notes": "Puntos de vídeos que marcaste, con notas"
 }

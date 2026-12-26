@@ -628,7 +628,6 @@
   "Your queued videos will be replaced by this playlist.": "Diese Playlist ersetzt die Videos in deiner Warteschlange.",
   "Replace": "Ersetzen",
   "Back up to a file": "In Datei sichern",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Einstellungen, Abos, Gruppen, Playlists und Verlauf. Nicht deine Anmeldung oder Downloads",
   "Restore from a file": "Aus Datei wiederherstellen",
   "Bring back a CuttleTube backup, here or on a new phone": "Eine CuttleTube-Sicherung zurückholen, hier oder auf einem neuen Handy",
   "Restore this backup?": "Diese Sicherung wiederherstellen?",
@@ -646,5 +645,18 @@
   "This is not a CuttleTube backup.": "Das ist keine CuttleTube-Sicherung.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Diese Sicherung stammt von einem neueren CuttleTube. Aktualisiere die App und versuche es erneut.",
   "This file is too large to be a backup.": "Diese Datei ist zu groß für eine Sicherung.",
-  "Could not open the file picker. Please try again.": "Die Dateiauswahl konnte nicht geöffnet werden. Bitte versuche es erneut."
+  "Could not open the file picker. Please try again.": "Die Dateiauswahl konnte nicht geöffnet werden. Bitte versuche es erneut.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Einstellungen, Abos, Gruppen, Playlists, Momente und Verlauf. Nicht deine Anmeldung oder Downloads",
+  "Moments": "Momente",
+  "Moments: {0}": "Momente: {0}",
+  "Note, if you like": "Notiz, wenn du magst",
+  "No note": "Keine Notiz",
+  "Save {0}": "{0} speichern",
+  "Saved: {0}": "Gespeichert: {0}",
+  "Remove moment": "Moment entfernen",
+  "No moments yet": "Noch keine Momente",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Tippe unter einem Video auf Momente, um die aktuelle Stelle mit einer Notiz zu markieren.",
+  "Search moments": "Momente suchen",
+  "Share these moments": "Diese Momente teilen",
+  "Points in videos you marked, with notes": "Markierte Stellen in Videos, mit Notizen"
 }

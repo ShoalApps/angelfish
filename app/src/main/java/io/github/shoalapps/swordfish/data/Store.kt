@@ -153,6 +153,19 @@ class Store(context: Context) {
     private val _subGroups = MutableStateFlow(load<List<SubGroup>>("subGroups") ?: emptyList())
     val subGroups: StateFlow<List<SubGroup>> = _subGroups
 
+    private val _moments = MutableStateFlow(load<List<Moment>>("moments") ?: emptyList())
+    val moments: StateFlow<List<Moment>> = _moments
+
+    fun saveMoment(video: VideoItem, positionMs: Long, note: String) {
+        _moments.update { it + Moment(java.util.UUID.randomUUID().toString(), video, positionMs.coerceAtLeast(0), note, System.currentTimeMillis()) }
+        save("moments", _moments.value)
+    }
+
+    fun removeMoment(id: String) {
+        _moments.update { list -> list.filterNot { it.id == id } }
+        save("moments", _moments.value)
+    }
+
     private val _hiddenChannels = MutableStateFlow(load<List<HiddenChannel>>("hiddenChannels") ?: emptyList())
     val hiddenChannels: StateFlow<List<HiddenChannel>> = _hiddenChannels
 
@@ -420,6 +433,7 @@ class Store(context: Context) {
     fun snapshot() = Backup(
         settings = settings.value, subs = subs.value, groups = subGroups.value, hidden = hiddenChannels.value,
         playlists = playlists.value, history = history.value, positions = watchPositions.value, searches = searches.value,
+        moments = moments.value,
     )
 
     fun restore(backup: Backup) {
@@ -433,6 +447,7 @@ class Store(context: Context) {
         _history.value = all.history; save("history", all.history)
         changeWatchPositions { WatchPositions(all.positions) }
         _searches.value = all.searches; save("searches", all.searches)
+        _moments.value = all.moments; save("moments", all.moments)
     }
 
     private inline fun <reified T> load(key: String): T? =

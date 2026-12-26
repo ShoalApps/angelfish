@@ -69,6 +69,8 @@ import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.automirrored.rounded.Subject
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import io.github.shoalapps.swordfish.data.of
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.TextButton
@@ -1369,6 +1371,8 @@ private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, onPla
     var showComments by remember { mutableStateOf(false) }
     var showQueue by remember { mutableStateOf(false) }
     var showTranscript by remember { mutableStateOf(false) }
+    var showMoments by remember { mutableStateOf(false) }
+    val moments by AppGraph.store.moments.collectAsState()
     var showPlaylist by remember { mutableStateOf(false) }
     if (showPlaylist && item != null) io.github.shoalapps.swordfish.ui.components.AddToPlaylistDialog(item) { showPlaylist = false }
     val onLink: (String) -> Unit = { url ->
@@ -1409,6 +1413,21 @@ private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, onPla
     if (showTranscript && vm.captionTracks.isNotEmpty()) {
         BackHandler { showTranscript = false }
         TranscriptPanel(vm.captionTracks, { vm.positionMs }, io.github.shoalapps.swordfish.player.Captions::load, vm::seekTo, modifier) { showTranscript = false }
+        return
+    }
+    if (showMoments && item != null) {
+        BackHandler { showMoments = false }
+        Column(modifier.fillMaxWidth()) {
+            PanelHeader("Moments", { showMoments = false })
+            io.github.shoalapps.swordfish.ui.components.MomentsEditor(
+                remember(moments, item.id) { moments.of(item.id) },
+                positionMs = { vm.positionMs },
+                onSave = { at, note -> AppGraph.store.saveMoment(item, at, note) },
+                onOpen = { vm.seekTo(it.positionMs) },
+                onRemove = { AppGraph.store.removeMoment(it.id) },
+                modifier = Modifier.weight(1f),
+            )
+        }
         return
     }
     if (showComments) {
@@ -1508,6 +1527,7 @@ private fun WatchDetails(vm: PlayerViewModel, onChannel: (String) -> Unit, onPla
                     item { ActionChip(Icons.Rounded.PlayArrow, "Play next") { AppGraph.store.playNext(item); toast(context, "This video is already playing") } }
                     item { ActionChip(Icons.AutoMirrored.Rounded.PlaylistAdd, "Add to queue") { AppGraph.store.addToQueue(item); toast(context, "This video is already playing") } }
                     item { ActionChip(Icons.AutoMirrored.Rounded.PlaylistAdd, "Queue") { showQueue = true } }
+                    if (!item.isLive) item { ActionChip(Icons.Rounded.BookmarkBorder, "Moments") { showMoments = true } }
                     if (vm.captionTracks.isNotEmpty()) item { ActionChip(Icons.AutoMirrored.Rounded.Subject, "Transcript") { showTranscript = true } }
                     item { ActionChip(Icons.AutoMirrored.Rounded.PlaylistAdd, "Add to playlist") { showPlaylist = true } }
                 }

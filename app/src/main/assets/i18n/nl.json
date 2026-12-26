@@ -628,7 +628,6 @@
   "Your queued videos will be replaced by this playlist.": "Deze playlist vervangt de video's in je wachtrij.",
   "Replace": "Vervangen",
   "Back up to a file": "Back-up maken naar een bestand",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Instellingen, abonnementen, groepen, playlists en geschiedenis. Niet je aanmelding of downloads",
   "Restore from a file": "Herstellen vanuit een bestand",
   "Bring back a CuttleTube backup, here or on a new phone": "Zet een CuttleTube-back-up terug, hier of op een nieuwe telefoon",
   "Restore this backup?": "Deze back-up herstellen?",
@@ -646,5 +645,18 @@
   "This is not a CuttleTube backup.": "Dit is geen CuttleTube-back-up.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Deze back-up komt van een nieuwere CuttleTube. Werk de app bij en probeer het opnieuw.",
   "This file is too large to be a backup.": "Dit bestand is te groot voor een back-up.",
-  "Could not open the file picker. Please try again.": "Kan de bestandskiezer niet openen. Probeer het opnieuw."
+  "Could not open the file picker. Please try again.": "Kan de bestandskiezer niet openen. Probeer het opnieuw.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Instellingen, abonnementen, groepen, playlists, momenten en geschiedenis. Niet je aanmelding of downloads",
+  "Moments": "Momenten",
+  "Moments: {0}": "Momenten: {0}",
+  "Note, if you like": "Notitie, als je wilt",
+  "No note": "Geen notitie",
+  "Save {0}": "{0} opslaan",
+  "Saved: {0}": "Opgeslagen: {0}",
+  "Remove moment": "Moment verwijderen",
+  "No moments yet": "Nog geen momenten",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Tik onder een video op Momenten om te markeren waar je bent, met een notitie.",
+  "Search moments": "Momenten zoeken",
+  "Share these moments": "Deze momenten delen",
+  "Points in videos you marked, with notes": "Punten in video's die je hebt gemarkeerd, met notities"
 }

@@ -573,7 +573,6 @@
   "Your queued videos will be replaced by this playlist.": "Esta playlist vai substituir os vídeos da sua fila.",
   "Replace": "Substituir",
   "Back up to a file": "Fazer backup em um arquivo",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Configurações, inscrições, grupos, playlists e histórico. Não inclui seu login nem os downloads",
   "Restore from a file": "Restaurar de um arquivo",
   "Bring back a CuttleTube backup, here or on a new phone": "Recupere um backup do CuttleTube, aqui ou em um celular novo",
   "Restore this backup?": "Restaurar este backup?",
@@ -591,5 +590,18 @@
   "This is not a CuttleTube backup.": "Isto não é um backup do CuttleTube.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Este backup é de um CuttleTube mais novo. Atualize o app e tente novamente.",
   "This file is too large to be a backup.": "Este arquivo é grande demais para ser um backup.",
-  "Could not open the file picker. Please try again.": "Não foi possível abrir o seletor de arquivos. Tente novamente."
+  "Could not open the file picker. Please try again.": "Não foi possível abrir o seletor de arquivos. Tente novamente.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Configurações, inscrições, grupos, playlists, momentos e histórico. Não inclui seu login nem os downloads",
+  "Moments": "Momentos",
+  "Moments: {0}": "Momentos: {0}",
+  "Note, if you like": "Nota, se quiser",
+  "No note": "Sem nota",
+  "Save {0}": "Salvar {0}",
+  "Saved: {0}": "Salvos: {0}",
+  "Remove moment": "Remover momento",
+  "No moments yet": "Nenhum momento ainda",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Toque em Momentos abaixo de um vídeo para marcar o ponto em que você está, com uma nota.",
+  "Search moments": "Pesquisar momentos",
+  "Share these moments": "Compartilhar estes momentos",
+  "Points in videos you marked, with notes": "Pontos de vídeos que você marcou, com notas"
 }

@@ -657,7 +657,6 @@
   "Your queued videos will be replaced by this playlist.": "Your queued videos will be replaced by this playlist.",
   "Replace": "Replace",
   "Back up to a file": "Back up to a file",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads",
   "Restore from a file": "Restore from a file",
   "Bring back a CuttleTube backup, here or on a new phone": "Bring back a CuttleTube backup, here or on a new phone",
   "Restore this backup?": "Restore this backup?",
@@ -675,5 +674,18 @@
   "This is not a CuttleTube backup.": "This is not a CuttleTube backup.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "This backup is from a newer CuttleTube. Update the app, then try again.",
   "This file is too large to be a backup.": "This file is too large to be a backup.",
-  "Could not open the file picker. Please try again.": "Could not open the file picker. Please try again."
+  "Could not open the file picker. Please try again.": "Could not open the file picker. Please try again.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads",
+  "Moments": "Moments",
+  "Moments: {0}": "Moments: {0}",
+  "Note, if you like": "Note, if you like",
+  "No note": "No note",
+  "Save {0}": "Save {0}",
+  "Saved: {0}": "Saved: {0}",
+  "Remove moment": "Remove moment",
+  "No moments yet": "No moments yet",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Tap Moments under a video to mark the point you're at, with a note.",
+  "Search moments": "Search moments",
+  "Share these moments": "Share these moments",
+  "Points in videos you marked, with notes": "Points in videos you marked, with notes"
 }

@@ -607,7 +607,6 @@
   "Your queued videos will be replaced by this playlist.": "Spellistan ersätter videorna i din kö.",
   "Replace": "Ersätt",
   "Back up to a file": "Säkerhetskopiera till en fil",
-  "Settings, subscriptions, groups, playlists and history. Not your sign-in or downloads": "Inställningar, prenumerationer, grupper, spellistor och historik. Inte din inloggning eller nedladdningar",
   "Restore from a file": "Återställ från en fil",
   "Bring back a CuttleTube backup, here or on a new phone": "Hämta tillbaka en CuttleTube-kopia, här eller på en ny telefon",
   "Restore this backup?": "Återställa den här kopian?",
@@ -625,5 +624,18 @@
   "This is not a CuttleTube backup.": "Det här är inte en CuttleTube-kopia.",
   "This backup is from a newer CuttleTube. Update the app, then try again.": "Kopian kommer från en nyare CuttleTube. Uppdatera appen och försök igen.",
   "This file is too large to be a backup.": "Filen är för stor för att vara en säkerhetskopia.",
-  "Could not open the file picker. Please try again.": "Det gick inte att öppna filväljaren. Försök igen."
+  "Could not open the file picker. Please try again.": "Det gick inte att öppna filväljaren. Försök igen.",
+  "Settings, subscriptions, groups, playlists, moments and history. Not your sign-in or downloads": "Inställningar, prenumerationer, grupper, spellistor, ögonblick och historik. Inte din inloggning eller nedladdningar",
+  "Moments": "Ögonblick",
+  "Moments: {0}": "Ögonblick: {0}",
+  "Note, if you like": "Anteckning, om du vill",
+  "No note": "Ingen anteckning",
+  "Save {0}": "Spara {0}",
+  "Saved: {0}": "Sparade: {0}",
+  "Remove moment": "Ta bort ögonblicket",
+  "No moments yet": "Inga ögonblick än",
+  "Tap Moments under a video to mark the point you're at, with a note.": "Tryck på Ögonblick under en video för att markera var du är, med en anteckning.",
+  "Search moments": "Sök bland ögonblick",
+  "Share these moments": "Dela de här ögonblicken",
+  "Points in videos you marked, with notes": "Ställen i videor som du har markerat, med anteckningar"
 }

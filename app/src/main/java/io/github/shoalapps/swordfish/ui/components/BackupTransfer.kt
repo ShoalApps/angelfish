@@ -93,6 +93,7 @@ fun RestoreDialog(backup: Backup, onDismiss: () -> Unit, onRestore: () -> Unit) 
                 Text("Subscriptions: ${backup.subs.size}")
                 Text("Groups: ${backup.groups.size}")
                 Text("Playlists: ${backup.playlists.size}")
+                Text("Moments: ${backup.moments.size}")
                 Text("Videos in history: ${backup.history.size}")
                 Text("Your settings will be replaced. Everything else is added to what's already here.")
             }
