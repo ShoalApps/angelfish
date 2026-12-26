@@ -76,6 +76,10 @@ data class Settings(
     val doubleTapSeconds: Int = 10,
     /** Brightness and volume by swiping in full screen. Off, a swipe down leaves full screen. */
     val swipeGestures: Boolean = false,
+    /** Plays past the pauses in speech. */
+    val skipSilence: Boolean = false,
+    /** A place in [io.github.shoalapps.swordfish.player.Sound.BOOSTS]. */
+    val volumeBoost: Int = 0,
     /** Captions stay on from one video to the next, in this language when a video has it. */
     val captionsOn: Boolean = false,
     val captionLanguage: String = "",

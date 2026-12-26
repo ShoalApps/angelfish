@@ -709,5 +709,11 @@
   "Text size": "Text size",
   "Small": "Small",
   "Large": "Large",
-  "Very large": "Very large"
+  "Very large": "Very large",
+  "Sound": "Sound",
+  "Skip silences": "Skip silences",
+  "Plays past the pauses. Good for talks and podcasts, less so for music.": "Plays past the pauses. Good for talks and podcasts, less so for music.",
+  "Boost quiet videos": "Boost quiet videos",
+  "Louder": "Louder",
+  "Much louder": "Much louder"
 }
