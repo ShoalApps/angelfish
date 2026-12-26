@@ -2,6 +2,7 @@
 
 package io.github.shoalapps.swordfish.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,8 +22,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -30,6 +34,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,13 +44,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -55,6 +66,7 @@ import io.github.shoalapps.common.ui.LocalisedIcon as Icon
 import io.github.shoalapps.common.ui.LocalisedText as Text
 import io.github.shoalapps.swordfish.AppGraph
 import io.github.shoalapps.swordfish.data.ChannelDetails
+import io.github.shoalapps.swordfish.data.ChannelPage
 import io.github.shoalapps.swordfish.data.ChannelSource
 import io.github.shoalapps.swordfish.data.ChannelTab
 import io.github.shoalapps.swordfish.data.FeedFilter
@@ -72,6 +84,7 @@ import io.github.shoalapps.swordfish.ui.components.LocalBottomPadding
 import io.github.shoalapps.swordfish.ui.components.ShortCard
 import io.github.shoalapps.swordfish.ui.components.SkeletonCards
 import io.github.shoalapps.swordfish.ui.components.VideoCard
+import io.github.shoalapps.swordfish.ui.components.VideoRow
 import io.github.shoalapps.swordfish.ui.components.feedColumns
 import io.github.shoalapps.swordfish.ui.components.listPadding
 import io.github.shoalapps.swordfish.ui.components.rememberCachedListState
@@ -109,7 +122,11 @@ class ChannelViewModel(private val url: String, private val source: ChannelSourc
     var error by mutableStateOf<String?>(null)
         private set
     private val states = ChannelTab.entries.associateWith { ChannelTabState() }
-    val state get() = states.getValue(tab)
+    /** What the channel is being searched for, or null when its tabs show. */
+    var query by mutableStateOf<String?>(null)
+        private set
+    private var found by mutableStateOf(ChannelTabState())
+    val state get() = if (query != null) found else states.getValue(tab)
 
     init { load() }
 
@@ -150,14 +167,32 @@ class ChannelViewModel(private val url: String, private val source: ChannelSourc
         if (!state.loaded && !state.loading) loadTab()
     }
 
-    fun loadTab() {
-        val d = details ?: return
+    /** Looks inside the channel. The tabs keep what they have for afterwards. */
+    fun search(text: String) {
+        val q = text.trim()
+        if (q.isEmpty() || details == null) return
+        query = q
+        found = ChannelTabState()
+        loadTab()
+    }
+
+    fun endSearch() { query = null }
+
+    /** Asks for what's on screen now: a page of the search, or of the open tab. */
+    private fun fetcher(): (suspend (Page?) -> ChannelPage)? {
+        val d = details ?: return null
+        val q = query
         val chosen = tab
+        return { page -> if (q != null) source.channelSearch(d, q, page) else source.channelTab(d, chosen, page) }
+    }
+
+    fun loadTab() {
+        val fetch = fetcher() ?: return
         val into = state
         into.loading = true; into.error = null
         viewModelScope.launch {
             try {
-                val page = source.channelTab(d, chosen)
+                val page = fetch(null)
                 into.videos = page.videos.distinctBy { it.id }
                 into.playlists = page.playlists.distinctBy { it.id }
                 into.next = page.next
@@ -173,14 +208,13 @@ class ChannelViewModel(private val url: String, private val source: ChannelSourc
     }
 
     fun loadMore() {
-        val d = details ?: return
-        val chosen = tab
+        val fetch = fetcher() ?: return
         val into = state
         val page = into.next ?: return
         if (into.loadingMore) return
         into.loadingMore = true
         viewModelScope.launch {
-            runCatching { source.channelTab(d, chosen, page) }.onSuccess { more ->
+            runCatching { fetch(page) }.onSuccess { more ->
                 into.videos = (into.videos + more.videos).distinctBy { it.id }
                 into.playlists = (into.playlists + more.playlists).distinctBy { it.id }
                 into.next = more.next
@@ -211,14 +245,24 @@ fun ChannelScreen(
         }
     }
     // Asks again after each page, for when one page doesn't fill the screen.
-    LaunchedEffect(nearEnd, vm.tab, state.size) { if (nearEnd) vm.loadMore() }
+    LaunchedEffect(nearEnd, state, state.size) { if (nearEnd) vm.loadMore() }
+
+    var typing by rememberSaveable { mutableStateOf(false) }
+    var text by rememberSaveable { mutableStateOf("") }
+    val stopSearch = { typing = false; text = ""; vm.endSearch() }
+    BackHandler(typing) { stopSearch() }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         topBar = {
             TopAppBar(
-                title = { Text(d?.name ?: "", localise = false, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
+                title = {
+                    if (typing) ChannelSearchField(text, { text = it }) { vm.search(text); scope.launch { listState.scrollToItem(0) } }
+                    else Text(d?.name ?: "", localise = false, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                },
+                navigationIcon = { IconButton(onClick = { if (typing) stopSearch() else onBack() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
+                // Downloads shown offline have no tabs, and nothing to search.
+                actions = { if (!typing && vm.tabs.isNotEmpty()) IconButton(onClick = { typing = true }) { Icon(Icons.Rounded.Search, "Search this channel") } },
             )
         },
     ) { pad ->
@@ -227,8 +271,8 @@ fun ChannelScreen(
             state = listState,
             contentPadding = listPadding(LocalBottomPadding.current),
         ) {
-            if (d != null) item(key = "header") { ChannelHeader(d) }
-            if (vm.tabs.size > 1) stickyHeader(key = "tabs") {
+            if (d != null && vm.query == null) item(key = "header") { ChannelHeader(d) }
+            if (vm.tabs.size > 1 && vm.query == null) stickyHeader(key = "tabs") {
                 ChannelTabChips(vm.tabs, vm.tab) {
                     vm.select(it)
                     // A new tab starts at its top, without bringing the banner back.
@@ -240,7 +284,12 @@ fun ChannelScreen(
                 vm.error != null -> item { ErrorState(vm.error!!, vm::load) }
                 state.loading -> item { SkeletonCards() }
                 state.error != null -> item { ErrorState(state.error!!, vm::loadTab) }
+                state.size == 0 && vm.query != null -> item { EmptyState(Icons.Rounded.Search, "No matches", "Try other words.") }
                 state.size == 0 -> item { EmptyState(Icons.Rounded.VideoLibrary, "Nothing here yet", "") }
+                vm.query != null -> {
+                    items(state.videos, key = { "found" + it.id }) { v -> VideoRow(v, { onVideo(v) }, Modifier.animateItem()) }
+                    if (state.loadingMore) item { CenterLoading() }
+                }
                 else -> {
                     when (vm.tab) {
                         ChannelTab.SHORTS -> videoGrid(state.videos, columns * 2 + 1, keyPrefix = "short") { v, i, mod ->
@@ -258,6 +307,26 @@ fun ChannelScreen(
             }
         }
     }
+}
+
+@Composable
+private fun ChannelSearchField(text: String, onChange: (String) -> Unit, onSearch: () -> Unit) {
+    val focus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    TextField(
+        text,
+        onChange,
+        placeholder = { Text("Search this channel") },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { keyboard?.hide(); onSearch() }),
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = Color.Transparent, unfocusedContainerColor = Color.Transparent,
+            focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent,
+        ),
+        modifier = Modifier.fillMaxWidth().focusRequester(focus).testTag("channelSearch"),
+    )
 }
 
 @Composable

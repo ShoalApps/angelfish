@@ -368,6 +368,16 @@ def main():
     time.sleep(12)
     shot("channel")
     if "Playlists" in check_text("channel", "Playlists", "Shorts", "subscribers"):
+        require(tap("Search this channel", exact=True, wait=3), "A channel had no search button")
+        adb("shell input text android")
+        adb("shell input keyevent 66")
+        time.sleep(8)
+        shot("channel_search")
+        require("android" in " ".join(t for t, _, _, _ in dump() if t != "android").lower() and shows_videos(), "Searching a channel found nothing")
+        # Once for the keyboard, if it is still up, and once for the search.
+        for _ in range(2):
+            if not check_text("after channel search", "Playlists"):
+                back()
         if tap("Shorts", exact=True, wait=8):
             shot("channel_shorts")
         tap("Playlists", exact=True, wait=8)

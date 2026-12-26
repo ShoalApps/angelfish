@@ -5,6 +5,7 @@ package io.github.shoalapps.swordfish.ui.player
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.os.SystemClock
 import android.content.res.Configuration
 import android.view.TextureView
 import androidx.activity.compose.BackHandler
@@ -312,19 +313,16 @@ fun PlayerSheet(
         val miniTop = fullH - barH - miniH - with(density) { 8.dp.toPx() }
         val travel = miniTop.coerceAtLeast(1f)
 
+        val swipe = remember { SheetSwipe() }
         val dragState = rememberDraggableState { delta ->
+            swipe.move(delta / density.density, SystemClock.uptimeMillis())
             scope.launch { vm.expand.snapTo((vm.expand.value - delta / travel).coerceIn(0f, 1f)) }
         }
-        val settle: suspend (Float) -> Unit = { velocity ->
+        val settle: suspend () -> Unit = {
+            val now = SystemClock.uptimeMillis()
             // Swiping up on an open video goes full screen, like the official app.
-            if (vm.expand.value >= 0.99f && velocity < -900f) vm.fullscreen = true
-            val target = when {
-                velocity < -1200f -> 1f
-                velocity > 1200f -> 0f
-                vm.expand.value > 0.5f -> 1f
-                else -> 0f
-            }
-            vm.expand.animateTo(target, spatial, initialVelocity = -velocity / travel)
+            if (swipe.fillsScreen(now)) vm.fullscreen = true
+            vm.expand.animateTo(swipe.target(vm.expand.value, now), spatial, initialVelocity = -swipe.speed(now) * density.density / travel)
         }
 
         val b = back.value
@@ -408,10 +406,12 @@ fun PlayerSheet(
                         Modifier
                             .fillMaxWidth()
                             .height(videoH)
+                            .testTag("playerVideo")
                             .draggable(
                                 state = dragState,
                                 orientation = Orientation.Vertical,
-                                onDragStopped = { v -> settle(v) },
+                                onDragStarted = { swipe.start(vm.expand.value, SystemClock.uptimeMillis()) },
+                                onDragStopped = { settle() },
                             )
                             .clickable(enabled = p < 0.05f) { vm.showSheet(1f) },
                         verticalAlignment = Alignment.CenterVertically,
@@ -506,7 +506,9 @@ private fun WideSheet(vm: PlayerViewModel, bottomBarVisible: Boolean, onChannel:
         val miniLeft = fullW - cardW - margin
         val miniTop = fullH - barH - cardH - margin
         val travel = miniTop.coerceAtLeast(1f)
+        val swipe = remember { SheetSwipe() }
         val dragState = rememberDraggableState { delta ->
+            swipe.move(delta / density.density, SystemClock.uptimeMillis())
             scope.launch { vm.expand.snapTo((vm.expand.value - delta / travel).coerceIn(0f, 1f)) }
         }
         // The video column is the whole card when small, about two thirds of the window when open.
@@ -538,14 +540,11 @@ private fun WideSheet(vm: PlayerViewModel, bottomBarVisible: Boolean, onChannel:
                             .height(with(density) { videoH.toDp() })
                             .clip(RoundedCornerShape(lerp(0.dp, 16.dp, p)))
                             .background(Color.Black)
-                            .draggable(dragState, Orientation.Vertical, onDragStopped = { v ->
-                                val target = when {
-                                    v < -1200f -> 1f
-                                    v > 1200f -> 0f
-                                    vm.expand.value > 0.5f -> 1f
-                                    else -> 0f
-                                }
-                                vm.expand.animateTo(target, spatial, initialVelocity = -v / travel)
+                            .draggable(dragState, Orientation.Vertical, onDragStarted = {
+                                swipe.start(vm.expand.value, SystemClock.uptimeMillis())
+                            }, onDragStopped = {
+                                val now = SystemClock.uptimeMillis()
+                                vm.expand.animateTo(swipe.target(vm.expand.value, now), spatial, initialVelocity = -swipe.speed(now) * density.density / travel)
                             })
                             .clickable(enabled = p < 0.05f) { vm.showSheet(1f) },
                     ) {

@@ -35,7 +35,8 @@ class SubGroupsScreenTest : TubeTest() {
         }
     }
 
-    private fun chip(name: String) = compose.onNode(hasText(name) and hasAnyAncestor(hasTestTag("subGroups")))
+    private fun isChip(name: String) = hasText(name) and hasAnyAncestor(hasTestTag("subGroups"))
+    private fun chip(name: String) = compose.onNode(isChip(name))
 
     @Test fun aGroupCanBeMadeOpenedAndDeleted() {
         tab("Subscriptions").performClick()
@@ -47,7 +48,8 @@ class SubGroupsScreenTest : TubeTest() {
         compose.onNodeWithText("Save").performClick()
 
         // The new group opens, with only its own channel in the row of pictures.
-        waitFor(hasText("Animals"))
+        // The name box says "Animals" too, until its sheet has gone.
+        waitFor(isChip("Animals"))
         chip("Animals").assertIsSelected()
         waitForGone("Bread Channel")
         assertTrue(!gone(hasText("Otter Channel")))
