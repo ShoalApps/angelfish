@@ -641,5 +641,13 @@
   "Plays past the pauses. Good for talks and podcasts, less so for music.": "Duraklamaları atlar. Konuşmalar ve podcast’ler için iyidir, müzik için pek değil.",
   "Boost quiet videos": "Sesi kısık videoları yükselt",
   "Louder": "Daha yüksek",
-  "Much louder": "Çok daha yüksek"
+  "Much louder": "Çok daha yüksek",
+  "Time watched": "İzleme süresi",
+  "Your week, and reminders to take a break": "Haftan ve mola hatırlatmaları",
+  "Daily average, last 7 days": "Günlük ortalama, son 7 gün",
+  "Only these totals are kept, and only on this phone.": "Yalnızca bu toplamlar saklanır, o da sadece bu telefonda.",
+  "Remind me to take a break after": "Şu kadar süre sonra mola hatırlat",
+  "Take a break": "Mola ver",
+  "Keep watching": "İzlemeye devam et",
+  "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "{0} dakikadır aralıksız izliyorsun. Esne, biraz su iç ya da pencereden dışarı bak."
 }

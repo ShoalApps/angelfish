@@ -332,6 +332,7 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                             onAbout = { nav.navigate("about") },
                             onHistory = { nav.navigate("history") },
                             onMoments = { nav.navigate("moments") },
+                            onWatchTime = { nav.navigate("watch-time") },
                         )
                     }
                     composable("history") {
@@ -339,6 +340,9 @@ fun AppRoot(vm: PlayerViewModel, inPip: Boolean, pendingRoute: String? = null, o
                     }
                     composable("moments") {
                         io.github.shoalapps.swordfish.ui.screens.MomentsScreen(onBack = { nav.popBackStack() }, onOpen = vm::openAt)
+                    }
+                    composable("watch-time") {
+                        io.github.shoalapps.swordfish.ui.screens.WatchTimeScreen(onBack = { nav.popBackStack() })
                     }
                     composable("search") {
                         SearchScreen(onBack = { nav.popBackStack() }, onVideo = openVideo, onChannel = openChannel)

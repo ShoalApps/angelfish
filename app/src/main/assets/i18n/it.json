@@ -655,5 +655,13 @@
   "Plays past the pauses. Good for talks and podcasts, less so for music.": "Salta le pause. Utile per conferenze e podcast, meno per la musica.",
   "Boost quiet videos": "Alza il volume dei video bassi",
   "Louder": "Più alto",
-  "Much louder": "Molto più alto"
+  "Much louder": "Molto più alto",
+  "Time watched": "Tempo di visione",
+  "Your week, and reminders to take a break": "La tua settimana e i promemoria per le pause",
+  "Daily average, last 7 days": "Media giornaliera, ultimi 7 giorni",
+  "Only these totals are kept, and only on this phone.": "Vengono salvati solo questi totali, e solo su questo telefono.",
+  "Remind me to take a break after": "Ricordami di fare una pausa dopo",
+  "Take a break": "Fai una pausa",
+  "Keep watching": "Continua a guardare",
+  "You've watched for {0} minutes in a row. Stretch, have some water, or look out of a window.": "Stai guardando da {0} minuti di fila. Fai stretching, bevi un po’ d’acqua o guarda fuori dalla finestra."
 }
