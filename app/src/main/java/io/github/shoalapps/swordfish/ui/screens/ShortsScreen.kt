@@ -216,6 +216,12 @@ class ShortsViewModel : ViewModel() {
     private var active = false
     private var viewedThisSession = mutableSetOf<String>()
 
+    /** Network-wide problem (bot check / VPN): shown over the feed instead of dropping Shorts. */
+    var networkError by mutableStateOf<String?>(null)
+        private set
+    private var failStreak = 0
+    // Everything above must stay above init: loading starts there, and can fail before init is over.
+
     init {
         pool.forEachIndexed { slot, p ->
             p.addListener(object : Player.Listener {
@@ -340,11 +346,6 @@ class ShortsViewModel : ViewModel() {
 
     private suspend fun info(id: String): StreamInfo =
         infos[id] ?: AppGraph.repo.stream("https://www.youtube.com/watch?v=$id", insist = id == currentId).also { infos[id] = it }
-
-    /** Network-wide problem (bot check / VPN): shown over the feed instead of dropping Shorts. */
-    var networkError by mutableStateOf<String?>(null)
-        private set
-    private var failStreak = 0
 
     /**
      * Drop a Short that won't load; everything after it moves up one place.
