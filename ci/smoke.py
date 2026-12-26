@@ -90,12 +90,20 @@ def dump():
     Returns a list of (text, desc, cx, cy) for every node on screen. When Android's own "isn't
     responding" box is in the way, it is told to wait first. It only counts against the app when
     the app is the one named: the emulator's launcher freezes now and then too.
+    The question about error reports comes when the app is next opened, which can be at any point
+    of the tour, and covers everything. It is answered as soon as it is seen.
     """
     for _ in range(3):
         nodes = read_screen()
         frozen = next((t for t, _, _, _ in nodes if t.endswith("isn't responding")), None)
         if not frozen:
-            break
+            answer = next(((x, y) for t, _, x, y in nodes if t == "No thanks"), None)
+            if not answer or not any(t == "Help fix bugs?" for t, _, _, _ in nodes):
+                break
+            note("[question] about error reports, answered")
+            tap_xy(*answer)
+            time.sleep(2)
+            continue
         note(f"[frozen] {frozen}")
         require(not frozen.startswith("CuttleTube"), "The app stopped responding")
         for t, _, x, y in nodes:
