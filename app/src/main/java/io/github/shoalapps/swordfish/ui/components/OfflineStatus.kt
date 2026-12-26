@@ -7,7 +7,20 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.shoalapps.swordfish.AppGraph
+import io.github.shoalapps.swordfish.AppLanguage
 import kotlinx.coroutines.launch
+
+/** What a waiting action is called on screen. */
+internal fun actionName(kind: String): String = when (kind) {
+    "subscription" -> "Subscription"
+    "bell" -> "Channel notifications"
+    "rating" -> "Like or dislike"
+    "commentRating" -> "Comment like or dislike"
+    "comment" -> "Comment"
+    "reply" -> "Reply"
+    "watchLater" -> "Watch later"
+    else -> kind
+}
 
 @Composable
 fun OfflineStatus() {
@@ -21,20 +34,20 @@ fun OfflineStatus() {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             if (!online) Text("Offline · showing downloaded videos")
             if (actions.isNotEmpty()) {
-                TextButton(onClick = { expanded = !expanded }) { Text("Saved actions (" + actions.size + ")") }
+                TextButton(onClick = { expanded = !expanded }) { Text("Saved actions (${actions.size})") }
                 if (expanded) {
                     Text("Account actions sync when online and Data Saver allows. Other sign-ins stay paused. History stays on this phone.",
                         style = MaterialTheme.typography.bodySmall)
                     actions.forEach { action ->
                         val ours = action.account == owner
-                        Text(action.kind + " · " + when {
+                        Text(AppLanguage.text(actionName(action.kind)) + " · " + AppLanguage.text(when {
                             !ours -> "Paused for a different sign-in or channel"
                             action.state == "review" -> "Check YouTube before sending again; it may already have been sent"
                             action.state == "failed" -> "Could not sync; retry when ready"
                             action.state == "sending" -> "Syncing"
                             else -> "Waiting to sync"
-                        }, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
-                        if (ours && action.kind in setOf("comment", "reply")) Text(action.value)
+                        }), localise = false, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 8.dp))
+                        if (ours && action.kind in setOf("comment", "reply")) Text(action.value, localise = false)
                         Row {
                             if (ours && action.state in setOf("review", "failed", "pending")) {
                                 TextButton(onClick = {

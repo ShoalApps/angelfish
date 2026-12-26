@@ -77,7 +77,8 @@ fun rememberPlaylistTransfer(): PlaylistTransferActions {
         AlertDialog(
             onDismissRequest = { message = null },
             title = { Text("Playlist file") },
-            text = { Text(text) },
+            // Each line is a phrase of its own in the catalogue.
+            text = { Text(text.lines().map { io.github.shoalapps.swordfish.AppLanguage.text(it) }.joinToString("\n"), localise = false) },
             confirmButton = { TextButton(onClick = { message = null }) { Text("OK") } },
         )
     }

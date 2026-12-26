@@ -225,7 +225,7 @@ class PlayerViewModel : ViewModel() {
 
     private fun queueNotice(message: String) {
         queueMessage = message
-        android.widget.Toast.makeText(AppGraph.app, message, android.widget.Toast.LENGTH_LONG).show()
+        android.widget.Toast.makeText(AppGraph.app, io.github.shoalapps.swordfish.AppLanguage.translate(message), android.widget.Toast.LENGTH_LONG).show()
     }
 
     /** Shared by the player, playback end, and the media notification. */
@@ -662,7 +662,7 @@ class PlayerViewModel : ViewModel() {
         // probably the connection, so stop instead of burning through everything that's left.
         if (queuedPlayback && store.queue.value.isNotEmpty() && queueFailures < 2) {
             queueFailures++
-            queueNotice("Skipped ${current?.title.orEmpty().ifBlank { "video" }}: ${error.orEmpty()}")
+            queueNotice("Skipped ${current?.title.orEmpty().ifBlank { "video" }}: ${io.github.shoalapps.swordfish.AppLanguage.translate(error.orEmpty())}")
             player.stop()
             next()
         }
