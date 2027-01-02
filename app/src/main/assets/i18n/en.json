@@ -872,5 +872,11 @@
   "Play a few videos, then look here": "Play a few videos, then look here",
   "{0} seconds on average": "{0} seconds on average",
   "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.",
-  "Playing on a TV": "Playing on a TV"
+  "Playing on a TV": "Playing on a TV",
+  "Import YouTube history": "Import YouTube history",
+  "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.": "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.",
+  "Choose file": "Choose file",
+  "Open Takeout": "Open Takeout",
+  "No watched videos were found in this file. Choose the watch history from Google Takeout.": "No watched videos were found in this file. Choose the watch history from Google Takeout.",
+  "Videos added to your history: {0}": "Videos added to your history: {0}"
 }

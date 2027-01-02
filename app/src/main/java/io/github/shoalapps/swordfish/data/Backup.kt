@@ -65,7 +65,7 @@ data class Backup(
         const val APP = "CuttleTube"
         const val VERSION = 1
         const val MAX_BYTES = 20 * 1024 * 1024
-        const val MAX_HISTORY = 300
+        const val MAX_HISTORY = 1000
         const val MAX_SEARCHES = 20
 
         fun read(input: InputStream): Backup {

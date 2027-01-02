@@ -798,5 +798,11 @@
   "How fast videos start": "Videolar ne kadar hızlı başlıyor",
   "Play a few videos, then look here": "Birkaç video oynatın, sonra buraya bakın",
   "{0} seconds on average": "Ortalama {0} saniye",
-  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Dokunuştan görüntüye kadar geçen saniyeler, en yeniden başlayarak. İkinci sayı, videoyu bulmanın ne kadar sürdüğüdür."
+  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Dokunuştan görüntüye kadar geçen saniyeler, en yeniden başlayarak. İkinci sayı, videoyu bulmanın ne kadar sürdüğüdür.",
+  "Import YouTube history": "YouTube geçmişini içe aktar",
+  "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.": "takeout.google.com adresinde yalnızca YouTube geçmişini seçin. Sonra aldığınız zip dosyasını veya içindeki izleme geçmişi dosyasını burada seçin. En yeni 1000 video, yalnızca bu telefonda saklanır.",
+  "Choose file": "Dosya seç",
+  "Open Takeout": "Takeout'u aç",
+  "No watched videos were found in this file. Choose the watch history from Google Takeout.": "Bu dosyada izlenen video bulunamadı. Google Takeout'tan aldığınız izleme geçmişini seçin.",
+  "Videos added to your history: {0}": "Geçmişinize eklenen videolar: {0}"
 }

@@ -28,7 +28,7 @@ The app checks for a new version once a day. [Cuttle Apps](https://github.com/Cu
 - SponsorBlock, DeArrow and Return YouTube Dislike
 - Background play and picture-in-picture, a sleep timer, fine speed control and repeating a section
 - Videos play on a Google Cast or AirPlay TV on the same Wi-Fi, with the phone as the remote
-- Subscriptions, playlists, a queue and history without an account. Signing in is optional
+- Subscriptions, playlists, a queue and history without an account. Your YouTube history can be brought in from Google Takeout. Signing in is optional
 - Downloads of videos, sound or whole playlists, using yt-dlp and FFmpeg on the phone
 - Subscription import and export for NewPipe and Google Takeout
 - Audio tracks and captions, where YouTube offers them

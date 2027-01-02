@@ -831,5 +831,11 @@
   "How fast videos start": "Hoe snel video's starten",
   "Play a few videos, then look here": "Speel een paar video's af en kijk dan hier",
   "{0} seconds on average": "Gemiddeld {0} seconden",
-  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Seconden van de tik tot het beeld, nieuwste eerst. Het tweede getal is hoelang het vinden van de video duurde."
+  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Seconden van de tik tot het beeld, nieuwste eerst. Het tweede getal is hoelang het vinden van de video duurde.",
+  "Import YouTube history": "YouTube-geschiedenis importeren",
+  "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.": "Kies op takeout.google.com alleen de geschiedenis van YouTube. Kies daarna hier de zip die je krijgt, of het bestand met de kijkgeschiedenis daarin. De nieuwste 1000 video's worden bewaard, en alleen op deze telefoon.",
+  "Choose file": "Bestand kiezen",
+  "Open Takeout": "Takeout openen",
+  "No watched videos were found in this file. Choose the watch history from Google Takeout.": "Geen bekeken video's gevonden in dit bestand. Kies de kijkgeschiedenis van Google Takeout.",
+  "Videos added to your history: {0}": "Video's toegevoegd aan je geschiedenis: {0}"
 }

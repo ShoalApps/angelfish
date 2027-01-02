@@ -784,5 +784,11 @@
   "How fast videos start": "동영상이 시작되는 속도",
   "Play a few videos, then look here": "동영상을 몇 개 재생한 뒤 여기를 확인하세요",
   "{0} seconds on average": "평균 {0}초",
-  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "탭한 뒤 화면이 나올 때까지 걸린 초이며 최신순입니다. 두 번째 숫자는 동영상을 찾는 데 걸린 시간입니다."
+  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "탭한 뒤 화면이 나올 때까지 걸린 초이며 최신순입니다. 두 번째 숫자는 동영상을 찾는 데 걸린 시간입니다.",
+  "Import YouTube history": "YouTube 기록 가져오기",
+  "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.": "takeout.google.com에서 YouTube 기록만 선택하세요. 그런 다음 받은 zip 파일이나 그 안의 시청 기록 파일을 여기서 선택하세요. 최신 동영상 1000개가 이 휴대전화에만 저장됩니다.",
+  "Choose file": "파일 선택",
+  "Open Takeout": "Takeout 열기",
+  "No watched videos were found in this file. Choose the watch history from Google Takeout.": "이 파일에서 시청한 동영상을 찾을 수 없습니다. Google Takeout의 시청 기록을 선택하세요.",
+  "Videos added to your history: {0}": "기록에 추가된 동영상: {0}"
 }
