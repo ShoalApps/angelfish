@@ -527,6 +527,21 @@ class Store(context: Context) {
         changeHistory { list -> list.toMutableList().apply { missing.forEach { (index, v) -> add(index.coerceIn(0, size), v) } } }
     }
 
+    /**
+     * Adds videos from a file in between the ones already here, by when they were watched. What the phone noted
+     * itself is kept as it is and never pushed out. Returns how many were new.
+     */
+    fun importHistory(found: WatchHistoryFile.Found): Int {
+        val now = history.value
+        val known = now.mapTo(HashSet()) { it.id }
+        val fresh = found.videos.filter { it.id !in known }.take((Backup.MAX_HISTORY - now.size).coerceAtLeast(0))
+        _historyTimes.update { found.times.filterKeys { id -> id !in known } + it }
+        val times = historyTimes.value
+        val (dated, undated) = (now + fresh).partition { it.id in times }
+        changeHistory { dated.sortedByDescending { times[it.id] } + undated }
+        return fresh.size
+    }
+
     fun clearHistory(range: HistoryRange = HistoryRange.ALL) {
         val now = System.currentTimeMillis()
         changeHistory { list -> list.filterNot { range.covers(historyTimes.value[it.id], now) } }

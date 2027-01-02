@@ -23,6 +23,7 @@ import io.github.shoalapps.swordfish.ui.components.VoiceSearch
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -68,9 +69,13 @@ class VoiceSearchTest : TubeTest() {
         val bar = compose.onNode(hasSetTextAction())
         bar.performTextInput("otters")
         bar.assertIsFocused()
-        // A real key, which is where the search bar used to take the focus back.
+        // A real key, which is where the search bar used to take the focus back. Android gives keys to the window
+        // that has the focus, and that can come a moment after the window is drawn.
+        fun windowFocused() = compose.runOnUiThread { compose.activity.hasWindowFocus() }
+        assertTrue("The app's window never got the keys", runCatching { compose.waitUntil(10_000) { windowFocused() } }.isSuccess)
         instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_ENTER)
-        waitForText("Filters")
+        val searched = runCatching { waitForText("Filters") }.isSuccess
+        assertTrue("Enter didn't search. Window has the keys: ${windowFocused()}, bar has them: ${focused(bar)}, searched: ${AppGraph.store.searches.value}", searched)
         compose.waitForIdle()
         bar.assertIsNotFocused()
 

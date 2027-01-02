@@ -1,5 +1,9 @@
 [
   {
+    "title": "Bring your YouTube history",
+    "body": "Open History and tap the file button to add your watch history from a Google Takeout file. It fills in your history, marks what you've already seen, and helps Home choose suggestions when you are signed out. The file is only read on your phone. History now holds 1000 videos instead of 300."
+  },
+  {
     "title": "A better small window",
     "body": "Picture-in-picture now takes the shape of the video, so tall videos have no black sides. If background play is off, turning the screen off pauses it. The screen also stays on while a video is still loading."
   },

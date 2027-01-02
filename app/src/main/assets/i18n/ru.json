@@ -796,5 +796,11 @@
   "How fast videos start": "Как быстро запускаются видео",
   "Play a few videos, then look here": "Посмотрите несколько видео, а затем загляните сюда",
   "{0} seconds on average": "В среднем {0} с",
-  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Секунды от нажатия до появления картинки, сначала последние. Второе число показывает, сколько занял поиск видео."
+  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Секунды от нажатия до появления картинки, сначала последние. Второе число показывает, сколько занял поиск видео.",
+  "Import YouTube history": "Импорт истории YouTube",
+  "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.": "На takeout.google.com выберите только историю YouTube. Затем укажите здесь полученный zip-архив или файл истории просмотра из него. Сохраняются 1000 последних видео, и только на этом телефоне.",
+  "Choose file": "Выбрать файл",
+  "Open Takeout": "Открыть Takeout",
+  "No watched videos were found in this file. Choose the watch history from Google Takeout.": "В этом файле не найдено просмотренных видео. Выберите историю просмотра из Google Takeout.",
+  "Videos added to your history: {0}": "Видео добавлено в историю: {0}"
 }

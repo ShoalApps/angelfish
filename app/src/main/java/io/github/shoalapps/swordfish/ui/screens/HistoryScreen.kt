@@ -10,6 +10,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.FileOpen
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -49,6 +50,7 @@ fun HistoryScreen(onBack: () -> Unit, onVideo: (VideoItem) -> Unit) {
     val removedText = AppLanguage.text("Removed from history")
     val undoText = AppLanguage.text("Undo")
     val picking = rememberPicking()
+    val importing = rememberHistoryImport()
     fun remove(ids: Set<String>) {
         val removed = history.withIndex().filter { it.value.id in ids }
         val watched = times.filterKeys { it in ids }
@@ -72,7 +74,11 @@ fun HistoryScreen(onBack: () -> Unit, onVideo: (VideoItem) -> Unit) {
             else TopAppBar(
                 title = { Text("History") },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
-                actions = { TextButton(onClick = { clear = true }, enabled = history.isNotEmpty()) { Text("Clear history") } },
+                actions = {
+                    if (importing.busy) CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp))
+                    else IconButton(onClick = importing.start) { Icon(Icons.Rounded.FileOpen, "Import YouTube history") }
+                    TextButton(onClick = { clear = true }, enabled = history.isNotEmpty()) { Text("Clear history") }
+                },
             )
         },
     ) { pad ->
@@ -100,7 +106,11 @@ fun HistoryScreen(onBack: () -> Unit, onVideo: (VideoItem) -> Unit) {
                 }
             }
             if (history.isEmpty()) {
-                item(key = "empty") { EmptyState(Icons.Rounded.History, "No history yet", "Videos you watch will appear here.") }
+                item(key = "empty") {
+                    EmptyState(Icons.Rounded.History, "No history yet", "Videos you watch will appear here.") {
+                        FilledTonalButton(onClick = importing.start, enabled = !importing.busy) { Text("Import YouTube history") }
+                    }
+                }
             } else {
                 item(key = "search") {
                     VideoSearchField(query, "Search history") { query = it; picking.clear() }

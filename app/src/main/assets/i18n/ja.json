@@ -787,5 +787,11 @@
   "How fast videos start": "動画が始まるまでの速さ",
   "Play a few videos, then look here": "動画をいくつか再生してから、ここを見てください",
   "{0} seconds on average": "平均{0}秒",
-  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "タップしてから映像が出るまでの秒数です(新しい順)。2つ目の数字は動画を見つけるのにかかった時間です。"
+  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "タップしてから映像が出るまでの秒数です(新しい順)。2つ目の数字は動画を見つけるのにかかった時間です。",
+  "Import YouTube history": "YouTubeの履歴を取り込む",
+  "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.": "takeout.google.comでYouTubeの履歴だけを選びます。受け取ったzip、またはその中の再生履歴ファイルをここで選んでください。新しい順に1000本の動画が、このスマートフォンにだけ保存されます。",
+  "Choose file": "ファイルを選択",
+  "Open Takeout": "Takeoutを開く",
+  "No watched videos were found in this file. Choose the watch history from Google Takeout.": "このファイルに視聴した動画が見つかりませんでした。Google Takeoutの再生履歴を選んでください。",
+  "Videos added to your history: {0}": "履歴に追加した動画: {0}"
 }

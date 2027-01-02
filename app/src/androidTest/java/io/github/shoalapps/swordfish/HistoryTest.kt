@@ -110,6 +110,28 @@ class HistoryTest : TubeTest() {
         AppGraph.store.clearQueue()
     }
 
+    @Test fun aYouTubeHistoryGoesInBetweenWhatIsHere() {
+        val day = 86_400_000L
+        val now = System.currentTimeMillis()
+        AppGraph.store.putBackInHistory(listOf(IndexedValue(0, video("ccccccccccc", "Old tides"))), mapOf("ccccccccccc" to now - 3 * day))
+        AppGraph.store.addHistory(video("aaaaaaaaaaa", "Otters at play"))
+        val watched = AppGraph.store.historyTimes.value.getValue("aaaaaaaaaaa")
+        fun record(id: String, title: String, at: Long) =
+            """{"header":"YouTube","title":"Watched $title","titleUrl":"https://www.youtube.com/watch?v=$id","subtitles":[{"name":"Test channel"}],"time":"${java.time.Instant.ofEpochMilli(at)}"}"""
+        val file = listOf(record("aaaaaaaaaaa", "Otters at play", now - 2 * day), record("bbbbbbbbbbb", "Bread baking basics", now - 2 * day), record("ddddddddddd", "Older still", now - 9 * day))
+        val found = io.github.shoalapps.swordfish.data.WatchHistoryFile().read(file.joinToString(",", "[", "]").byteInputStream())
+
+        assertEquals(2, AppGraph.store.importHistory(found))
+        assertEquals(listOf("aaaaaaaaaaa", "bbbbbbbbbbb", "ccccccccccc", "ddddddddddd"), AppGraph.store.history.value.map { it.id })
+        assertEquals("the phone's own time wins", watched, AppGraph.store.historyTimes.value["aaaaaaaaaaa"])
+        assertEquals("the same file again adds nothing", 0, AppGraph.store.importHistory(found))
+
+        openHistory()
+        compose.onNodeWithContentDescription("Import YouTube history").performClick()
+        waitForText("Choose file")
+        back()
+    }
+
     @Test fun pausedHistoryRecordsNothing() {
         openHistory()
         compose.onNode(hasScrollAction()).performScrollToNode(hasText("Pause history"))

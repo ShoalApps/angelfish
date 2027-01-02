@@ -814,5 +814,11 @@
   "How fast videos start": "Hur snabbt videor startar",
   "Play a few videos, then look here": "Spela några videor och titta sedan här",
   "{0} seconds on average": "{0} sekunder i genomsnitt",
-  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Sekunder från tryck till bild, senaste först. Den andra siffran är hur lång tid det tog att hitta videon."
+  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Sekunder från tryck till bild, senaste först. Den andra siffran är hur lång tid det tog att hitta videon.",
+  "Import YouTube history": "Importera YouTube-historik",
+  "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.": "Välj bara YouTubes historik på takeout.google.com. Välj sedan zip-filen du får här, eller filen med visningshistorik i den. De senaste 1000 videorna sparas, och bara på den här telefonen.",
+  "Choose file": "Välj fil",
+  "Open Takeout": "Öppna Takeout",
+  "No watched videos were found in this file. Choose the watch history from Google Takeout.": "Inga sedda videor hittades i filen. Välj visningshistoriken från Google Takeout.",
+  "Videos added to your history: {0}": "Videor tillagda i historiken: {0}"
 }

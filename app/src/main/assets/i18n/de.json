@@ -836,5 +836,11 @@
   "How fast videos start": "So schnell starten Videos",
   "Play a few videos, then look here": "Spiele ein paar Videos ab und schau dann hier nach",
   "{0} seconds on average": "{0} Sekunden im Durchschnitt",
-  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Sekunden vom Tippen bis zum Bild, die neuesten zuerst. Die zweite Zahl ist die Zeit, die das Finden des Videos gedauert hat."
+  "Seconds from the tap to the picture, latest first. The number after it is how long finding the video took.": "Sekunden vom Tippen bis zum Bild, die neuesten zuerst. Die zweite Zahl ist die Zeit, die das Finden des Videos gedauert hat.",
+  "Import YouTube history": "YouTube-Verlauf importieren",
+  "On takeout.google.com, choose only YouTube's history. Then pick the zip you get here, or the watch history file inside it. The newest 1000 videos are kept, and only on this phone.": "Wähle auf takeout.google.com nur den YouTube-Verlauf aus. Wähle dann hier die ZIP-Datei oder die darin enthaltene Datei mit dem Wiedergabeverlauf. Die neuesten 1000 Videos werden behalten, und nur auf diesem Handy.",
+  "Choose file": "Datei auswählen",
+  "Open Takeout": "Takeout öffnen",
+  "No watched videos were found in this file. Choose the watch history from Google Takeout.": "In dieser Datei wurden keine angesehenen Videos gefunden. Wähle den Wiedergabeverlauf aus Google Takeout.",
+  "Videos added to your history: {0}": "Zum Verlauf hinzugefügte Videos: {0}"
 }
