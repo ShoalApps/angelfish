@@ -1,0 +1,161 @@
+Performing Streamed Install
+Success
+screen 1080x2400
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[shot] shots/01_home_light.png alive=True
+[check] home: found=['CuttleTube', 'Shorts', 'Subscriptions'] text=Choose feed | All | Music | Gaming | Podcasts | Live | 3:06:55 | I Know Why Ethan Did It. [The Morning After #12] | the girl with a microphone · 124K views · Streamed 2 days ago | More | 32:12 | Breaking Points Hosts REVEAL Shocking 2027 Predictions | Breaking Points · 408K views · 2 days ago | More | CuttleTube | Notifications | Search | Home | Home | Shorts | Shorts | Subscriptions | Subscriptions | You | You
+[shot] shots/02_home_scrolled.png alive=True
+[shot] shots/03_home_back_up_immediate.png alive=True
+[shot] shots/04_player_opened.png alive=True
+[shot] shots/05_player_after_24s.png alive=True
+[check] player: found=['Try again', 'Comments', 'Share'] text=YouTube is asking this network to prove it isn't a bot. Try again, or switch between Wi-Fi and mobile data. | Try again | Open in YouTube | Minimise | I Know Why Ethan Did It. [The Morning After #12] | 124K views  Streamed 2 days ago  ...more | the girl with a microphone | Subscribe | Like | 4.5K | Dislike | 134 | Download | Share | Comments | 630 | I immediately sympathized with the feelings you expressed towards your father and your memory of their body. When I think of my parents, I never for a second think of fat or skinny , I just think "that's my mom." | 4:21:32 | Who TF Did I Marry TikT
+[tap] 'Download' at 625,1191
+[shot] shots/06_watch_page_scrolled.png alive=True
+[shot] shots/07_mini_player.png alive=True
+[tap] 'Search' at 1006,220
+[shot] shots/08_search_scrolled.png alive=True
+[crash-check] after search scroll alive=True
+[shot] shots/09_back_from_search.png alive=True
+[shot] shots/10_mini_reopened.png alive=True
+[crash-check] after reopening alive=True
+[shot] shots/11_collapsed_again.png alive=True
+[shot] shots/12_returned_to_app.png alive=True
+[crash-check] after leaving and returning alive=True
+[question] about error reports, answered
+[tap] 'Shorts' at 405,2300
+[shot] shots/13_shorts_first.png alive=True
+[shot] shots/14_shorts_second.png alive=True
+[shot] shots/15_shorts_third.png alive=True
+[shot] shots/16_subscriptions.png alive=True
+[tap] 'You' at 944,2300
+[shot] shots/17_you.png alive=True
+[check] you: found=['Settings', 'Downloads', 'History'] text=Enjoy your favourite videos | Sign in to see your feed, subscriptions, likes and Watch later. | Sign in | Downloads | Saved videos stay until you remove them. Automatic copies come from your subscriptions and change as they post. | 3:06:55 | I Know Why Ethan Did It. [The Morning After #12] | YouTube is asking this network to prove it isn't a bot. If you use a VPN, try without it, or switch between Wi-Fi and mobile data. | Retry | Cancel | Manage downloads | History | See all | Videos you watch will appear here. | Settings | Home | Home | Shorts | Shorts | Subscriptions | Subscriptions | You | 
+[tap] 'About CuttleTube' at 319,2074
+[shot] shots/18_about.png alive=True
+[shot] shots/19_about_morph_2s_later.png alive=True
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[tap] 'Version' at 159,1290
+[shot] shots/20_about_after_taps.png alive=True
+[tap] 'Settings' at 229,1738
+[shot] shots/21_settings_top.png alive=True
+[shot] shots/22_settings_middle.png alive=True
+[shot] shots/23_settings_bottom.png alive=True
+[miss] could not find 'Developer settings'
+[tap] 'Home' at 134,2300
+[tap] 'Choose feed' at 95,383
+[shot] shots/24_feed_sheet.png alive=True
+[tap] 'Learning' at 783,1937
+[shot] shots/25_learning_feed.png alive=True
+[tap] 'Choose feed' at 81,383
+[tap] 'Recommended' at 297,1496
+[tap] 'Vimeo videos too' at 222,2094
+[shot] shots/26_feed_sheet_vimeo.png alive=True
+[shot] shots/27_recommended_again.png alive=True
+[tap] 'Vimeo' at 422,383
+[shot] shots/28_chip_vimeo.png alive=True
+[tap] 'All' at 243,383
+[tap] 'Music' at 630,383
+[shot] shots/29_chip_music.png alive=True
+[tap] 'All' at 243,383
+[shot] shots/30_search_results.png alive=True
+[tap] 'Filters' at 173,399
+[tap] 'This week' at 642,1287
+[tap] 'Over 20 minutes' at 598,1791
+[shot] shots/31_search_filters.png alive=True
+[tap] 'Show results' at 847,2211
+[shot] shots/32_search_filtered.png alive=True
+[search] lengths before [938, 3715], over 20 minutes [1491, 1308]
+[shot] shots/33_site_vimeo.png alive=True
+[check] Vimeo: found=['Vimeo'] text=The New Vimeo Player (You Know, For Videos) | Vimeo | Subscribe | It may look (mostly) the same on the surface, but under the hood we totally rebuilt our player. Here’s a quick rundown of some of the coolest new features:
+
+• Lightning fast playback
+• Redesigned Share screen
+• Closed caption and subtitle compatible
+• HTML5 by default
+• Purchase-from-player functionality for embedded Vimeo On Demand trailers
+• More responsive than ever (go ahead, resize it, we dare you!!!)
+
+We’re really proud of these updates. So proud that we made a spiffy new page to showcase all the reasons why we have the be
+[check] Vimeo: 2295 shades where the player is
+[shot] shots/34_site_vimeo_playing.png alive=True
+[shot] shots/35_site_vimeo_ours.png alive=True
+[check] Vimeo buttons: found=['Back 10 seconds'] text=The New Vimeo Player (You Know, For Videos) from Vimeo on Vimeo | The New Vimeo Player (You Know, For Videos) from Vimeo | Back 10 seconds | Play | Forward 10 seconds | 0:26 / 1:01 | Playback speed | Captions | Fullscreen | Position in the video | The New Vimeo Player (You Know, For Videos) | Vimeo | Subscribe | It may look (mostly) the same on the surface, but under the hood we totally rebuilt our player. Here’s a quick rundown of some of the coolest new features:
+
+• Lightning fast playback
+• Redesigned Share screen
+• Closed caption and subtitle compatible
+• HTML5 by default
+• Purchase-from-p
+01-02 17:21:54.106  7653  7653 I SitePlayer: It plays
+
+01-02 17:21:48.746  7653  7653 I chromium: [INFO:CONSOLE(4)] "Permissions policy violation: accelerometer is not allowed in this document.", source: https://f.vimeocdn.com/p/4.47.0/js/player.module.js (4)
+01-02 17:21:48.746  7653  7653 I chromium: [INFO:CONSOLE(4)] "The deviceorientation events are blocked by permissions policy. See https://github.com/w3c/webappsec-permissions-policy/blob/master/features.md#sensor-features", source: https://f.vimeocdn.com/p/4.47.0/js/player.module.js (4)
+01-02 17:21:48.778  7653  7653 I chromium: [INFO:CONSOLE(0)] "Access to image at 'android-webview-video-poster:default_video_poster/4888511080835705627' from origin 'https://player.vimeo.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resourc
+01-02 17:21:49.777  7653  9517 W System.err: 	at WV.Uh.run(chromium-TrichromeWebViewGoogle6432.apk-stable-636771938:19)
+01-02 17:21:53.357   559  1986 I MediaFocusControl: requestAudioFocus() from uid/pid 10211/7653 AA=USAGE_MEDIA/CONTENT_TYPE_UNKNOWN clientId=android.media.AudioManager@4c45c23org.chromium.content.browser.AudioFocusDelegate@1c01520 callingPack=io.github.shoalapps.swordfish req=1 flags=0x0 sdk=36
+01-02 17:21:55.636   559   661 D ActivityManager: freezing 3623 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 17:22:01.785  9630  9630 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+01-02 17:22:23.052  9672  9672 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libme
+
+[shot] shots/36_link_in_search.png alive=True
+[tap] 'Open this link' at 282,393
+[shot] shots/37_vimeo_own_player.png alive=True
+[check] Vimeo in our player: found=['Direct Links To Video Files', 'Watch later'] text=Direct Links To Video Files | Vimeo  7 years ago  ...more | Vimeo Support | Subscribe | Share | Watch later | Queue | Listen | 1:05 | Welcome to OTT | Vimeo Support · 4 years ago | More
+[check] Vimeo in our player: True, 507 shades
+      state=PlaybackState {state=PLAYING(3), position=16808, buffered position=40665, speed=1.0, updated=1256420, actions=7340027, custom actions=[], active item id=0, error=null}
+      state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=39830, actions=2616839, custom actions=[], active item id=-1, error=null}
+      state=PlaybackState {state=ERROR(7), position=0, buffered position=0, speed=0.0, updated=588976, actions=0, custom actions=[], active item id=-1, error=Bluetooth audio disconnected}
+
+[tap] 'Close' at 996,2232
+[shot] shots/38_channel.png alive=True
+[check] channel: found=['Playlists', 'Shorts', 'subscribers'] text=Google | 14M subscribers | Year in Search 2026 is here ✨ | Subscribe | Videos | Shorts | Live | Playlists | 9:49 | 2026 – Year in Search (Audio Described) | 38K views · 2 weeks ago | More | Back | Google | Search this channel
+[tap] 'Search this channel' at 1006,220
+[shot] shots/39_channel_search.png alive=True
+[check] after channel search: found=[] text=0:24 | Quickly share files between two @Android devices #QuickShare #Android #Google | 1.1M views · 2 years ago | More | 2:48 | Glasses with Android XR, as seen at #GoogleIO 👓 | 190K views · 1 year ago | More | 0:31 | Here’s a first look at Android XR on glasses, with Gemini built-in 👀 | 1.5M views · 1 year ago | More | 0:35 | The Gmail app for Android | 31M views · 12 years ago | More | 1:25 | Switch Access for Android | 5.4M views · 9 years ago | More | 0:21 | Theft Detection Lock can help automatically secure your Android phone if it's grabbed. #Android | 98K views · 2 years ago | More | 1:
+[check] after channel search: found=['Playlists'] text=Google | 14M subscribers | Year in Search 2026 is here ✨ | Subscribe | Videos | Shorts | Live | Playlists | 9:49 | 2026 – Year in Search (Audio Described) | 38K views · 2 weeks ago | More | Back | Google | Search this channel
+[tap] 'Shorts' at 347,1042
+[shot] shots/40_channel_shorts.png alive=True
+[tap] 'Playlists' at 749,1042
+[shot] shots/41_channel_playlists.png alive=True
+[tap] ' videos' at 566,1274
+[shot] shots/42_channel_playlist.png alive=True
+[check] playlist: found=['Play all'] text=Year in Search 2026 | Google | 18 videos | Play all | Shuffle | Download all | Save to this phone | 3:11 | 2026 — Year in Search | Google · 500M views · 3 weeks ago | More | 0:53 | Dolly Parton: The most searched country icon | Year in Search | Google and Dolly Parton · 74M views · 2 weeks ago | More | 0:13 | In 2026, Dune fans sandwalked to Search, making Dune: Part Three a top trending movie #YearInSearch | Google · 28M views · 2 weeks ago | More | 0:34 | In 2026, Sooryavanshi’s swing made him a top trending athlete 🏏 #YearInSearch | Google · 3.3M views · 3 weeks ago | More | 0:16 | In 2026,
+[shot] shots/43_home_dark.png alive=True
+[tap] 'Shorts' at 405,2300
+[shot] shots/44_shorts_dark.png alive=True
+[tap] 'Home' at 134,2300
+[shot] shots/45_mini_swiped_away.png alive=True
+[shot] shots/46_shortcut_search.png alive=True
+[launch] LaunchState: COLD TotalTime: 1092
+[launch] LaunchState: COLD TotalTime: 1001
+[launch] LaunchState: COLD TotalTime: 918
+[shot] shots/47_reopened_after_1s.png alive=True
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[shot] shots/48_reopened.png alive=True
+[shot] shots/49_opening_0.png alive=True
+[shot] shots/50_opening_1.png alive=True
+[shot] shots/51_opening_2.png alive=True
+[shot] shots/52_opening_3.png alive=True
+[shot] shots/53_opening_4.png alive=True
+[shot] shots/54_opening_5.png alive=True
+[shot] shots/55_opening_6.png alive=True
+[shot] shots/56_opening_7.png alive=True
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[blocked video] 01-02 17:15:53.679 W/StreamFallback( 7653): IOS_PRODUCER: Sign in to confirm you’re not a bot
+[blocked video] 01-02 17:15:53.789 W/StreamFallback( 7653): ANDROID: Sign in to confirm you’re not a bot
+[download] 01-02 17:16:30.788 W/VideoDownload( 7653): attempt 0: ] AUG7H4siAXM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cooki
+[download] 01-02 17:17:06.496 W/VideoDownload( 7653): attempt 1: ] AUG7H4siAXM: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cooki
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[shot] shots/57_updated_CuttleTube.png alive=True
+[miss] could not find 'Done'
+[miss] could not find 'No thanks'
+[shot] shots/58_updated_CuttleTube-arm64-v8a.png alive=True
