@@ -29,6 +29,9 @@ class SmallWindowTest : TubeTest() {
             Thread.sleep(200)
         }
         compose.runOnUiThread { activity.finish() }
+        // The next test must not start with the small window still on screen.
+        val closed = System.currentTimeMillis() + 10_000
+        while (!activity.isDestroyed && System.currentTimeMillis() < closed) Thread.sleep(100)
         assertTrue("The window's width is $shape of its height, not $tall", kotlin.math.abs(shape - tall) < .05f)
     }
 }
